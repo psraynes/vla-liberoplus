@@ -1,5 +1,7 @@
 # Final report (IEEE conference format)
 
+SmolVLA draft additions are documented in [SMOLVLA_CONTRIBUTION.md](SMOLVLA_CONTRIBUTION.md). Their editable tables are generated from the archived results using `python tools/generate_smolvla_tables.py` before rebuilding. The included simulation figures are real recorded frames with source hashes and metadata; rebuilding the PDF does not require the separate video files.
+
 LaTeX source of the final report, in the two-column IEEE conference format (`IEEEtran` class, `conference` option,
 US Letter). The PDF is not tracked; build it from these files.
 

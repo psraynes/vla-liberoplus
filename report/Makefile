@@ -4,7 +4,7 @@
 #   make clean      delete build/
 
 TECTONIC ?= tectonic
-SOURCES := main.tex $(wildcard sections/*.tex) references.bib IEEEtran.cls IEEEtran.bst $(wildcard figures/*)
+SOURCES := main.tex $(wildcard sections/*.tex) $(wildcard tables/*.tex) references.bib IEEEtran.cls IEEEtran.bst $(wildcard figures/*)
 
 .PHONY: all latexmk clean
 

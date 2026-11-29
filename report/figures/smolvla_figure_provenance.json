@@ -1,0 +1,117 @@
+{
+  "description": "Recorded simulation frames; panel layout/text only. No new simulator rollouts or AI-generated imagery.",
+  "teacher_examples": [
+    {
+      "recipe": "new_view",
+      "source_file": "teacher_new_view_object_939.mp4",
+      "source_sha256": "639d255eb66913c97e362954bd843f37ae9ec325d72f779dc62695a3b32819af",
+      "suite": "libero_object",
+      "task_id": 939,
+      "seed": 7,
+      "success": true,
+      "frame_count": 127,
+      "displayed_frame_indices": [
+        0,
+        63,
+        126
+      ],
+      "playback_fps": 20,
+      "cameras": "Scene on left; wrist on right. Uncropped original 512x256 frame."
+    },
+    {
+      "recipe": "new_view_blur",
+      "source_file": "teacher_new_view_blur_object_939.mp4",
+      "source_sha256": "9bcdb96e9f5a2f46df823399d93ef2b57b61f39a5aa5bebceafaa016b1a4df7d",
+      "suite": "libero_object",
+      "task_id": 939,
+      "seed": 7,
+      "success": true,
+      "frame_count": 128,
+      "displayed_frame_indices": [
+        0,
+        63,
+        127
+      ],
+      "playback_fps": 20,
+      "cameras": "Scene on left; wrist on right. Uncropped original 512x256 frame."
+    },
+    {
+      "recipe": "new_view_dual_blur",
+      "source_file": "teacher_new_view_dual_blur_object_939.mp4",
+      "source_sha256": "4dc8a6c189df865f3a08351665b99ead5d0d4d1ecc118d5f9f63eba70e37211d",
+      "suite": "libero_object",
+      "task_id": 939,
+      "seed": 7,
+      "success": true,
+      "frame_count": 135,
+      "displayed_frame_indices": [
+        0,
+        67,
+        134
+      ],
+      "playback_fps": 20,
+      "cameras": "Scene on left; wrist on right. Uncropped original 512x256 frame."
+    }
+  ],
+  "student_examples": [
+    {
+      "source_file": "libero_object_620_Robot_Initial_States.mp4",
+      "source_sha256": "3da136fa250fee2b737be3d72eac7f64ecbc85dfd7a905040da146f0b6e42f8e",
+      "suite": "libero_object",
+      "task_id": 620,
+      "success": true,
+      "steps": 166,
+      "frame_count": 43,
+      "displayed_frame_indices": [
+        0,
+        21,
+        42
+      ],
+      "recording": "Historical WSL SmolVLA smoke test; scene camera only.",
+      "checkpoint_provenance": "Historical recording; not attributed to combined-v3 or repaired checkpoint.",
+      "timing": "Sampled stored frames; clip length is not wall-clock rollout duration."
+    },
+    {
+      "source_file": "libero_spatial_608_Camera_Viewpoints.mp4",
+      "source_sha256": "1b48cb8e7d6bdbb4a22e367b05f2f8ae15a7c09e7853fe0a4ac4aa7a7aa80b16",
+      "suite": "libero_spatial",
+      "task_id": 608,
+      "success": false,
+      "steps": 220,
+      "frame_count": 56,
+      "displayed_frame_indices": [
+        0,
+        27,
+        55
+      ],
+      "recording": "Historical WSL SmolVLA smoke test; scene camera only.",
+      "checkpoint_provenance": "Historical recording; not attributed to combined-v3 or repaired checkpoint.",
+      "timing": "Sampled stored frames; clip length is not wall-clock rollout duration."
+    }
+  ],
+  "quantitative_inputs": {
+    "clean_full_10030_base_v3_spatial_repair_per_task.csv": "bfcc0f6a18c5eebff5e6866a6cb4df5d0ced2f1af699eca5c901fe9d186af1e4",
+    "clean_holdout_4295_base_v3_spatial_repair_per_task.csv": "a7b205ff8e262ce877bcf59d5a88e5246ff6e8981ad2314acbd34243aafe5e7d",
+    "standard_base_v3_spatial_repair_per_episode.csv": "451671580596989fd2328031afe4533f12909239235c8e75ce8175896340b1cf"
+  },
+  "quantitative_values_percent": {
+    "full_clean": {
+      "base": 53.559322033898304,
+      "v3_spatial_repair": 54.16749750747757
+    },
+    "frozen_clean": {
+      "base": 53.0151338766007,
+      "v3_spatial_repair": 48.84749708963911
+    },
+    "original_libero": {
+      "base": 82.05,
+      "v3_spatial_repair": 71.25
+    }
+  },
+  "warning": "Examples are selected qualitative recordings. No matched base/v3/repair rollout-video comparison is available locally. Quantitative bars use full archived outcome sets, not clip outcomes.",
+  "figure_sha256": {
+    "smolvla_recovery_outcomes.png": "256aac5207b50014914e63ec936d7eee835b870e7679e23eb62ed5dcb273bafd",
+    "smolvla_student_rollout_examples.png": "35800b9b4ca4395e5e430d5c9327fdca6a538b0a53e3e9272f20ee06b36f5be8",
+    "smolvla_teacher_rollout_storyboard.png": "ec2e33ebac6d54bf7f09a5ccdf9f4f3523a12952a8c95ec3de1daa81b5b6922e"
+  }
+}
