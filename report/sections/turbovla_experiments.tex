@@ -1,0 +1,51 @@
+\subsection{TurboVLA and OpenVLA-OFT evaluation protocol}
+\label{sec:turbovla-protocol}
+% Sources: docs/findings/METHODS.md (sections 3, 5, 6), cluster/eval_kit/README.md, docs/oft_reference.md,
+% docs/plans/PLAN_test1_instruction_leak.md, docs/findings/RESULTS.md (sections 6 and 8).
+We evaluate every model on all 10,030 LIBERO-Plus variants, one trial each, in
+a single fixed order shared by all runs. The order cycles through the 28
+suite-and-category cells, so partial runs stay balanced. Each episode is
+rendered at 256 pixels, starts from the first saved initial state, takes ten
+settling steps, and runs for at most 220/280/300/520 steps on the
+Spatial/Object/Goal/Long suites. Each predicted action chunk executes open loop:
+eight actions for OpenVLA-OFT and twelve for TurboVLA. The simulator stack is
+MuJoCo 3.2.0 and robosuite 1.4.1 (Sec.~\ref{sec:compute}). OpenVLA-OFT runs
+behind an HTTP action server, which we checked returns actions identical to
+OFT's in-process path. The environment seed is seven for TurboVLA and zero for
+OpenVLA-OFT; rerunning 500 variants of OpenVLA-OFT+ at seed seven changed its
+success rate by 1.2 points ($p\approx0.38$), so the seed does not drive the
+comparison. Model families in this project use different MuJoCo versions (3.2.0
+here, 3.8.1 for teacher-data SmolVLA and 3.3.0 for plainly fine-tuned SmolVLA),
+so success rates across families are references rather than paired comparisons.
+On original LIBERO~\cite{libero2023}, we run 50 trials on each of the 40 tasks
+(2,000 episodes) with each model's own evaluator. All per-variant outcomes and
+summary reports are published with the code~\cite{turbovla_results2026}.
+
+LIBERO-Plus builds each instruction from the variant's file name, so 8,493 of
+the 10,030 instructions (every category except Language) carry appended
+perturbation codes such as ``noise 3'' or ``view 0 0 100 2 352 initstate 0''.
+For the instruction ablation, we replace each of these with a clean
+instruction: the original LIBERO instruction of the variant's parent task,
+found by longest-prefix match. Every affected variant maps to exactly one of
+the 40 original instructions. The 1,537 Language variants, whose rewording is
+the intended perturbation, keep their official instructions. We fixed two 
+hypotheses before running: TurboVLA would gain at least three points, and
+OpenVLA-OFT would be insensitive. Stage~A runs the first 1,000 affected variants
+for every model, and stage~B runs all 8,493 for fine-tuned TurboVLA and
+OpenVLA-OFT+. Each clean run is paired with the same model's official run at the
+same seed and initial state, a 200-variant same-seed rerun of the official run 
+measures the noise floor, and paired outcomes are compared with McNemar tests.
+
+We measure speed at batch size one on one A30, end to end from a fixed sample
+LIBERO observation to unnormalized actions, including preprocessing and
+excluding simulation. Both models run in bfloat16; TurboVLA is timed over 300
+queries after 50 warm-up queries, and OpenVLA-OFT+ over 500 after 100. Because
+the models execute different numbers of actions per query, we report latency
+per query and per executed action (query latency divided by chunk length),
+together with peak GPU memory.
+
+Single outcomes are noisy. The same released TurboVLA, evaluated on a desktop
+and on Turing with different MuJoCo builds, scores 44.6\% and 45.5\% but agrees
+on only 86.7\% of individual variants, and rerunning a model at the same seed
+on the same machine flips 1.5--4\% of outcomes. We therefore report category
+and suite rates with paired tests, not results on individual variants.

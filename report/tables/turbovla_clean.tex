@@ -1,0 +1,22 @@
+\begin{table}[tb]
+\centering
+\footnotesize
+\caption{Clean-instruction success by perturbation, all 10,030 variants (\%).}
+\label{tab:turbovla-clean}
+\begin{tabular}{lrrrr}
+\toprule
+Perturbation & OFT+ & TurboVLA & Difference & $p$ \\
+\midrule
+Camera & 95.8 & 92.2 & $-$3.6 & $1\times10^{-5}$ \\
+Robot states & 27.5 & 53.8 & +26.3 & $2\times10^{-69}$ \\
+Language & 85.7 & 73.1 & $-$12.6 & $9\times10^{-28}$ \\
+Light & 95.8 & 95.3 & $-$0.5 & 0.62 \\
+Background & 96.9 & 95.1 & $-$1.9 & 0.02 \\
+Sensor noise & 95.2 & 96.3 & +1.1 & 0.15 \\
+Layout & 74.9 & 75.4 & +0.5 & 0.66 \\
+All & 80.5 & 82.1 & +1.5 & $1\times10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize TurboVLA: fine-tuned. Difference: TurboVLA minus OpenVLA-OFT+. $p$: McNemar, paired by variant; the environment seeds differ (zero and seven), so pairing is approximate.\end{minipage}
+\end{table}

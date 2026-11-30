@@ -1,0 +1,65 @@
+\subsection{TurboVLA robustness, fine-tuning gains and instruction sensitivity}
+\label{sec:turbovla-results}
+% Sources: docs/findings/RESULTS.md (sections 1-7), results/{turbovla,oft,robustness}/, docs/data/.
+% Tables: python3 tools/generate_turbovla_tables.py. Figure: python3 tools/generate_turbovla_figures.py <video root>.
+\input{tables/turbovla_headline}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{turbovla_rollout_grid.png}
+\caption{One recorded trial per model on five LIBERO-Plus variants, one per column. The top row shows the
+perturbed starting scene; the other rows show each episode's final scene-camera frame, outlined green for
+success and red for failure. The variants were selected to illustrate the fine-tuning gains and are not
+representative of success rates. TurboVLA episodes use environment seed seven and OpenVLA-OFT+ episodes seed
+zero.}
+\label{fig:turbovla-rollouts}
+\end{figure*}
+Table~\ref{tab:turbovla-headline} summarizes the four models. Our
+evaluations reproduce the published LIBERO-Plus results closely:
+OpenVLA-OFT scores 68.7\% against 67.9\% reported for OpenVLA-OFT$_m$, and
+OpenVLA-OFT+ scores 80.5\% against 79.5\%~\cite{liberoplus2025}. The released
+TurboVLA reaches 45.5\%, the lowest of the four models, and loses most heavily
+under camera, sensor-noise and background perturbations
+(Table~\ref{tab:turbovla-categories}).
+
+Fine-tuning on the LIBERO-Plus training data raises TurboVLA from 45.5\% to
+68.9\%, a gain of 23.5 points (95\% confidence interval $\pm1.0$). Paired by
+variant, 2,775 variants succeed only after fine-tuning and 422 only before.
+Every perturbation category improves significantly, led by Camera (+49.2),
+Sensor Noise (+41.5) and Background (+33.1). The same data took OpenVLA-OFT to
+OpenVLA-OFT+, a gain of 11.8 points, so the compact model gains twice as much
+and reaches the LIBERO-trained OpenVLA-OFT under official instructions. Fine-tuning
+does not cost original-LIBERO performance: TurboVLA rises from 93.8\% to
+96.5\% ($p\approx2\times10^{-5}$), with the largest gain on the Long suite
+(86.6\% to 93.0\%). Figure~\ref{fig:turbovla-rollouts} shows examples in which
+the released model fails and the fine-tuned model succeeds.
+
+\input{tables/turbovla_categories}
+
+The instruction ablation separates the models sharply
+(Table~\ref{tab:turbovla-leak}). Clean instructions raise fine-tuned TurboVLA
+by 15.6 points on the 8,493 affected variants, and the released model by a
+similar 15.1 points on the first 1,000. OpenVLA-OFT gains 3.0 points
+($p=0.010$), mostly on Camera variants, while OpenVLA-OFT+ is unchanged
+(+0.1, $p=0.87$). TurboVLA's fine-tuning gain is not an artifact of the leak:
+on the same 1,000 variants it is 26.7 points with official instructions and
+27.5 with clean ones.
+
+\input{tables/turbovla_leak}
+
+With clean instructions for both models, fine-tuned TurboVLA reaches 82.1\% on
+all 10,030 variants against 80.5\% for OpenVLA-OFT+, a lead of 1.5 points
+($p\approx1\times10^{-4}$; 858 variants succeed only with TurboVLA and 703
+only with OpenVLA-OFT+). The lead is not uniform across categories
+(Table~\ref{tab:turbovla-clean}). TurboVLA is far stronger from unusual robot
+initial states (+26.3) and leads there even with official instructions
+(Table~\ref{tab:turbovla-categories}). It remains weaker on reworded
+instructions ($-$12.6), camera viewpoints ($-$3.6) and backgrounds ($-$1.9).
+The remaining categories do not differ significantly.
+
+\input{tables/turbovla_clean}
+
+TurboVLA reaches this level at a fraction of the cost. It has 35 times fewer
+parameters than OpenVLA-OFT+, uses 0.43\,GB of peak GPU memory against
+15.0\,GB, and answers a query in 30.7\,ms against 143.3\,ms. Because it also
+executes twelve actions per query instead of eight, its cost per executed
+action is 2.56\,ms against 17.9\,ms, 7.0 times lower.

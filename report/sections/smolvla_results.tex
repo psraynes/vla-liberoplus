@@ -14,15 +14,15 @@ Standard results for these three early adaptations have aggregate-only
 local evidence; base, v3 and repair additionally have per-episode exports.
 
 Combined-v3 improves full official LIBERO-Plus success from 26.73\% to
-45.57\%, but instruction cleaning changes this interpretation. With canonical
-wording, the base reaches 53.56\% while v3 reaches 39.89\%. On the frozen clean
+45.57\%, but the instruction ablation changes this interpretation. With clean
+instructions, the base reaches 53.56\% while v3 reaches 39.89\%. On the frozen clean
 subset, v3 reaches 29.38\% against the base's 53.02\%. Its original-LIBERO
 score also falls to 52.90\%, including only 0.40\% on Spatial. Thus, the
-official-prompt gain does not establish a general improvement in manipulation.
+official-instruction gain does not establish a general improvement in manipulation.
 
 The Spatial continuation recovers full-clean success to 54.17\%, frozen-clean
 success to 48.85\%, and original LIBERO to 71.25\%: gains of 14.28, 19.46
-and 18.35 percentage points over v3. All four suites improve over v3.
+and 18.35 points over v3. All four suites improve over v3.
 Spatial remains below base (Table~\ref{tab:smolvla-suites}). Full-clean
 Camera and Sensor Noise success exceed base by 13.20 and 21.86 points,
 respectively; Background, Light, Layout and Robot-state deficits persist
@@ -32,7 +32,7 @@ respectively; Background, Light, Layout and Robot-state deficits persist
 \input{tables/smolvla_categories}
 
 The repaired model's full-clean lead over base is only 0.61 points:
-1,734 tasks succeed only with repair and 1,673 only with base. The nominal
+1,734 variants succeed only with repair and 1,673 only with base. The nominal
 exact conditional McNemar test gives $p=0.304$. Repair remains 4.17 points
 below base on the frozen clean subset and 10.80 points below on original
 LIBERO. These outcomes support substantial partial recovery, rather than

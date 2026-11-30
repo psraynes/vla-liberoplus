@@ -39,7 +39,7 @@ for name, outcomes in (('Full clean LIBERO-Plus', full), ('Frozen clean subset',
     base_rate, repair_rate = (rate(outcomes, arm) for arm in arms)
     final_rows.append([name, f'{len(outcomes):,}', f'{base_rate:.2f}', f'{repair_rate:.2f}', f'{repair_rate - base_rate:+.2f}'])
 write('smolvla_final_results', 'Final SmolVLA success rates (\\%).', 'tab:smolvla-final-results', 'lrrrr',
-      r'Evaluation & $n$ & Base & Spatial repair & Change (pp)', final_rows, True,
+      r'Evaluation & $n$ & Base & Spatial repair & Change (points)', final_rows, True,
       'The full clean set includes some teacher source variants. The frozen clean subset excludes those IDs and was used during development. Original LIBERO counts episodes.')
 groups=defaultdict(list)
 for r in full:groups[r['suite']].append(r)

@@ -5,9 +5,7 @@ saved initial state, ten settling steps, and Spatial/Object/Goal/Long horizons
 of 220/280/300/520 steps. The adapter uses two $256\times256$ images rotated
 by $180^\circ$, an eight-dimensional robot state, seven-dimensional relative
 actions, and ten executed actions per policy query. The simulator stack is
-MuJoCo 3.8.1 and robosuite 1.4.1 with LeRobot 0.6.1. Because other model families
-in this project use MuJoCo 3.2.0, cross-family success rates are separate-protocol
-references rather than exact paired comparisons. All SmolVLA artifacts include
+MuJoCo 3.8.1 and robosuite 1.4.1 with LeRobot 0.6.1. All SmolVLA artifacts include
 task lists, checkpoint identifiers and protocol cards~\cite{smolvla_results2026}.
 
 We first freeze a 4,295-variant evaluation subset, excluding those source IDs
@@ -16,16 +14,14 @@ released variants. The full set contains some teacher source variants and
 is not wholly held out. The frozen subset shares task families with training
 and was inspected repeatedly during development; it is not a blind final test.
 
-For the instruction ablation, we replace filename-derived simulation metadata
-with canonical task wording for 8,493 non-Language variants. We retain the
-1,537 intentional Language variants. Base and v3 reuse their unchanged official
-Language outcomes; the repaired checkpoint reruns all 10,030 clean tasks.
-The environment and checkpoint stay fixed within each prompt comparison.
+We apply the instruction ablation of Sec.~\ref{sec:turbovla-protocol}. Base and v3 reuse their unchanged official
+Language outcomes; the repaired checkpoint reruns all 10,030 variants with clean instructions.
+The environment and checkpoint stay fixed within each instruction comparison.
 Separately, original LIBERO uses 40 tasks with 50 initial states each
 (2,000 episodes), seeds $7+e$ for episode index $e$, and horizons
 280/280/300/520. We report our measured results, not model-card scores.
 
-Shared speed measurements use an NVIDIA A30, batch size one, the team's fixed
+SmolVLA speed measurements use an NVIDIA A30, batch size one, the team's fixed
 OpenVLA-OFT observation, 50 warmup queries and 300 synchronized fresh queries
 per checkpoint in separate processes. End-to-end timing includes preprocessing,
 inference, postprocessing and host action transfer, excluding simulation.

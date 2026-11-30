@@ -9,8 +9,8 @@ retention problem. It does not establish catastrophic forgetting as the
 sole cause, because instruction distribution, sampling, learning rate and
 training budget also change.
 
-Prompt cleaning exposes a second limitation: gains under metadata-containing
-instructions can disappear with canonical wording. The measured sensitivity
+The instruction ablation exposes a second limitation: gains under official
+instructions can disappear with clean instructions. The measured sensitivity
 motivates reporting both conditions. It does not prove that the model learned
 a particular metadata shortcut without an intervention that isolates it.
 The full benchmark also overlaps some teacher source variants, so its slight
@@ -20,16 +20,3 @@ confirmation protocol or additional seeds, and repaired-checkpoint profiling.
 
 Simulation-only results and selected successful teacher trajectories limit
 what we can conclude about physical robots and difficulty coverage.
-
-\subsubsection{Model provenance and publication}
-The public project repository distributes code, documentation and evaluation
-measurements. The released SmolVLA base and the $\pi_{0.5}$ teacher have
-separate upstream terms. We plan to handle student checkpoints trained to
-imitate the teacher as Gemma Model Derivatives under Sec.~1.1(e), including
-the Spatial continuation, because they learn behavior from generated teacher
-actions. The Gemma terms distinguish generated outputs from the models trained
-to imitate them~\cite{gemmaterms}. A checkpoint release would include the
-applicable agreement, downstream use restrictions, modification notices,
-and the model-distribution notice. Upstream license and attribution files
-for retained SmolVLA components would accompany the release. The code and
-results repository is separate from that model release.

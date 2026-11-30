@@ -1,0 +1,27 @@
+\section{Model Availability and Licensing}
+\label{sec:provenance}
+% Shared by all model families. Sources: THIRD_PARTY_LICENSES.md, cluster/smolvla/MODEL_LICENSES.md.
+The public project repository distributes code, documentation and evaluation
+measurements.
+
+TurboVLA's released checkpoints contain parameters derived from DINOv3 and are
+distributed under the DINOv3 License. Our fine-tuned TurboVLA is a derivative
+work, so a release would have to be made under that license, include a copy of
+it, and display ``Built with DINOv3''; the license also requires publications
+to acknowledge the use of DINOv3 (see the Acknowledgment)~\cite{dinov3license}.
+OpenVLA-OFT and OpenVLA-OFT+ are fine-tuned from OpenVLA, whose authors state
+that their models derive from Llama~2 and are subject to its community
+license~\cite{openvla2024}. We use both OFT checkpoints as released and do not
+redistribute them; any redistribution would need to follow that
+license~\cite{llama2license}.
+
+The released SmolVLA base and the $\pi_{0.5}$ teacher have
+separate upstream terms. We plan to handle student checkpoints trained to
+imitate the teacher as Gemma Model Derivatives under Sec.~1.1(e), including
+the Spatial continuation, because they learn behavior from generated teacher
+actions. The Gemma terms distinguish generated outputs from the models trained
+to imitate them~\cite{gemmaterms}. A checkpoint release would include the
+applicable agreement, downstream use restrictions, modification notices,
+and the model-distribution notice. Upstream license and attribution files
+for retained SmolVLA components would accompany the release. The code and
+results repository is separate from that model release.

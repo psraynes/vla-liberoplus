@@ -1,0 +1,19 @@
+\begin{table}[tb]
+\centering
+\footnotesize
+\caption{Effect of clean instructions on the affected variants (\%).}
+\label{tab:turbovla-leak}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & $n$ & Official & Clean & Change & $p$ \\
+\midrule
+OpenVLA-OFT & 1,000 & 67.1 & 70.1 & +3.0 & 0.010 \\
+OpenVLA-OFT+ & 8,493 & 79.6 & 79.6 & +0.1 & 0.87 \\
+TurboVLA released & 1,000 & 44.2 & 59.3 & +15.1 & $2\times10^{-21}$ \\
+TurboVLA fine-tuned & 8,493 & 68.2 & 83.7 & +15.6 & $5\times10^{-214}$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize $n=1{,}000$: stage A, the first 1,000 affected variants. $p$: McNemar, paired with the same model's official run.\end{minipage}
+\end{table}

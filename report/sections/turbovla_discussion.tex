@@ -1,0 +1,64 @@
+\subsection{Interpretation of the TurboVLA and OpenVLA-OFT experiments}
+\label{sec:turbovla-discussion}
+% Sources: docs/findings/RESULTS.md (sections 5-7), docs/findings/GAPS.md.
+Robustness fine-tuning transfers to the compact model. One epoch on the
+data used to train OpenVLA-OFT+, under four hours on two A30 GPUs, raises
+TurboVLA by 23.5 points without reducing original-LIBERO success. The large
+model gained 11.8 points from the same data. Part of TurboVLA's larger gain
+reflects its lower starting point, but the comparison shows that a compact
+model without a language model benefits at least as much from robustness
+fine-tuning as a 7.5-billion-parameter one. The gains concentrate where the
+training data supplies new visual conditions (camera, sensor noise and
+background) and are smallest for robot initial states and reworded
+instructions.
+
+With clean instructions, fine-tuned TurboVLA matches and slightly exceeds
+OpenVLA-OFT+ while using 35 times fewer parameters and 7.0 times less
+computation time per executed action. This extends the TurboVLA authors'
+finding that a compact model can match much larger VLAs on original
+LIBERO~\cite{turbovla2026} to a benchmark built around perturbations. On
+LIBERO-Plus, model size alone is not a barrier to robust performance.
+
+The instruction leak affects the two model families very differently. TurboVLA's
+BERT encoder reads at most 21 tokens and clean instructions are 6 to 21 tokens
+long, so the appended codes displace real task words; they reach the model in
+7,820 of the 8,493 affected variants. OpenVLA-OFT reads the full prompt.
+OpenVLA-OFT reacts slightly to clean instructions and OpenVLA-OFT+ not at all,
+which suggests that ignoring the codes is partly learned during LIBERO-Plus
+fine-tuning. TurboVLA trained on the same data remains equally affected,
+consistent with the truncation explanation: learning to ignore the codes cannot
+recover task words they have already pushed out of the input. With two model
+families and one form of leak, however, these results cannot establish whether
+large or small models handle instruction leakage better in general.
+
+The leak also changes how LIBERO-Plus results should be read. Clean
+instructions are our reconstruction, not an official protocol, so we keep
+official-instruction scores as our headline results. Yet the leak reverses the
+ranking of our two strongest models: under official instructions, OpenVLA-OFT+
+leads fine-tuned TurboVLA by 11.6 points; under clean instructions, TurboVLA
+leads by 1.5. The SmolVLA experiments show the same sensitivity
+(Sec.~\ref{sec:smolvla-results}). We therefore recommend that work reporting
+LIBERO-Plus results also report clean-instruction results, so that robustness to
+perturbations is not confounded with sensitivity to instruction metadata.
+
+The compact model still trails on three kinds of variant: reworded
+instructions remain its largest deficit ($-$12.6 points against OpenVLA-OFT+),
+the Goal suite remains its weakest under official instructions (40.1\%), and
+changed camera viewpoints still cost 3.6 points. Our experiments do not
+isolate the causes of these deficits, and each warrants further
+investigation. One avenue concerns the text encoder: following the TurboVLA
+authors' training configuration~\cite{turbovla2026}, our recipe keeps BERT
+frozen, so fine-tuning adapts only how TurboVLA uses fixed language features.
+Unfreezing or partially fine-tuning the encoder on the LIBERO-Plus instructions
+would test whether the reworded-instruction gap is a property of the model or 
+of this recipe.
+
+These conclusions have limits. Each variant runs once, fine-tuning uses one
+training seed, and all results come from simulation. The environment seeds
+differ between TurboVLA and OpenVLA-OFT, so cross-family pairing is
+approximate, although a seed-seven check on OpenVLA-OFT+ moved its score by
+only 1.2 points. Finally, the released TurboVLA checkpoint scores 93.8\% on
+original LIBERO against 97.6\% in its paper, consistently on two machines; the
+released weights most likely differ from those evaluated in the paper. The
+fine-tuning comparison is unaffected, because the released and fine-tuned
+models were measured the same way.

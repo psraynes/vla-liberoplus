@@ -1,0 +1,220 @@
+{
+ "description": "Recorded LIBERO-Plus evaluation frames (scene camera only); layout, borders and labels added. No new rollouts, edits or generated imagery.",
+ "panels": [
+  {
+   "run": "lp_eval_full_videos",
+   "suite": "libero_goal",
+   "task_id": 755,
+   "category": "Camera viewpoint",
+   "success": false,
+   "file": "lp_eval_full_videos/libero_goal/task0755_failure.mp4",
+   "sha256": "0299d07c4c0e6ed9a921bb56530f65efc9633d7c38d12a9d871448fb4e5f6f63",
+   "frame_count": 300,
+   "fps": 20.0,
+   "displayed_frames": [
+    0,
+    299
+   ]
+  },
+  {
+   "run": "lp_eval_ft_videos",
+   "suite": "libero_goal",
+   "task_id": 755,
+   "category": "Camera viewpoint",
+   "success": true,
+   "file": "lp_eval_ft_videos/libero_goal/task0755_success.mp4",
+   "sha256": "1406cfd326540fec5c0c3947607df0abdb7ec3d6f6a5f469d59ac04eeef53107",
+   "frame_count": 84,
+   "fps": 20.0,
+   "displayed_frames": [
+    83
+   ]
+  },
+  {
+   "run": "lp_eval_oftplus_videos",
+   "suite": "libero_goal",
+   "task_id": 755,
+   "category": "Camera viewpoint",
+   "success": true,
+   "file": "lp_eval_oftplus_videos/libero_goal/task0755_success.mp4",
+   "sha256": "bece5be3ce209b28f63eabd1e6c32552d49e2583470a97cb127994b76cdc9428",
+   "frame_count": 70,
+   "fps": 20.0,
+   "displayed_frames": [
+    69
+   ]
+  },
+  {
+   "run": "lp_eval_full_videos",
+   "suite": "libero_object",
+   "task_id": 2257,
+   "category": "Light",
+   "success": false,
+   "file": "lp_eval_full_videos/libero_object/task2257_failure.mp4",
+   "sha256": "d2c3b142ab09272c99b7ad68b853a7b5c11f67f5dd8fdad724e89cb29fddc98d",
+   "frame_count": 280,
+   "fps": 20.0,
+   "displayed_frames": [
+    0,
+    279
+   ]
+  },
+  {
+   "run": "lp_eval_ft_videos",
+   "suite": "libero_object",
+   "task_id": 2257,
+   "category": "Light",
+   "success": true,
+   "file": "lp_eval_ft_videos/libero_object/task2257_success.mp4",
+   "sha256": "94c52a70f888de413d7ddea24209ed9f841245c7a23c03ac0197382a68ccf2eb",
+   "frame_count": 134,
+   "fps": 20.0,
+   "displayed_frames": [
+    133
+   ]
+  },
+  {
+   "run": "lp_eval_oftplus_videos",
+   "suite": "libero_object",
+   "task_id": 2257,
+   "category": "Light",
+   "success": true,
+   "file": "lp_eval_oftplus_videos/libero_object/task2257_success.mp4",
+   "sha256": "11c8af63c4bd4c061c6e59991b3c3aa9688d025e17209d66ba080a66821285e9",
+   "frame_count": 125,
+   "fps": 20.0,
+   "displayed_frames": [
+    124
+   ]
+  },
+  {
+   "run": "lp_eval_full_videos",
+   "suite": "libero_goal",
+   "task_id": 1552,
+   "category": "Sensor noise",
+   "success": false,
+   "file": "lp_eval_full_videos/libero_goal/task1552_failure.mp4",
+   "sha256": "c234ea8e7ad0c2e687a0190c4656c9f4e45f130fc61c7899f30f2e14bafc544b",
+   "frame_count": 300,
+   "fps": 20.0,
+   "displayed_frames": [
+    0,
+    299
+   ]
+  },
+  {
+   "run": "lp_eval_ft_videos",
+   "suite": "libero_goal",
+   "task_id": 1552,
+   "category": "Sensor noise",
+   "success": true,
+   "file": "lp_eval_ft_videos/libero_goal/task1552_success.mp4",
+   "sha256": "b046bd5e07d67f855409e099acbbec579a112ef2555234c3560cd26814a4305a",
+   "frame_count": 93,
+   "fps": 20.0,
+   "displayed_frames": [
+    92
+   ]
+  },
+  {
+   "run": "lp_eval_oftplus_videos",
+   "suite": "libero_goal",
+   "task_id": 1552,
+   "category": "Sensor noise",
+   "success": true,
+   "file": "lp_eval_oftplus_videos/libero_goal/task1552_success.mp4",
+   "sha256": "7efefad501f66e8635f888bbd0e5f9c66b2f09aca96ef381ad833e8ca369ae4c",
+   "frame_count": 74,
+   "fps": 20.0,
+   "displayed_frames": [
+    73
+   ]
+  },
+  {
+   "run": "lp_eval_full_videos",
+   "suite": "libero_object",
+   "task_id": 57,
+   "category": "Background",
+   "success": false,
+   "file": "lp_eval_full_videos/libero_object/task0057_failure.mp4",
+   "sha256": "e199a8e7b74e2641e0a5e33c922032eaa1c72954619ef3d06481660caca103f0",
+   "frame_count": 280,
+   "fps": 20.0,
+   "displayed_frames": [
+    0,
+    279
+   ]
+  },
+  {
+   "run": "lp_eval_ft_videos",
+   "suite": "libero_object",
+   "task_id": 57,
+   "category": "Background",
+   "success": true,
+   "file": "lp_eval_ft_videos/libero_object/task0057_success.mp4",
+   "sha256": "4e95e2a12ab540c98b5246e897a5740c34bb5e03975d06abae9fd0afce989afc",
+   "frame_count": 125,
+   "fps": 20.0,
+   "displayed_frames": [
+    124
+   ]
+  },
+  {
+   "run": "lp_eval_oftplus_videos",
+   "suite": "libero_object",
+   "task_id": 57,
+   "category": "Background",
+   "success": true,
+   "file": "lp_eval_oftplus_videos/libero_object/task0057_success.mp4",
+   "sha256": "af0451284e91e53d7c94f9e7d3c88b53608642bbf2621a28aa3036b36972d368",
+   "frame_count": 152,
+   "fps": 20.0,
+   "displayed_frames": [
+    151
+   ]
+  },
+  {
+   "run": "lp_eval_full_videos",
+   "suite": "libero_spatial",
+   "task_id": 269,
+   "category": "Robot initial state",
+   "success": false,
+   "file": "lp_eval_full_videos/libero_spatial/task0269_failure.mp4",
+   "sha256": "d81cfcc3f70c1776e278d4d7d00f13bbc8de43d4fd3920c8809f8800defb79b4",
+   "frame_count": 220,
+   "fps": 20.0,
+   "displayed_frames": [
+    0,
+    219
+   ]
+  },
+  {
+   "run": "lp_eval_ft_videos",
+   "suite": "libero_spatial",
+   "task_id": 269,
+   "category": "Robot initial state",
+   "success": true,
+   "file": "lp_eval_ft_videos/libero_spatial/task0269_success.mp4",
+   "sha256": "9c25c08911a906a1acc80c3745a444da4a58d3b60079909045200208e7d37f86",
+   "frame_count": 167,
+   "fps": 20.0,
+   "displayed_frames": [
+    166
+   ]
+  },
+  {
+   "run": "lp_eval_oftplus_videos",
+   "suite": "libero_spatial",
+   "task_id": 269,
+   "category": "Robot initial state",
+   "success": false,
+   "file": "lp_eval_oftplus_videos/libero_spatial/task0269_failure.mp4",
+   "sha256": "8c11b87c0dce9e06ca4c119a9b6db56ff2a757a937e5c3f158f481da70ccce0b",
+   "frame_count": 220,
+   "fps": 20.0,
+   "displayed_frames": [
+    219
+   ]
+  }
+ ]
+}
