@@ -1,0 +1,76 @@
+\subsection{SmolVLA adaptation and teacher-generated demonstrations}
+\label{sec:smolvla-method}
+% Declare the wide results float early so it can appear with the results on the next page.
+\input{tables/smolvla_final_results}
+\input{sections/smolvla_visuals_method}
+We study the released LIBERO-trained SmolVLA checkpoint~\cite{smolvla2025},
+with 450 million total parameters and approximately 100 million trainable
+parameters in our configuration. We first compare two 4,000-update adaptations
+from the same checkpoint: an unaltered-demonstration control and an image-noise
+arm using Gaussian readout noise, motion blur and JPEG corruption. Both use
+batch size two and training seed 42. Here, \emph{unaltered} refers to images;
+it does not mean that language instructions were cleaned.
+
+\subsubsection{Teacher policy and validation}
+We use LeRobot's LIBERO-fine-tuned $\pi_{0.5}$ checkpoint at the revision
+listed in~\cite{pi05liberocheckpoint}. The original $\pi_{0.5}$ work studies
+open-world manipulation~\cite{pi05paper}. The released checkpoint supplies
+continuous actions through a flow-matching head. The released configuration
+omits semantic subtask prediction and reinforcement learning. Our collection
+uses the action head with the task prompt. The implementation requires
+authenticated access to the PaliGemma tokenizer files~\cite{paligemma224}.
+On Turing we verify strict weight loading, saved eight-dimensional state
+statistics and finite seven-dimensional actions. The teacher succeeds in
+seven out of seven infrastructure checks across perturbation categories.
+A separate collection pilot yields 23 successful trajectories in 30
+attempts. These small checks establish collection readiness.
+
+\subsubsection{Rollout collection and dataset conversion}
+The teacher receives scene and wrist RGB images ($256\times256$), a task
+instruction, and an eight-dimensional state (end-effector position, axis-angle
+orientation, and two gripper positions). We use the saved checkpoint processors
+and execute ten actions before replanning. Each stored row pairs the
+pre-action observation with the seven-dimensional relative action issued to
+the simulator. We retain successful episodes and convert them to LeRobot
+format at 20 frames per second, checking camera shape, finite state and action
+values, and instruction consistency. The collection plan excludes the frozen
+4,295 evaluation source IDs. Multiple recipes from a source variant inherit
+its train or validation assignment.
+
+The initial camera-viewpoint and sensor-noise collection yields 1,412 successes
+from 1,804 variants. Its 1,263 training episodes support a 100,000-update
+student (teacher-v2), with 149 validation episodes retained. Expansion
+uses the same 1,804 source IDs per recipe with new views, new views with
+scene-camera Gaussian blur ($\sigma=2$ pixels), and new views with Gaussian
+blur ($\sigma=4$) on both cameras. Final yields are 1,744, 1,747 and 788
+successful episodes, respectively. The mild-blur count includes the successful
+retry of one failed save. Dual blur yields fewer successful demonstrations,
+so its representation in the training set reflects teacher success as well
+as the collection plan.
+
+Table~\ref{tab:smolvla-dataset} gives the recipe composition.
+Figure~\ref{fig:smolvla-teacher-rollouts} shows actual paired-camera observations
+from collection. In the dual-blur collector, the wrist image is blurred before
+both teacher prediction and capture; the scene-camera corruption is supplied
+by the environment. These are the observations used to generate the recorded
+actions, rather than a blur applied only to a report preview.
+\input{tables/smolvla_dataset}
+
+\subsubsection{Teacher-supervised student training and Spatial continuation}
+The combined dataset contains 5,105 training episodes (839,358 frames) and
+586 validation episodes (97,384 frames). We train from the released SmolVLA
+weights for 400,000 updates with batch size two and seed 42. The student learns
+from the recorded action labels with supervised imitation. The teacher stays
+fixed, and training uses no feature or logit matching. The combined data omit
+the Spatial suite. We perform no dedicated lighting or background augmentation.
+
+After evaluating v3, we collect Spatial demonstrations with canonical
+instructions. The new-view recipe yields 174 successes and the scene-blur
+recipe yields 175, from 181 variants per recipe. The 349 successes cover all
+ten Spatial tasks, with 310 training and 39 validation episodes. We combine
+them with replay into a dataset of 932 training episodes (123,184 frames)
+and 122 validation episodes (15,955 frames),
+balancing suite exposure and using canonical instructions. Spatial repair
+continues v3 for 20,000 updates with batch size eight, seed 42 and learning
+rate $10^{-5}$. A separate recovery run starts from released weights. The
+continuation changes coverage, replay balance, wording and optimization together.
