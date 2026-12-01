@@ -1,2 +1,49 @@
 \section{Related Work}\label{sec:related-work}
-% Write this section here.
+
+\subsection{Manipulation benchmarks and robustness}
+LIBERO~\cite{libero2023} is a simulated benchmark for language-conditioned
+manipulation. Its four standard suites (Spatial, Object, Goal and Long)
+each contain ten tasks and test variation in object layout, object
+identity, task goal and task length. LIBERO has become the standard
+evaluation for VLAs.
+LIBERO-Plus~\cite{liberoplus2025} keeps LIBERO's tasks but perturbs seven
+factors: camera viewpoint, robot initial state, language instruction,
+lighting, background texture, sensor noise and object layout. Across its
+10,030 variants, models that score highly on LIBERO lose much of their
+performance. MINERVA~\cite{minerva2026} questions what LIBERO success
+measures: a policy of only 0.54 million parameters reaches 95.1\% on the four
+standard suites but falls to 46--56\% under LIBERO-Plus perturbations. High
+LIBERO scores therefore do not by themselves indicate robustness, which is
+why we evaluate on LIBERO-Plus.
+
+\subsection{Large vision-language-action models}
+OpenVLA~\cite{openvla2024} is a 7-billion-parameter open-source VLA built on
+Llama~2~\cite{llama2} with fused DINOv2 and SigLIP image encoders and trained
+on 970,000 robot demonstrations. OpenVLA-OFT~\cite{openvlaoft2025} revisits
+how OpenVLA is fine-tuned, replacing token-by-token action generation with
+parallel decoding of continuous action chunks trained with an L1 loss. This
+raises LIBERO success from 76.5\% to 97.1\% and action throughput 26
+times. $\pi_0$~\cite{pi02024} pairs a pretrained vision-language model with a
+flow-matching action expert trained on data from several robot platforms,
+and $\pi_{0.5}$~\cite{pi05paper} extends it with co-training on
+heterogeneous data for generalization to new environments. These models are
+among the strongest VLAs, but they need data-center GPUs to train and
+substantial computation to run.
+
+\subsection{Compact and efficient VLAs}
+A second line of work reduces this cost. SmolVLA~\cite{smolvla2025} is a
+450-million-parameter VLA that trains on a single GPU, runs on consumer
+hardware, and reports performance comparable to VLAs ten times larger.
+VLA-Adapter~\cite{vlaadapter2025} uses a 0.5-billion-parameter backbone
+without robot pretraining and a lightweight policy module, and trains in
+about eight hours on a single consumer GPU. TurboVLA~\cite{turbovla2026}
+removes the language model entirely, pairing a DINOv3 image encoder with a
+BERT text encoder; with 216 million parameters it reports 97.6\% on LIBERO
+at real-time rates on a consumer GPU. Other work speeds up existing models
+instead of shrinking them: VLA-Cache~\cite{vlacache2025} reuses the
+computation for image tokens that do not change between frames, reaching
+up to 1.7 times lower latency with little loss in success. These compact
+and efficient models are evaluated mainly on unperturbed benchmarks such as
+LIBERO. Whether they
+remain robust under perturbation, and whether robustness fine-tuning helps
+them as it helps large models, is the question this work addresses.
