@@ -1,0 +1,29 @@
+\subsection{Fine-tuned SmolVLA evaluation protocol}
+\label{sec:smolvla-lpft-protocol}
+FT-full trained for about 19\,h on a 16\,GB laptop GPU (RTX 4090) and
+FT-expert for 10.5\,h on one A30; the later runs took about 13\,h each on one
+A30. For testing we used the team's evaluation code with the same plan order
+and environment seed seven as the other models
+(Sec.~\ref{sec:turbovla-protocol}). Every model, including the released one,
+runs all 10,030 LIBERO-Plus variants once, plus the 2,000 original LIBERO
+episodes. SmolVLA predicts 50 actions per query, of which we execute ten, with
+ten flow-matching steps. With sixteen workers on two A30 GPUs, a full
+LIBERO-Plus run takes about 5\,h.
+
+The SmolVLA container we used pins MuJoCo 3.3.0 (robosuite 1.4.1). TurboVLA
+uses 3.2.0 and the teacher-data SmolVLA runs use 3.8.1, and the difference
+shows: the same released model scores 27.85\% here and 26.73\% in the
+teacher-data setup. We therefore only make paired comparisons between the runs
+in this section.
+
+To find out how much of the gain depends on the codes, we reran FT-full and
+FT-codes with clean instructions on the 8,493 affected variants, using the
+team's clean-instruction evaluator. The 1,537 Language variants keep their
+official instruction, so for those the clean run is just a repeat of the
+official one, which gives us a direct look at run-to-run noise. We wrote down
+the decision rules before seeing any results. FT-reword would replace FT-codes
+only if it solved more than 7,069 of the 10,030 variants and stayed within two
+points of the released model on original LIBERO. And if FT-full and FT-codes
+ended up fewer than 170 variants apart on the 8,493 clean variants, we would
+conclude that FT-codes' gain comes from ignoring the codes. Paired differences
+are tested with exact McNemar tests.
