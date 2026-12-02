@@ -1,0 +1,1937 @@
+{
+ "version": 1,
+ "per_task": 20,
+ "written_from": "the 40 training instructions of lerobot/libero_plus only",
+ "benchmark_instructions_used": false,
+ "use": "Run P: each training instruction is replaced by one of its rewordings with a fixed probability",
+ "tasks": {
+  "pick up the book and place it in the back compartment of the caddy": {
+   "suite": "libero_10",
+   "must": [
+    [
+     "book"
+    ],
+    [
+     "back compartment",
+     "rear compartment"
+    ],
+    [
+     "caddy"
+    ]
+   ],
+   "never": [
+    "front compartment",
+    "left compartment",
+    "right compartment",
+    "mug",
+    "moka",
+    "basket",
+    "drawer",
+    "microwave",
+    "stove"
+   ],
+   "rewordings": [
+    "grab the book and put it in the back compartment of the caddy",
+    "take the book and set it in the back compartment of the caddy",
+    "place the book in the back compartment of the caddy",
+    "move the book into the back compartment of the caddy",
+    "put the book into the caddy's back compartment",
+    "the book should be placed in the back compartment of the caddy",
+    "please pick up the book and place it in the back compartment of the caddy",
+    "could you put the book in the back compartment of the caddy?",
+    "I need the book placed in the caddy's back compartment",
+    "your task is to pick up the book and put it in the back compartment of the caddy",
+    "lift the book and slide it into the back compartment of the caddy",
+    "Pick up the book, then place it in the back compartment of the caddy.",
+    "go ahead and pick up the book, then put it in the rear compartment of the caddy",
+    "find the book and place it inside the back compartment of the caddy",
+    "get the book into the back compartment of the caddy",
+    "make sure the book ends up in the back compartment of the caddy",
+    "first grasp the book, then place it in the caddy's back compartment",
+    "we want the book in the back compartment of the caddy, so pick it up and put it there",
+    "store the book in the rear compartment of the caddy",
+    "can you pick up the book and put it into the back compartment of the caddy?"
+   ]
+  },
+  "put both moka pots on the stove": {
+   "suite": "libero_10",
+   "must": [
+    [
+     "both moka pots",
+     "two moka pots",
+     "both of the moka pots",
+     "other moka pot"
+    ],
+    [
+     "on the stove",
+     "onto the stove",
+     "on top of the stove"
+    ]
+   ],
+   "never": [
+    "turn on",
+    "switch on",
+    "basket",
+    "mug",
+    "drawer",
+    "microwave",
+    "book"
+   ],
+   "rewordings": [
+    "place both moka pots on the stove",
+    "set both moka pots on the stove",
+    "move both moka pots onto the stove",
+    "put the two moka pots on the stove",
+    "pick up both moka pots and put them on the stove",
+    "both moka pots should be placed on the stove",
+    "please put both moka pots on the stove",
+    "could you put both moka pots on the stove?",
+    "I need both moka pots put on the stove",
+    "your task is to put both moka pots on the stove",
+    "take both of the moka pots and set them on the stove",
+    "Put both moka pots on the stove, please.",
+    "go ahead and place both moka pots onto the stove",
+    "put one moka pot on the stove and put the other moka pot on the stove as well",
+    "get both moka pots onto the stove",
+    "make sure both moka pots end up on the stove",
+    "move the two moka pots, one after the other, onto the stove",
+    "we want both moka pots on the stove, so place them there",
+    "there are two moka pots; put both of them on the stove",
+    "can you set both moka pots on top of the stove?"
+   ]
+  },
+  "put both the alphabet soup and the cream cheese box in the basket": {
+   "suite": "libero_10",
+   "must": [
+    [
+     "alphabet soup"
+    ],
+    [
+     "cream cheese box"
+    ],
+    [
+     "basket"
+    ]
+   ],
+   "never": [
+    "tomato sauce",
+    "butter",
+    "ketchup",
+    "milk",
+    "orange juice",
+    "bbq",
+    "salad dressing",
+    "chocolate pudding",
+    "mug",
+    "stove"
+   ],
+   "rewordings": [
+    "place both the alphabet soup and the cream cheese box in the basket",
+    "put the alphabet soup and the cream cheese box into the basket",
+    "move both the alphabet soup and the cream cheese box into the basket",
+    "pick up the alphabet soup and the cream cheese box and put them both in the basket",
+    "put the cream cheese box and the alphabet soup in the basket",
+    "the alphabet soup and the cream cheese box should both be placed in the basket",
+    "please put both the alphabet soup and the cream cheese box in the basket",
+    "could you put both the alphabet soup and the cream cheese box in the basket?",
+    "I need the alphabet soup and the cream cheese box put in the basket",
+    "your task is to put both the alphabet soup and the cream cheese box in the basket",
+    "take the alphabet soup and the cream cheese box and drop them into the basket",
+    "Put both the alphabet soup and the cream cheese box in the basket, please.",
+    "go ahead and place the alphabet soup and the cream cheese box inside the basket",
+    "put the alphabet soup in the basket and put the cream cheese box in the basket too",
+    "get both the alphabet soup and the cream cheese box into the basket",
+    "make sure the alphabet soup and the cream cheese box both end up in the basket",
+    "the basket should hold both the alphabet soup and the cream cheese box; put them in",
+    "we want the alphabet soup and the cream cheese box in the basket, so put them both in",
+    "collect the alphabet soup and the cream cheese box and place them in the basket",
+    "can you put the alphabet soup and the cream cheese box in the basket?"
+   ]
+  },
+  "put both the alphabet soup and the tomato sauce in the basket": {
+   "suite": "libero_10",
+   "must": [
+    [
+     "alphabet soup"
+    ],
+    [
+     "tomato sauce"
+    ],
+    [
+     "basket"
+    ]
+   ],
+   "never": [
+    "cream cheese",
+    "butter",
+    "ketchup",
+    "milk",
+    "orange juice",
+    "bbq",
+    "salad dressing",
+    "chocolate pudding",
+    "mug",
+    "stove"
+   ],
+   "rewordings": [
+    "place both the alphabet soup and the tomato sauce in the basket",
+    "put the alphabet soup and the tomato sauce into the basket",
+    "move both the alphabet soup and the tomato sauce into the basket",
+    "pick up the alphabet soup and the tomato sauce and put them both in the basket",
+    "put the tomato sauce and the alphabet soup in the basket",
+    "the alphabet soup and the tomato sauce should both be placed in the basket",
+    "please put both the alphabet soup and the tomato sauce in the basket",
+    "could you put both the alphabet soup and the tomato sauce in the basket?",
+    "I need the alphabet soup and the tomato sauce put in the basket",
+    "your task is to put both the alphabet soup and the tomato sauce in the basket",
+    "take the alphabet soup and the tomato sauce and drop them into the basket",
+    "Put both the alphabet soup and the tomato sauce in the basket, please.",
+    "go ahead and place the alphabet soup and the tomato sauce inside the basket",
+    "put the alphabet soup in the basket and put the tomato sauce in the basket too",
+    "get both the alphabet soup and the tomato sauce into the basket",
+    "make sure the alphabet soup and the tomato sauce both end up in the basket",
+    "the basket should hold both the alphabet soup and the tomato sauce; put them in",
+    "we want the alphabet soup and the tomato sauce in the basket, so put them both in",
+    "collect the alphabet soup and the tomato sauce and place them in the basket",
+    "can you put the alphabet soup and the tomato sauce in the basket?"
+   ]
+  },
+  "put both the cream cheese box and the butter in the basket": {
+   "suite": "libero_10",
+   "must": [
+    [
+     "cream cheese box"
+    ],
+    [
+     "butter"
+    ],
+    [
+     "basket"
+    ]
+   ],
+   "never": [
+    "alphabet soup",
+    "tomato sauce",
+    "ketchup",
+    "milk",
+    "orange juice",
+    "bbq",
+    "salad dressing",
+    "chocolate pudding",
+    "mug",
+    "stove"
+   ],
+   "rewordings": [
+    "place both the cream cheese box and the butter in the basket",
+    "put the cream cheese box and the butter into the basket",
+    "move both the cream cheese box and the butter into the basket",
+    "pick up the cream cheese box and the butter and put them both in the basket",
+    "put the butter and the cream cheese box in the basket",
+    "the cream cheese box and the butter should both be placed in the basket",
+    "please put both the cream cheese box and the butter in the basket",
+    "could you put both the cream cheese box and the butter in the basket?",
+    "I need the cream cheese box and the butter put in the basket",
+    "your task is to put both the cream cheese box and the butter in the basket",
+    "take the cream cheese box and the butter and drop them into the basket",
+    "Put both the cream cheese box and the butter in the basket, please.",
+    "go ahead and place the cream cheese box and the butter inside the basket",
+    "put the cream cheese box in the basket and put the butter in the basket too",
+    "get both the cream cheese box and the butter into the basket",
+    "make sure the cream cheese box and the butter both end up in the basket",
+    "the basket should hold both the cream cheese box and the butter; put them in",
+    "we want the cream cheese box and the butter in the basket, so put them both in",
+    "collect the cream cheese box and the butter and place them in the basket",
+    "can you put the cream cheese box and the butter in the basket?"
+   ]
+  },
+  "put the black bowl in the bottom drawer of the cabinet and close it": {
+   "suite": "libero_10",
+   "must": [
+    [
+     "black bowl"
+    ],
+    [
+     "bottom drawer"
+    ],
+    [
+     "close",
+     "closed",
+     "shut"
+    ]
+   ],
+   "never": [
+    "top drawer",
+    "middle drawer",
+    "plate",
+    "stove",
+    "mug",
+    "microwave",
+    "basket"
+   ],
+   "rewordings": [
+    "place the black bowl in the bottom drawer of the cabinet and close it",
+    "put the black bowl into the bottom drawer of the cabinet, then close the drawer",
+    "set the black bowl inside the bottom drawer of the cabinet and shut it",
+    "move the black bowl into the cabinet's bottom drawer and close the drawer",
+    "pick up the black bowl, put it in the bottom drawer of the cabinet, and close the drawer",
+    "the black bowl should go in the bottom drawer of the cabinet, and the drawer should then be closed",
+    "please put the black bowl in the bottom drawer of the cabinet and close it",
+    "could you put the black bowl in the bottom drawer of the cabinet and close it?",
+    "I need the black bowl put in the bottom drawer of the cabinet and the drawer closed",
+    "your task is to put the black bowl in the bottom drawer of the cabinet and close it",
+    "take the black bowl, place it in the bottom drawer of the cabinet, and push the drawer shut",
+    "Put the black bowl in the bottom drawer of the cabinet, and then close it.",
+    "go ahead and put the black bowl in the bottom drawer of the cabinet, then shut the drawer",
+    "store the black bowl in the bottom drawer of the cabinet and close the drawer afterwards",
+    "get the black bowl into the bottom drawer of the cabinet and close it",
+    "make sure the black bowl ends up in the bottom drawer of the cabinet with the drawer closed",
+    "first put the black bowl in the bottom drawer of the cabinet, then close that drawer",
+    "we want the black bowl inside the bottom drawer of the cabinet, so put it in and close the drawer",
+    "put the black bowl in the cabinet's bottom drawer and shut it",
+    "can you place the black bowl in the bottom drawer of the cabinet and close the drawer?"
+   ]
+  },
+  "put the white mug on the left plate and put the yellow and white mug on the right plate": {
+   "suite": "libero_10",
+   "must": [
+    [
+     "white mug"
+    ],
+    [
+     "yellow and white mug"
+    ],
+    [
+     "left plate",
+     "plate on the left"
+    ],
+    [
+     "right plate",
+     "plate on the right"
+    ]
+   ],
+   "never": [
+    "microwave",
+    "chocolate pudding",
+    "basket",
+    "stove",
+    "drawer",
+    "right of the plate"
+   ],
+   "rewordings": [
+    "place the white mug on the left plate and place the yellow and white mug on the right plate",
+    "set the white mug on the left plate and set the yellow and white mug on the right plate",
+    "put the white mug on the left plate and the yellow and white mug on the right plate",
+    "move the white mug onto the left plate and the yellow and white mug onto the right plate",
+    "the white mug goes on the left plate and the yellow and white mug goes on the right plate",
+    "the white mug should be placed on the left plate, and the yellow and white mug on the right plate",
+    "please put the white mug on the left plate and the yellow and white mug on the right plate",
+    "could you put the white mug on the left plate and the yellow and white mug on the right plate?",
+    "I need the white mug on the left plate and the yellow and white mug on the right plate",
+    "your task is to put the white mug on the left plate and the yellow and white mug on the right plate",
+    "pick up the white mug and set it on the left plate, and put the yellow and white mug on the right plate",
+    "Put the white mug on the left plate, and put the yellow and white mug on the right plate, please.",
+    "go ahead and place the white mug on the left plate and the yellow and white mug on the right plate",
+    "put the white mug on the plate on the left and the yellow and white mug on the plate on the right",
+    "get the white mug onto the left plate and the yellow and white mug onto the right plate",
+    "make sure the white mug ends up on the left plate and the yellow and white mug ends up on the right plate",
+    "the left plate is for the white mug and the right plate is for the yellow and white mug; put them there",
+    "we want the white mug on the left plate and the yellow and white mug on the right plate",
+    "take the white mug to the left plate and the yellow and white mug to the right plate",
+    "can you place the white mug on the left plate and the yellow and white mug on the right plate?"
+   ],
+   "pattern": [
+    "(?<!yellow and )white mug\\b.*\\bleft\\b.*\\byellow and white mug\\b.*\\bright\\b",
+    "\\bleft plate\\b.*(?<!yellow and )white mug\\b.*\\bright plate\\b.*\\byellow and white mug\\b"
+   ]
+  },
+  "put the white mug on the plate and put the chocolate pudding to the right of the plate": {
+   "suite": "libero_10",
+   "must": [
+    [
+     "white mug"
+    ],
+    [
+     "chocolate pudding"
+    ],
+    [
+     "right of the plate"
+    ],
+    [
+     "on the plate",
+     "onto the plate",
+     "on top of the plate"
+    ]
+   ],
+   "never": [
+    "yellow",
+    "left plate",
+    "right plate",
+    "microwave",
+    "basket",
+    "left of"
+   ],
+   "rewordings": [
+    "place the white mug on the plate and place the chocolate pudding to the right of the plate",
+    "set the white mug on the plate and set the chocolate pudding to the right of the plate",
+    "put the white mug on the plate and the chocolate pudding to the right of the plate",
+    "move the white mug onto the plate and move the chocolate pudding to the right of the plate",
+    "the white mug goes on the plate and the chocolate pudding goes to the right of the plate",
+    "the white mug should be placed on the plate, and the chocolate pudding to the right of the plate",
+    "please put the white mug on the plate and the chocolate pudding to the right of the plate",
+    "could you put the white mug on the plate and the chocolate pudding to the right of the plate?",
+    "I need the white mug on the plate and the chocolate pudding to the right of the plate",
+    "your task is to put the white mug on the plate and the chocolate pudding to the right of the plate",
+    "pick up the white mug and set it on the plate, and put the chocolate pudding to the right of the plate",
+    "Put the white mug on the plate, and put the chocolate pudding to the right of the plate, please.",
+    "go ahead and place the white mug on the plate and the chocolate pudding to the right of the plate",
+    "put the white mug on the plate and put the chocolate pudding just to the right of the plate",
+    "get the white mug onto the plate and the chocolate pudding to the right of the plate",
+    "make sure the white mug ends up on the plate and the chocolate pudding ends up to the right of the plate",
+    "the white mug belongs on the plate and the chocolate pudding belongs to the right of the plate",
+    "we want the white mug on the plate and the chocolate pudding to the right of the plate",
+    "set the white mug on top of the plate and the chocolate pudding to the right of the plate",
+    "can you place the white mug on the plate and the chocolate pudding to the right of the plate?"
+   ],
+   "pattern": [
+    "(?<!yellow and )white mug\\b.*\\b(on|onto|on top of) the plate\\b.*\\bchocolate pudding\\b.*\\bright of the plate\\b"
+   ]
+  },
+  "put the yellow and white mug in the microwave and close it": {
+   "suite": "libero_10",
+   "must": [
+    [
+     "yellow and white mug"
+    ],
+    [
+     "microwave"
+    ],
+    [
+     "close",
+     "closed",
+     "shut"
+    ]
+   ],
+   "never": [
+    "plate",
+    "chocolate pudding",
+    "drawer",
+    "basket",
+    "stove"
+   ],
+   "rewordings": [
+    "place the yellow and white mug in the microwave and close it",
+    "put the yellow and white mug into the microwave, then close the microwave",
+    "set the yellow and white mug inside the microwave and shut it",
+    "move the yellow and white mug into the microwave and close the door",
+    "pick up the yellow and white mug, put it in the microwave, and close the microwave",
+    "the yellow and white mug should go in the microwave, and the microwave should then be closed",
+    "please put the yellow and white mug in the microwave and close it",
+    "could you put the yellow and white mug in the microwave and close it?",
+    "I need the yellow and white mug put in the microwave and the microwave closed",
+    "your task is to put the yellow and white mug in the microwave and close it",
+    "take the yellow and white mug, place it in the microwave, and shut the microwave door",
+    "Put the yellow and white mug in the microwave, and then close it.",
+    "go ahead and put the yellow and white mug in the microwave, then shut the microwave",
+    "put the yellow and white mug inside the microwave and close the microwave afterwards",
+    "get the yellow and white mug into the microwave and close it",
+    "make sure the yellow and white mug ends up in the microwave with the door closed",
+    "first put the yellow and white mug in the microwave, then close the microwave",
+    "we want the yellow and white mug inside the microwave, so put it in and close the door",
+    "put the yellow and white mug in the microwave and shut the door",
+    "can you place the yellow and white mug in the microwave and close it?"
+   ]
+  },
+  "turn on the stove and put the moka pot on it": {
+   "suite": "libero_10",
+   "must": [
+    [
+     "turn on",
+     "turn the stove on",
+     "switch on",
+     "switch the stove on",
+     "turned on",
+     "turn it on",
+     "switch it on",
+     "turning it on",
+     "switched on",
+     "power on"
+    ],
+    [
+     "stove"
+    ],
+    [
+     "moka pot"
+    ],
+    [
+     "on it",
+     "on the stove",
+     "onto it",
+     "onto the stove",
+     "on top of it",
+     "on top of the stove"
+    ]
+   ],
+   "never": [
+    "both",
+    "two",
+    "basket",
+    "mug",
+    "drawer",
+    "microwave",
+    "book",
+    "turn off"
+   ],
+   "rewordings": [
+    "switch on the stove and put the moka pot on it",
+    "turn the stove on and place the moka pot on it",
+    "turn on the stove and place the moka pot on the stove",
+    "switch the stove on and set the moka pot on it",
+    "turn on the stove and set the moka pot on top of it",
+    "the stove should be turned on and the moka pot placed on it",
+    "please turn on the stove and put the moka pot on it",
+    "could you turn on the stove and put the moka pot on it?",
+    "I need the stove turned on and the moka pot put on it",
+    "your task is to turn on the stove and put the moka pot on it",
+    "turn on the stove, pick up the moka pot, and place it on the stove",
+    "Turn on the stove, and place the moka pot on it.",
+    "go ahead and turn on the stove and put the moka pot on it",
+    "get the stove turned on and the moka pot onto it",
+    "make sure the stove is turned on and the moka pot is on it",
+    "turn on the stove and move the moka pot onto the stove",
+    "switch on the stove and place the moka pot on top of the stove",
+    "we want the stove turned on and the moka pot on it",
+    "turn the stove on and put the moka pot onto it",
+    "can you turn on the stove and put the moka pot on it?"
+   ]
+  },
+  "open the middle drawer of the cabinet": {
+   "suite": "libero_goal",
+   "must": [
+    [
+     "open",
+     "opened",
+     "pull",
+     "slide"
+    ],
+    [
+     "middle drawer",
+     "drawer in the middle"
+    ]
+   ],
+   "never": [
+    "top drawer",
+    "bottom drawer",
+    "bowl",
+    "plate",
+    "stove",
+    "wine",
+    "cream cheese",
+    "close",
+    "shut"
+   ],
+   "rewordings": [
+    "pull open the middle drawer of the cabinet",
+    "slide the middle drawer of the cabinet open",
+    "open up the cabinet's middle drawer",
+    "the middle drawer of the cabinet should be opened",
+    "please open the middle drawer of the cabinet",
+    "could you open the middle drawer of the cabinet?",
+    "I need the middle drawer of the cabinet opened",
+    "your task is to open the middle drawer of the cabinet",
+    "pull the middle drawer of the cabinet out so that it is open",
+    "get the middle drawer of the cabinet open",
+    "Open the cabinet's middle drawer.",
+    "go ahead and open the middle drawer of the cabinet",
+    "grab the handle of the middle drawer and pull it open",
+    "open the middle drawer",
+    "of the cabinet's drawers, open the middle drawer",
+    "make sure the middle drawer of the cabinet ends up open",
+    "reach for the middle drawer of the cabinet and open it",
+    "we want the middle drawer of the cabinet open, so pull it out",
+    "open the drawer in the middle of the cabinet",
+    "can you pull the cabinet's middle drawer open?"
+   ]
+  },
+  "open the top drawer and put the bowl inside": {
+   "suite": "libero_goal",
+   "must": [
+    [
+     "open",
+     "opened",
+     "opening",
+     "pull"
+    ],
+    [
+     "top drawer"
+    ],
+    [
+     "bowl"
+    ],
+    [
+     "inside",
+     "in it",
+     "into it",
+     "into the drawer",
+     "in there"
+    ]
+   ],
+   "never": [
+    "middle drawer",
+    "bottom drawer",
+    "plate",
+    "stove",
+    "wine",
+    "cream cheese",
+    "on top of",
+    "black bowl",
+    "close",
+    "shut"
+   ],
+   "rewordings": [
+    "pull open the top drawer and place the bowl inside",
+    "open the top drawer, then put the bowl in it",
+    "slide the top drawer open and set the bowl inside it",
+    "open the top drawer and place the bowl into it",
+    "the bowl goes inside the top drawer; open the top drawer and put it in",
+    "please open the top drawer and put the bowl inside",
+    "could you open the top drawer and place the bowl in it?",
+    "I need the top drawer opened and the bowl put inside",
+    "your task is to open the top drawer and put the bowl inside it",
+    "first open the top drawer, then put the bowl inside",
+    "Open the top drawer, and then put the bowl inside.",
+    "go ahead and open the top drawer, then drop the bowl inside",
+    "open the top drawer of the cabinet and put the bowl inside",
+    "pull the top drawer out and put the bowl into the drawer",
+    "get the top drawer open and move the bowl inside it",
+    "store the bowl inside the top drawer after opening it",
+    "make sure the top drawer is open and the bowl is inside it",
+    "open the top drawer so you can place the bowl inside",
+    "we want the bowl inside the top drawer, so open the top drawer and put the bowl in",
+    "can you pull open the top drawer and put the bowl in there?"
+   ]
+  },
+  "push the plate to the front of the stove": {
+   "suite": "libero_goal",
+   "must": [
+    [
+     "push",
+     "pushed",
+     "pushing",
+     "slide",
+     "shove",
+     "nudge"
+    ],
+    [
+     "plate"
+    ],
+    [
+     "front of the stove"
+    ]
+   ],
+   "never": [
+    "bowl",
+    "drawer",
+    "cabinet",
+    "wine",
+    "cream cheese",
+    "turn on",
+    "switch on",
+    "rack"
+   ],
+   "rewordings": [
+    "slide the plate to the front of the stove",
+    "move the plate to the front of the stove by pushing it",
+    "push the plate so that it sits in front of the stove",
+    "push the plate over to the front of the stove",
+    "the plate should be pushed to the front of the stove",
+    "please push the plate to the front of the stove",
+    "could you push the plate to the front of the stove?",
+    "I need the plate pushed to the front of the stove",
+    "your task is to push the plate to the front of the stove",
+    "shove the plate to the front of the stove",
+    "Push the plate to the front of the stove, please.",
+    "go ahead and slide the plate in front of the stove",
+    "nudge the plate along until it is in front of the stove",
+    "push the plate until it reaches the front of the stove",
+    "get the plate to the front of the stove by pushing it there",
+    "make sure the plate ends up in front of the stove; push it there",
+    "give the plate a push toward the front of the stove",
+    "we want the plate in front of the stove, so push it over",
+    "slide the plate along until it is at the front of the stove",
+    "can you push the plate to the front of the stove for me?"
+   ]
+  },
+  "put the bowl on the plate": {
+   "suite": "libero_goal",
+   "must": [
+    [
+     "bowl"
+    ],
+    [
+     "on the plate",
+     "onto the plate",
+     "on top of the plate"
+    ]
+   ],
+   "never": [
+    "stove",
+    "cabinet",
+    "drawer",
+    "wine",
+    "cream cheese",
+    "black bowl",
+    "rack",
+    "in the bowl"
+   ],
+   "rewordings": [
+    "move the bowl onto the plate",
+    "pick up the bowl and put it on the plate",
+    "grab the bowl and place it on the plate",
+    "the bowl should be placed on the plate",
+    "please put the bowl on the plate",
+    "could you put the bowl on the plate?",
+    "I need the bowl put on the plate",
+    "your task is to put the bowl on the plate",
+    "take the bowl and set it down on the plate",
+    "Put the bowl on the plate, please.",
+    "lift the bowl and rest it on the plate",
+    "make sure the bowl ends up on the plate",
+    "we want the bowl on the plate, so move it there",
+    "can you set the bowl on top of the plate?",
+    "the bowl belongs on the plate; put it there",
+    "I would like you to put the bowl on the plate",
+    "position the bowl on the plate",
+    "the bowl needs to go on top of the plate; pick it up and place it",
+    "carry the bowl over and put it on the plate",
+    "put the bowl on top of the plate"
+   ]
+  },
+  "put the bowl on the stove": {
+   "suite": "libero_goal",
+   "must": [
+    [
+     "bowl"
+    ],
+    [
+     "on the stove",
+     "onto the stove",
+     "on top of the stove"
+    ]
+   ],
+   "never": [
+    "plate",
+    "cabinet",
+    "drawer",
+    "wine",
+    "cream cheese",
+    "black bowl",
+    "rack",
+    "turn on",
+    "switch on",
+    "moka"
+   ],
+   "rewordings": [
+    "place the bowl on the stove",
+    "set the bowl on the stove",
+    "pick up the bowl and put it on the stove",
+    "grab the bowl and place it on the stove",
+    "please put the bowl on the stove",
+    "could you put the bowl on the stove?",
+    "Put the bowl on the stove, please.",
+    "go ahead and place the bowl onto the stove",
+    "lift the bowl and rest it on the stove",
+    "we want the bowl on the stove, so move it there",
+    "transfer the bowl onto the stove",
+    "can you set the bowl on top of the stove?",
+    "find the bowl and move it onto the stove",
+    "Take the bowl and place it on the stove.",
+    "I would like you to put the bowl on the stove",
+    "position the bowl on the stove",
+    "the bowl needs to go on top of the stove; pick it up and place it",
+    "carry the bowl over and put it on the stove",
+    "bring the bowl over and set it on the stove",
+    "put the bowl on top of the stove"
+   ]
+  },
+  "put the bowl on top of the cabinet": {
+   "suite": "libero_goal",
+   "must": [
+    [
+     "bowl"
+    ],
+    [
+     "on top of the cabinet",
+     "onto the top of the cabinet",
+     "on the top of the cabinet"
+    ]
+   ],
+   "never": [
+    "plate",
+    "stove",
+    "drawer",
+    "wine",
+    "cream cheese",
+    "black bowl",
+    "rack",
+    "inside"
+   ],
+   "rewordings": [
+    "set the bowl on top of the cabinet",
+    "move the bowl onto the top of the cabinet",
+    "pick up the bowl and put it on top of the cabinet",
+    "grab the bowl and place it on top of the cabinet",
+    "the bowl should be placed on top of the cabinet",
+    "please put the bowl on top of the cabinet",
+    "I need the bowl put on top of the cabinet",
+    "your task is to put the bowl on top of the cabinet",
+    "get the bowl onto the top of the cabinet",
+    "make sure the bowl ends up on top of the cabinet",
+    "first pick up the bowl, then place it on top of the cabinet",
+    "we want the bowl on top of the cabinet, so move it there",
+    "transfer the bowl onto the top of the cabinet",
+    "pick the bowl up and set it on top of the cabinet",
+    "the bowl belongs on top of the cabinet; put it there",
+    "Take the bowl and place it on top of the cabinet.",
+    "I would like you to put the bowl on top of the cabinet",
+    "the bowl needs to go on the top of the cabinet; pick it up and place it",
+    "carry the bowl over and put it on top of the cabinet",
+    "bring the bowl over and set it on top of the cabinet"
+   ]
+  },
+  "put the cream cheese in the bowl": {
+   "suite": "libero_goal",
+   "must": [
+    [
+     "cream cheese"
+    ],
+    [
+     "in the bowl",
+     "into the bowl",
+     "inside the bowl"
+    ]
+   ],
+   "never": [
+    "plate",
+    "stove",
+    "cabinet",
+    "drawer",
+    "wine",
+    "basket",
+    "rack",
+    "box"
+   ],
+   "rewordings": [
+    "place the cream cheese in the bowl",
+    "set the cream cheese in the bowl",
+    "pick up the cream cheese and put it in the bowl",
+    "grab the cream cheese and place it in the bowl",
+    "please put the cream cheese in the bowl",
+    "could you put the cream cheese in the bowl?",
+    "Put the cream cheese in the bowl, please.",
+    "go ahead and place the cream cheese into the bowl",
+    "get the cream cheese into the bowl",
+    "make sure the cream cheese ends up in the bowl",
+    "we want the cream cheese in the bowl, so move it there",
+    "transfer the cream cheese into the bowl",
+    "can you set the cream cheese inside the bowl?",
+    "pick the cream cheese up and set it in the bowl",
+    "the cream cheese belongs in the bowl; put it there",
+    "find the cream cheese and move it into the bowl",
+    "position the cream cheese in the bowl",
+    "carry the cream cheese over and put it in the bowl",
+    "bring the cream cheese over and set it in the bowl",
+    "put the cream cheese inside the bowl"
+   ]
+  },
+  "put the wine bottle on the rack": {
+   "suite": "libero_goal",
+   "must": [
+    [
+     "wine bottle"
+    ],
+    [
+     "on the rack",
+     "onto the rack",
+     "on the wine rack"
+    ]
+   ],
+   "never": [
+    "cabinet",
+    "bowl",
+    "plate",
+    "stove",
+    "drawer",
+    "cream cheese"
+   ],
+   "rewordings": [
+    "place the wine bottle on the rack",
+    "set the wine bottle on the rack",
+    "move the wine bottle onto the rack",
+    "the wine bottle should be placed on the rack",
+    "please put the wine bottle on the rack",
+    "could you put the wine bottle on the rack?",
+    "I need the wine bottle put on the rack",
+    "your task is to put the wine bottle on the rack",
+    "Put the wine bottle on the rack, please.",
+    "go ahead and place the wine bottle onto the rack",
+    "get the wine bottle onto the rack",
+    "make sure the wine bottle ends up on the rack",
+    "first pick up the wine bottle, then place it on the rack",
+    "transfer the wine bottle onto the rack",
+    "pick the wine bottle up and set it on the rack",
+    "the wine bottle belongs on the rack; put it there",
+    "find the wine bottle and move it onto the rack",
+    "Take the wine bottle and place it on the rack.",
+    "I would like you to put the wine bottle on the rack",
+    "position the wine bottle on the rack"
+   ]
+  },
+  "put the wine bottle on top of the cabinet": {
+   "suite": "libero_goal",
+   "must": [
+    [
+     "wine bottle"
+    ],
+    [
+     "on top of the cabinet",
+     "onto the top of the cabinet",
+     "on the top of the cabinet"
+    ]
+   ],
+   "never": [
+    "rack",
+    "bowl",
+    "plate",
+    "stove",
+    "drawer",
+    "cream cheese"
+   ],
+   "rewordings": [
+    "place the wine bottle on top of the cabinet",
+    "move the wine bottle onto the top of the cabinet",
+    "grab the wine bottle and place it on top of the cabinet",
+    "the wine bottle should be placed on top of the cabinet",
+    "please put the wine bottle on top of the cabinet",
+    "could you put the wine bottle on top of the cabinet?",
+    "take the wine bottle and set it down on top of the cabinet",
+    "go ahead and place the wine bottle onto the top of the cabinet",
+    "lift the wine bottle and rest it on top of the cabinet",
+    "make sure the wine bottle ends up on top of the cabinet",
+    "transfer the wine bottle onto the top of the cabinet",
+    "pick the wine bottle up and set it on top of the cabinet",
+    "the wine bottle belongs on top of the cabinet; put it there",
+    "find the wine bottle and move it onto the top of the cabinet",
+    "Take the wine bottle and place it on top of the cabinet.",
+    "I would like you to put the wine bottle on top of the cabinet",
+    "position the wine bottle on top of the cabinet",
+    "the wine bottle needs to go on the top of the cabinet; pick it up and place it",
+    "carry the wine bottle over and put it on top of the cabinet",
+    "put the wine bottle on the top of the cabinet"
+   ]
+  },
+  "turn on the stove": {
+   "suite": "libero_goal",
+   "must": [
+    [
+     "turn on",
+     "turn the stove on",
+     "switch on",
+     "switch the stove on",
+     "turned on",
+     "turn it on",
+     "switch it on",
+     "turning it on",
+     "switched on",
+     "power on"
+    ],
+    [
+     "stove"
+    ]
+   ],
+   "never": [
+    "bowl",
+    "plate",
+    "cabinet",
+    "drawer",
+    "wine",
+    "cream cheese",
+    "moka",
+    "turn off",
+    "switch off"
+   ],
+   "rewordings": [
+    "switch on the stove",
+    "turn the stove on",
+    "switch the stove on",
+    "get the stove turned on",
+    "the stove should be turned on",
+    "please turn on the stove",
+    "could you turn on the stove?",
+    "I need the stove turned on",
+    "your task is to turn on the stove",
+    "turn the knob so that the stove is switched on",
+    "Turn on the stove, please.",
+    "go ahead and switch on the stove",
+    "make sure the stove is turned on",
+    "power on the stove",
+    "the stove is off right now; turn it on",
+    "have the stove switched on",
+    "reach for the stove and turn it on",
+    "we want the stove on, so switch it on",
+    "start the stove by turning it on",
+    "can you turn the stove on for me?"
+   ]
+  },
+  "pick up the alphabet soup and place it in the basket": {
+   "suite": "libero_object",
+   "must": [
+    [
+     "alphabet soup"
+    ],
+    [
+     "basket"
+    ]
+   ],
+   "never": [
+    "bbq sauce",
+    "barbecue sauce",
+    "butter",
+    "chocolate pudding",
+    "cream cheese",
+    "ketchup",
+    "milk",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce",
+    "both"
+   ],
+   "rewordings": [
+    "grab the alphabet soup and put it in the basket",
+    "take the alphabet soup and drop it into the basket",
+    "lift the alphabet soup and place it inside the basket",
+    "pick the alphabet soup up and set it in the basket",
+    "the alphabet soup should go in the basket; pick it up and place it there",
+    "please pick up the alphabet soup and place it in the basket",
+    "could you put the alphabet soup into the basket?",
+    "your task is to pick up the alphabet soup and place it into the basket",
+    "Pick up the alphabet soup, then place it in the basket.",
+    "place the alphabet soup into the basket",
+    "the basket needs the alphabet soup in it, so pick it up and put it in",
+    "of the items here, pick up the alphabet soup and put it in the basket",
+    "go ahead and pick up the alphabet soup, then put it in the basket",
+    "pick up the can of alphabet soup and put it in the basket",
+    "take hold of the alphabet soup and set it down inside the basket",
+    "Take the alphabet soup and put it into the basket.",
+    "look for the alphabet soup and move it into the basket",
+    "the can of alphabet soup goes in the basket; pick it up and drop it in",
+    "collect the alphabet soup and place it in the basket",
+    "put the can of alphabet soup into the basket"
+   ]
+  },
+  "pick up the bbq sauce and place it in the basket": {
+   "suite": "libero_object",
+   "must": [
+    [
+     "bbq sauce",
+     "barbecue sauce"
+    ],
+    [
+     "basket"
+    ]
+   ],
+   "never": [
+    "alphabet soup",
+    "butter",
+    "chocolate pudding",
+    "cream cheese",
+    "ketchup",
+    "milk",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce",
+    "both"
+   ],
+   "rewordings": [
+    "grab the barbecue sauce and put it in the basket",
+    "lift the barbecue sauce and place it inside the basket",
+    "move the bbq sauce into the basket",
+    "put the barbecue sauce in the basket",
+    "the barbecue sauce should go in the basket; pick it up and place it there",
+    "find the bottle of bbq sauce, pick it up, and put it in the basket",
+    "please pick up the barbecue sauce and place it in the basket",
+    "I need the barbecue sauce placed in the basket",
+    "your task is to pick up the bbq sauce and place it into the basket",
+    "get the bottle of bbq sauce and transfer it to the basket",
+    "Pick up the bbq sauce, then place it in the basket.",
+    "place the barbecue sauce into the basket",
+    "we want the bbq sauce in the basket; grab it and place it inside",
+    "take hold of the bbq sauce and set it down inside the basket",
+    "can you grab the barbecue sauce and place it in the basket?",
+    "Take the bbq sauce and put it into the basket.",
+    "look for the barbecue sauce and move it into the basket",
+    "the bottle of bbq sauce goes in the basket; pick it up and drop it in",
+    "I would like you to pick up the barbecue sauce and place it in the basket",
+    "pick up the barbecue sauce and place it inside the basket"
+   ]
+  },
+  "pick up the butter and place it in the basket": {
+   "suite": "libero_object",
+   "must": [
+    [
+     "butter"
+    ],
+    [
+     "basket"
+    ]
+   ],
+   "never": [
+    "alphabet soup",
+    "bbq sauce",
+    "barbecue sauce",
+    "chocolate pudding",
+    "cream cheese",
+    "ketchup",
+    "milk",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce",
+    "both"
+   ],
+   "rewordings": [
+    "grab the butter and put it in the basket",
+    "take the butter and drop it into the basket",
+    "lift the butter and place it inside the basket",
+    "move the butter into the basket",
+    "the butter should go in the basket; pick it up and place it there",
+    "please pick up the butter and place it in the basket",
+    "I need the butter placed in the basket",
+    "get the box of butter and transfer it to the basket",
+    "Pick up the butter, then place it in the basket.",
+    "place the butter into the basket",
+    "of the items here, pick up the butter and put it in the basket",
+    "go ahead and pick up the butter, then put it in the basket",
+    "take hold of the butter and set it down inside the basket",
+    "can you grab the butter and place it in the basket?",
+    "Take the butter and put it into the basket.",
+    "the box of butter goes in the basket; pick it up and drop it in",
+    "I would like you to pick up the butter and place it in the basket",
+    "collect the butter and place it in the basket",
+    "pick up the butter and place it inside the basket",
+    "put the box of butter into the basket"
+   ]
+  },
+  "pick up the chocolate pudding and place it in the basket": {
+   "suite": "libero_object",
+   "must": [
+    [
+     "chocolate pudding"
+    ],
+    [
+     "basket"
+    ]
+   ],
+   "never": [
+    "alphabet soup",
+    "bbq sauce",
+    "barbecue sauce",
+    "butter",
+    "cream cheese",
+    "ketchup",
+    "milk",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce",
+    "both"
+   ],
+   "rewordings": [
+    "grab the chocolate pudding and put it in the basket",
+    "lift the chocolate pudding and place it inside the basket",
+    "pick the chocolate pudding up and set it in the basket",
+    "the chocolate pudding should go in the basket; pick it up and place it there",
+    "please pick up the chocolate pudding and place it in the basket",
+    "could you put the chocolate pudding into the basket?",
+    "I need the chocolate pudding placed in the basket",
+    "your task is to pick up the chocolate pudding and place it into the basket",
+    "get the box of chocolate pudding and transfer it to the basket",
+    "Pick up the chocolate pudding, then place it in the basket.",
+    "the basket needs the chocolate pudding in it, so pick it up and put it in",
+    "first grasp the chocolate pudding, then lower it into the basket",
+    "of the items here, pick up the chocolate pudding and put it in the basket",
+    "we want the chocolate pudding in the basket; grab it and place it inside",
+    "pick up the box of chocolate pudding and put it in the basket",
+    "can you grab the chocolate pudding and place it in the basket?",
+    "look for the chocolate pudding and move it into the basket",
+    "the box of chocolate pudding goes in the basket; pick it up and drop it in",
+    "collect the chocolate pudding and place it in the basket",
+    "put the box of chocolate pudding into the basket"
+   ]
+  },
+  "pick up the cream cheese and place it in the basket": {
+   "suite": "libero_object",
+   "must": [
+    [
+     "cream cheese"
+    ],
+    [
+     "basket"
+    ]
+   ],
+   "never": [
+    "alphabet soup",
+    "bbq sauce",
+    "barbecue sauce",
+    "butter",
+    "chocolate pudding",
+    "ketchup",
+    "milk",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce",
+    "both"
+   ],
+   "rewordings": [
+    "take the cream cheese and drop it into the basket",
+    "lift the cream cheese and place it inside the basket",
+    "move the cream cheese into the basket",
+    "the cream cheese should go in the basket; pick it up and place it there",
+    "find the box of cream cheese, pick it up, and put it in the basket",
+    "please pick up the cream cheese and place it in the basket",
+    "I need the cream cheese placed in the basket",
+    "get the box of cream cheese and transfer it to the basket",
+    "Pick up the cream cheese, then place it in the basket.",
+    "go ahead and pick up the cream cheese, then put it in the basket",
+    "we want the cream cheese in the basket; grab it and place it inside",
+    "pick up the box of cream cheese and put it in the basket",
+    "take hold of the cream cheese and set it down inside the basket",
+    "can you grab the cream cheese and place it in the basket?",
+    "Take the cream cheese and put it into the basket.",
+    "look for the cream cheese and move it into the basket",
+    "I would like you to pick up the cream cheese and place it in the basket",
+    "collect the cream cheese and place it in the basket",
+    "pick up the cream cheese and place it inside the basket",
+    "put the box of cream cheese into the basket"
+   ]
+  },
+  "pick up the ketchup and place it in the basket": {
+   "suite": "libero_object",
+   "must": [
+    [
+     "ketchup"
+    ],
+    [
+     "basket"
+    ]
+   ],
+   "never": [
+    "alphabet soup",
+    "bbq sauce",
+    "barbecue sauce",
+    "butter",
+    "chocolate pudding",
+    "cream cheese",
+    "milk",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce",
+    "both"
+   ],
+   "rewordings": [
+    "grab the ketchup and put it in the basket",
+    "take the ketchup and drop it into the basket",
+    "move the ketchup into the basket",
+    "put the ketchup in the basket",
+    "find the bottle of ketchup, pick it up, and put it in the basket",
+    "your task is to pick up the ketchup and place it into the basket",
+    "get the bottle of ketchup and transfer it to the basket",
+    "Pick up the ketchup, then place it in the basket.",
+    "the basket needs the ketchup in it, so pick it up and put it in",
+    "first grasp the ketchup, then lower it into the basket",
+    "of the items here, pick up the ketchup and put it in the basket",
+    "go ahead and pick up the ketchup, then put it in the basket",
+    "pick up the bottle of ketchup and put it in the basket",
+    "can you grab the ketchup and place it in the basket?",
+    "look for the ketchup and move it into the basket",
+    "the bottle of ketchup goes in the basket; pick it up and drop it in",
+    "I would like you to pick up the ketchup and place it in the basket",
+    "collect the ketchup and place it in the basket",
+    "pick up the ketchup and place it inside the basket",
+    "put the bottle of ketchup into the basket"
+   ]
+  },
+  "pick up the milk and place it in the basket": {
+   "suite": "libero_object",
+   "must": [
+    [
+     "milk"
+    ],
+    [
+     "basket"
+    ]
+   ],
+   "never": [
+    "alphabet soup",
+    "bbq sauce",
+    "barbecue sauce",
+    "butter",
+    "chocolate pudding",
+    "cream cheese",
+    "ketchup",
+    "orange juice",
+    "salad dressing",
+    "tomato sauce",
+    "both"
+   ],
+   "rewordings": [
+    "grab the milk and put it in the basket",
+    "take the milk and drop it into the basket",
+    "lift the milk and place it inside the basket",
+    "put the milk in the basket",
+    "pick the milk up and set it in the basket",
+    "find the carton of milk, pick it up, and put it in the basket",
+    "please pick up the milk and place it in the basket",
+    "I need the milk placed in the basket",
+    "get the carton of milk and transfer it to the basket",
+    "Pick up the milk, then place it in the basket.",
+    "place the milk into the basket",
+    "of the items here, pick up the milk and put it in the basket",
+    "pick up the carton of milk and put it in the basket",
+    "take hold of the milk and set it down inside the basket",
+    "Take the milk and put it into the basket.",
+    "look for the milk and move it into the basket",
+    "I would like you to pick up the milk and place it in the basket",
+    "collect the milk and place it in the basket",
+    "pick up the milk and place it inside the basket",
+    "put the carton of milk into the basket"
+   ]
+  },
+  "pick up the orange juice and place it in the basket": {
+   "suite": "libero_object",
+   "must": [
+    [
+     "orange juice"
+    ],
+    [
+     "basket"
+    ]
+   ],
+   "never": [
+    "alphabet soup",
+    "bbq sauce",
+    "barbecue sauce",
+    "butter",
+    "chocolate pudding",
+    "cream cheese",
+    "ketchup",
+    "milk",
+    "salad dressing",
+    "tomato sauce",
+    "both"
+   ],
+   "rewordings": [
+    "grab the orange juice and put it in the basket",
+    "take the orange juice and drop it into the basket",
+    "lift the orange juice and place it inside the basket",
+    "move the orange juice into the basket",
+    "put the orange juice in the basket",
+    "pick the orange juice up and set it in the basket",
+    "the orange juice should go in the basket; pick it up and place it there",
+    "could you put the orange juice into the basket?",
+    "I need the orange juice placed in the basket",
+    "place the orange juice into the basket",
+    "the basket needs the orange juice in it, so pick it up and put it in",
+    "of the items here, pick up the orange juice and put it in the basket",
+    "go ahead and pick up the orange juice, then put it in the basket",
+    "we want the orange juice in the basket; grab it and place it inside",
+    "take hold of the orange juice and set it down inside the basket",
+    "can you grab the orange juice and place it in the basket?",
+    "Take the orange juice and put it into the basket.",
+    "the carton of orange juice goes in the basket; pick it up and drop it in",
+    "I would like you to pick up the orange juice and place it in the basket",
+    "put the carton of orange juice into the basket"
+   ]
+  },
+  "pick up the salad dressing and place it in the basket": {
+   "suite": "libero_object",
+   "must": [
+    [
+     "salad dressing"
+    ],
+    [
+     "basket"
+    ]
+   ],
+   "never": [
+    "alphabet soup",
+    "bbq sauce",
+    "barbecue sauce",
+    "butter",
+    "chocolate pudding",
+    "cream cheese",
+    "ketchup",
+    "milk",
+    "orange juice",
+    "tomato sauce",
+    "both"
+   ],
+   "rewordings": [
+    "take the salad dressing and drop it into the basket",
+    "lift the salad dressing and place it inside the basket",
+    "move the salad dressing into the basket",
+    "pick the salad dressing up and set it in the basket",
+    "the salad dressing should go in the basket; pick it up and place it there",
+    "please pick up the salad dressing and place it in the basket",
+    "could you put the salad dressing into the basket?",
+    "I need the salad dressing placed in the basket",
+    "your task is to pick up the salad dressing and place it into the basket",
+    "the basket needs the salad dressing in it, so pick it up and put it in",
+    "first grasp the salad dressing, then lower it into the basket",
+    "of the items here, pick up the salad dressing and put it in the basket",
+    "we want the salad dressing in the basket; grab it and place it inside",
+    "take hold of the salad dressing and set it down inside the basket",
+    "can you grab the salad dressing and place it in the basket?",
+    "Take the salad dressing and put it into the basket.",
+    "look for the salad dressing and move it into the basket",
+    "the bottle of salad dressing goes in the basket; pick it up and drop it in",
+    "collect the salad dressing and place it in the basket",
+    "pick up the salad dressing and place it inside the basket"
+   ]
+  },
+  "pick up the tomato sauce and place it in the basket": {
+   "suite": "libero_object",
+   "must": [
+    [
+     "tomato sauce"
+    ],
+    [
+     "basket"
+    ]
+   ],
+   "never": [
+    "alphabet soup",
+    "bbq sauce",
+    "barbecue sauce",
+    "butter",
+    "chocolate pudding",
+    "cream cheese",
+    "ketchup",
+    "milk",
+    "orange juice",
+    "salad dressing",
+    "both"
+   ],
+   "rewordings": [
+    "grab the tomato sauce and put it in the basket",
+    "take the tomato sauce and drop it into the basket",
+    "lift the tomato sauce and place it inside the basket",
+    "move the tomato sauce into the basket",
+    "put the tomato sauce in the basket",
+    "pick the tomato sauce up and set it in the basket",
+    "the tomato sauce should go in the basket; pick it up and place it there",
+    "find the can of tomato sauce, pick it up, and put it in the basket",
+    "please pick up the tomato sauce and place it in the basket",
+    "could you put the tomato sauce into the basket?",
+    "get the can of tomato sauce and transfer it to the basket",
+    "Pick up the tomato sauce, then place it in the basket.",
+    "place the tomato sauce into the basket",
+    "the basket needs the tomato sauce in it, so pick it up and put it in",
+    "first grasp the tomato sauce, then lower it into the basket",
+    "we want the tomato sauce in the basket; grab it and place it inside",
+    "Take the tomato sauce and put it into the basket.",
+    "the can of tomato sauce goes in the basket; pick it up and drop it in",
+    "pick up the tomato sauce and place it inside the basket",
+    "put the can of tomato sauce into the basket"
+   ]
+  },
+  "pick up the black bowl between the plate and the ramekin and place it on the plate": {
+   "suite": "libero_spatial",
+   "must": [
+    [
+     "black bowl"
+    ],
+    [
+     "between"
+    ],
+    [
+     "ramekin"
+    ],
+    [
+     "plate"
+    ]
+   ],
+   "never": [
+    "cookie",
+    "stove",
+    "cabinet",
+    "drawer",
+    "center",
+    "middle",
+    "next to",
+    "beside"
+   ],
+   "rewordings": [
+    "take the black bowl between the ramekin and the plate and set it on the plate",
+    "lift the black bowl in between the plate and the ramekin and place it onto the plate",
+    "move the black bowl that is between the plate and the ramekin onto the plate",
+    "the black bowl between the ramekin and the plate should be picked up and placed on the plate",
+    "find the black bowl in between the plate and the ramekin, pick it up, and place it on the plate",
+    "I need the black bowl that is between the plate and the ramekin moved onto the plate",
+    "your task is to pick up the black bowl in between the plate and the ramekin and put it on the plate",
+    "there is a black bowl located between the plate and the ramekin; pick it up and place it on the plate",
+    "get the black bowl that is between the plate and the ramekin and transfer it onto the plate",
+    "Pick up the black bowl between the ramekin and the plate, then place it on the plate.",
+    "carry the black bowl that is between the plate and the ramekin over to the plate and set it down there",
+    "relocate the black bowl that sits between the plate and the ramekin to the plate",
+    "we want the black bowl that is between the plate and the ramekin on the plate, so pick it up and put it there",
+    "go ahead and pick up the black bowl located between the plate and the ramekin, and then put it on the plate",
+    "pick up the black bowl between the plate and the ramekin and set it on the plate",
+    "take hold of the black bowl between the ramekin and the plate and place it on top of the plate",
+    "the plate is where the black bowl sitting between the ramekin and the plate belongs; pick the bowl up and place it there",
+    "Take the black bowl between the plate and the ramekin and put it onto the plate.",
+    "look for the black bowl between the ramekin and the plate and move it onto the plate",
+    "place the black bowl that sits between the plate and the ramekin on the plate"
+   ]
+  },
+  "pick up the black bowl from table center and place it on the plate": {
+   "suite": "libero_spatial",
+   "must": [
+    [
+     "black bowl"
+    ],
+    [
+     "center of the table",
+     "middle of the table",
+     "table center"
+    ],
+    [
+     "plate"
+    ]
+   ],
+   "never": [
+    "ramekin",
+    "cookie",
+    "stove",
+    "cabinet",
+    "drawer",
+    "between",
+    "next to",
+    "beside",
+    "by the plate"
+   ],
+   "rewordings": [
+    "take the black bowl in the center of the table and set it on the plate",
+    "lift the black bowl at the table center and place it onto the plate",
+    "pick the black bowl in the middle of the table up and set it down on the plate",
+    "find the black bowl at the table center, pick it up, and place it on the plate",
+    "please pick up the black bowl at the center of the table and place it on the plate",
+    "could you pick up the black bowl in the middle of the table and put it on the plate?",
+    "I need the black bowl sitting in the middle of the table moved onto the plate",
+    "get the black bowl sitting in the middle of the table and transfer it onto the plate",
+    "carry the black bowl sitting in the middle of the table over to the plate and set it down there",
+    "first grasp the black bowl in the middle of the table, then place it on the plate",
+    "relocate the black bowl that is at the center of the table to the plate",
+    "we want the black bowl sitting in the middle of the table on the plate, so pick it up and put it there",
+    "pick up the black bowl in the middle of the table and set it on the plate",
+    "take hold of the black bowl in the center of the table and place it on top of the plate",
+    "the plate is where the black bowl that sits in the center of the table belongs; pick the bowl up and place it there",
+    "can you grab the black bowl at the center of the table and place it on the plate?",
+    "Take the black bowl in the middle of the table and put it onto the plate.",
+    "pick up the black bowl at the table center and put it down on the plate",
+    "the black bowl sitting in the middle of the table needs to go on the plate; pick it up and place it",
+    "I would like you to pick up the black bowl in the middle of the table and place it on the plate"
+   ]
+  },
+  "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate": {
+   "suite": "libero_spatial",
+   "must": [
+    [
+     "black bowl"
+    ],
+    [
+     "top drawer"
+    ],
+    [
+     "wooden cabinet"
+    ],
+    [
+     "plate"
+    ]
+   ],
+   "never": [
+    "ramekin",
+    "cookie",
+    "stove",
+    "center",
+    "middle",
+    "between",
+    "next to",
+    "beside",
+    "on the wooden cabinet",
+    "on top of the wooden cabinet",
+    "bottom drawer",
+    "middle drawer"
+   ],
+   "rewordings": [
+    "grab the black bowl in the wooden cabinet's top drawer and put it on the plate",
+    "take the black bowl lying in the top drawer of the wooden cabinet and set it on the plate",
+    "lift the black bowl in the top drawer of the wooden cabinet and place it onto the plate",
+    "the black bowl lying in the top drawer of the wooden cabinet should be picked up and placed on the plate",
+    "please pick up the black bowl inside the top drawer of the wooden cabinet and place it on the plate",
+    "could you pick up the black bowl in the wooden cabinet's top drawer and put it on the plate?",
+    "I need the black bowl that is inside the wooden cabinet's top drawer moved onto the plate",
+    "your task is to pick up the black bowl in the top drawer of the wooden cabinet and put it on the plate",
+    "there is a black bowl inside the top drawer of the wooden cabinet; pick it up and place it on the plate",
+    "put the black bowl sitting inside the top drawer of the wooden cabinet on the plate",
+    "first grasp the black bowl in the wooden cabinet's top drawer, then place it on the plate",
+    "we want the black bowl that is inside the wooden cabinet's top drawer on the plate, so pick it up and put it there",
+    "pick up the black bowl in the wooden cabinet's top drawer and set it on the plate",
+    "the plate is where the black bowl that is in the top drawer of the wooden cabinet belongs; pick the bowl up and place it there",
+    "can you grab the black bowl inside the top drawer of the wooden cabinet and place it on the plate?",
+    "Take the black bowl in the wooden cabinet's top drawer and put it onto the plate.",
+    "look for the black bowl lying in the top drawer of the wooden cabinet and move it onto the plate",
+    "the black bowl that is inside the wooden cabinet's top drawer needs to go on the plate; pick it up and place it",
+    "I would like you to pick up the black bowl in the wooden cabinet's top drawer and place it on the plate",
+    "place the black bowl sitting inside the top drawer of the wooden cabinet on the plate"
+   ]
+  },
+  "pick up the black bowl next to the cookie box and place it on the plate": {
+   "suite": "libero_spatial",
+   "must": [
+    [
+     "black bowl"
+    ],
+    [
+     "next to the cookie box",
+     "beside the cookie box",
+     "by the cookie box"
+    ],
+    [
+     "plate"
+    ]
+   ],
+   "never": [
+    "ramekin",
+    "stove",
+    "cabinet",
+    "drawer",
+    "center",
+    "middle",
+    "between",
+    "on the cookie box",
+    "on top of the cookie box"
+   ],
+   "rewordings": [
+    "grab the black bowl by the cookie box and put it on the plate",
+    "move the black bowl that is next to the cookie box onto the plate",
+    "pick the black bowl by the cookie box up and set it down on the plate",
+    "the black bowl next to the cookie box should be picked up and placed on the plate",
+    "please pick up the black bowl right next to the cookie box and place it on the plate",
+    "could you pick up the black bowl by the cookie box and put it on the plate?",
+    "your task is to pick up the black bowl beside the cookie box and put it on the plate",
+    "Pick up the black bowl next to the cookie box, then place it on the plate.",
+    "put the black bowl that sits next to the cookie box on the plate",
+    "carry the black bowl that is next to the cookie box over to the plate and set it down there",
+    "pick up the black bowl by the cookie box and set it on the plate",
+    "take hold of the black bowl next to the cookie box and place it on top of the plate",
+    "the plate is where the black bowl sitting beside the cookie box belongs; pick the bowl up and place it there",
+    "can you grab the black bowl right next to the cookie box and place it on the plate?",
+    "Take the black bowl by the cookie box and put it onto the plate.",
+    "look for the black bowl next to the cookie box and move it onto the plate",
+    "pick up the black bowl beside the cookie box and put it down on the plate",
+    "the black bowl that is next to the cookie box needs to go on the plate; pick it up and place it",
+    "I would like you to pick up the black bowl by the cookie box and place it on the plate",
+    "place the black bowl that sits next to the cookie box on the plate"
+   ]
+  },
+  "pick up the black bowl next to the plate and place it on the plate": {
+   "suite": "libero_spatial",
+   "must": [
+    [
+     "black bowl"
+    ],
+    [
+     "next to the plate",
+     "beside the plate",
+     "by the plate"
+    ]
+   ],
+   "never": [
+    "ramekin",
+    "cookie",
+    "stove",
+    "cabinet",
+    "drawer",
+    "center",
+    "middle",
+    "between"
+   ],
+   "rewordings": [
+    "grab the black bowl next to the plate and put it on the plate",
+    "take the black bowl beside the plate and set it on the plate",
+    "move the black bowl sitting beside the plate onto the plate",
+    "the black bowl beside the plate should be picked up and placed on the plate",
+    "please pick up the black bowl by the plate and place it on the plate",
+    "could you pick up the black bowl next to the plate and put it on the plate?",
+    "there is a black bowl by the plate; pick it up and place it on the plate",
+    "get the black bowl sitting beside the plate and transfer it onto the plate",
+    "Pick up the black bowl beside the plate, then place it on the plate.",
+    "put the black bowl that is next to the plate on the plate",
+    "first grasp the black bowl next to the plate, then place it on the plate",
+    "relocate the black bowl that is next to the plate to the plate",
+    "go ahead and pick up the black bowl by the plate, and then put it on the plate",
+    "the plate is where the black bowl that sits next to the plate belongs; pick the bowl up and place it there",
+    "Take the black bowl next to the plate and put it onto the plate.",
+    "look for the black bowl beside the plate and move it onto the plate",
+    "pick up the black bowl right next to the plate and put it down on the plate",
+    "the black bowl sitting beside the plate needs to go on the plate; pick it up and place it",
+    "I would like you to pick up the black bowl next to the plate and place it on the plate",
+    "place the black bowl that is next to the plate on the plate"
+   ]
+  },
+  "pick up the black bowl next to the ramekin and place it on the plate": {
+   "suite": "libero_spatial",
+   "must": [
+    [
+     "black bowl"
+    ],
+    [
+     "next to the ramekin",
+     "beside the ramekin",
+     "by the ramekin"
+    ],
+    [
+     "plate"
+    ]
+   ],
+   "never": [
+    "cookie",
+    "stove",
+    "cabinet",
+    "drawer",
+    "center",
+    "middle",
+    "between",
+    "on the ramekin",
+    "on top of the ramekin"
+   ],
+   "rewordings": [
+    "grab the black bowl beside the ramekin and put it on the plate",
+    "pick the black bowl beside the ramekin up and set it down on the plate",
+    "the black bowl right next to the ramekin should be picked up and placed on the plate",
+    "find the black bowl by the ramekin, pick it up, and place it on the plate",
+    "please pick up the black bowl next to the ramekin and place it on the plate",
+    "your task is to pick up the black bowl by the ramekin and put it on the plate",
+    "there is a black bowl next to the ramekin; pick it up and place it on the plate",
+    "get the black bowl that sits next to the ramekin and transfer it onto the plate",
+    "carry the black bowl that sits next to the ramekin over to the plate and set it down there",
+    "first grasp the black bowl beside the ramekin, then place it on the plate",
+    "relocate the black bowl sitting beside the ramekin to the plate",
+    "we want the black bowl that sits next to the ramekin on the plate, so pick it up and put it there",
+    "go ahead and pick up the black bowl next to the ramekin, and then put it on the plate",
+    "pick up the black bowl beside the ramekin and set it on the plate",
+    "take hold of the black bowl right next to the ramekin and place it on top of the plate",
+    "the plate is where the black bowl that is next to the ramekin belongs; pick the bowl up and place it there",
+    "can you grab the black bowl next to the ramekin and place it on the plate?",
+    "look for the black bowl right next to the ramekin and move it onto the plate",
+    "I would like you to pick up the black bowl beside the ramekin and place it on the plate",
+    "place the black bowl sitting beside the ramekin on the plate"
+   ]
+  },
+  "pick up the black bowl on the cookie box and place it on the plate": {
+   "suite": "libero_spatial",
+   "must": [
+    [
+     "black bowl"
+    ],
+    [
+     "on the cookie box",
+     "on top of the cookie box"
+    ],
+    [
+     "plate"
+    ]
+   ],
+   "never": [
+    "ramekin",
+    "stove",
+    "cabinet",
+    "drawer",
+    "center",
+    "middle",
+    "between",
+    "next to",
+    "beside",
+    "by the"
+   ],
+   "rewordings": [
+    "move the black bowl that is on the cookie box onto the plate",
+    "pick the black bowl sitting on the cookie box up and set it down on the plate",
+    "the black bowl resting on top of the cookie box should be picked up and placed on the plate",
+    "find the black bowl on the cookie box, pick it up, and place it on the plate",
+    "please pick up the black bowl on top of the cookie box and place it on the plate",
+    "your task is to pick up the black bowl on the cookie box and put it on the plate",
+    "there is a black bowl on top of the cookie box; pick it up and place it on the plate",
+    "Pick up the black bowl resting on top of the cookie box, then place it on the plate.",
+    "carry the black bowl that is on the cookie box over to the plate and set it down there",
+    "first grasp the black bowl sitting on the cookie box, then place it on the plate",
+    "relocate the black bowl that rests on the cookie box to the plate",
+    "we want the black bowl that is on the cookie box on the plate, so pick it up and put it there",
+    "pick up the black bowl sitting on the cookie box and set it on the plate",
+    "take hold of the black bowl resting on top of the cookie box and place it on top of the plate",
+    "the plate is where the black bowl sitting on top of the cookie box belongs; pick the bowl up and place it there",
+    "can you grab the black bowl on top of the cookie box and place it on the plate?",
+    "Take the black bowl sitting on the cookie box and put it onto the plate.",
+    "the black bowl that is on the cookie box needs to go on the plate; pick it up and place it",
+    "I would like you to pick up the black bowl sitting on the cookie box and place it on the plate",
+    "place the black bowl that rests on the cookie box on the plate"
+   ]
+  },
+  "pick up the black bowl on the ramekin and place it on the plate": {
+   "suite": "libero_spatial",
+   "must": [
+    [
+     "black bowl"
+    ],
+    [
+     "on the ramekin",
+     "on top of the ramekin"
+    ],
+    [
+     "plate"
+    ]
+   ],
+   "never": [
+    "cookie",
+    "stove",
+    "cabinet",
+    "drawer",
+    "center",
+    "middle",
+    "between",
+    "next to",
+    "beside",
+    "by the"
+   ],
+   "rewordings": [
+    "take the black bowl on the ramekin and set it on the plate",
+    "pick the black bowl resting on top of the ramekin up and set it down on the plate",
+    "the black bowl on the ramekin should be picked up and placed on the plate",
+    "please pick up the black bowl sitting on the ramekin and place it on the plate",
+    "I need the black bowl sitting on top of the ramekin moved onto the plate",
+    "your task is to pick up the black bowl on top of the ramekin and put it on the plate",
+    "Pick up the black bowl on the ramekin, then place it on the plate.",
+    "put the black bowl that is on the ramekin on the plate",
+    "carry the black bowl sitting on top of the ramekin over to the plate and set it down there",
+    "first grasp the black bowl resting on top of the ramekin, then place it on the plate",
+    "we want the black bowl sitting on top of the ramekin on the plate, so pick it up and put it there",
+    "go ahead and pick up the black bowl sitting on the ramekin, and then put it on the plate",
+    "pick up the black bowl resting on top of the ramekin and set it on the plate",
+    "take hold of the black bowl on the ramekin and place it on top of the plate",
+    "the plate is where the black bowl that rests on the ramekin belongs; pick the bowl up and place it there",
+    "can you grab the black bowl sitting on the ramekin and place it on the plate?",
+    "Take the black bowl resting on top of the ramekin and put it onto the plate.",
+    "look for the black bowl on the ramekin and move it onto the plate",
+    "pick up the black bowl on top of the ramekin and put it down on the plate",
+    "the black bowl sitting on top of the ramekin needs to go on the plate; pick it up and place it"
+   ]
+  },
+  "pick up the black bowl on the stove and place it on the plate": {
+   "suite": "libero_spatial",
+   "must": [
+    [
+     "black bowl"
+    ],
+    [
+     "on the stove",
+     "on top of the stove"
+    ],
+    [
+     "plate"
+    ]
+   ],
+   "never": [
+    "ramekin",
+    "cookie",
+    "cabinet",
+    "drawer",
+    "center",
+    "middle",
+    "between",
+    "next to",
+    "beside",
+    "by the",
+    "turn on"
+   ],
+   "rewordings": [
+    "lift the black bowl sitting on the stove and place it onto the plate",
+    "move the black bowl that rests on the stove onto the plate",
+    "pick the black bowl on the stove up and set it down on the plate",
+    "the black bowl on top of the stove should be picked up and placed on the plate",
+    "please pick up the black bowl resting on top of the stove and place it on the plate",
+    "could you pick up the black bowl on the stove and put it on the plate?",
+    "I need the black bowl that rests on the stove moved onto the plate",
+    "your task is to pick up the black bowl sitting on the stove and put it on the plate",
+    "there is a black bowl resting on top of the stove; pick it up and place it on the plate",
+    "get the black bowl that rests on the stove and transfer it onto the plate",
+    "first grasp the black bowl on the stove, then place it on the plate",
+    "relocate the black bowl sitting on top of the stove to the plate",
+    "go ahead and pick up the black bowl resting on top of the stove, and then put it on the plate",
+    "pick up the black bowl on the stove and set it on the plate",
+    "can you grab the black bowl resting on top of the stove and place it on the plate?",
+    "look for the black bowl on top of the stove and move it onto the plate",
+    "pick up the black bowl sitting on the stove and put it down on the plate",
+    "the black bowl that rests on the stove needs to go on the plate; pick it up and place it",
+    "I would like you to pick up the black bowl on the stove and place it on the plate",
+    "place the black bowl sitting on top of the stove on the plate"
+   ]
+  },
+  "pick up the black bowl on the wooden cabinet and place it on the plate": {
+   "suite": "libero_spatial",
+   "must": [
+    [
+     "black bowl"
+    ],
+    [
+     "on the wooden cabinet",
+     "on top of the wooden cabinet"
+    ],
+    [
+     "plate"
+    ]
+   ],
+   "never": [
+    "ramekin",
+    "cookie",
+    "stove",
+    "drawer",
+    "center",
+    "middle",
+    "between",
+    "next to",
+    "beside",
+    "by the"
+   ],
+   "rewordings": [
+    "grab the black bowl on top of the wooden cabinet and put it on the plate",
+    "take the black bowl sitting on the wooden cabinet and set it on the plate",
+    "move the black bowl that is on the wooden cabinet onto the plate",
+    "pick the black bowl on top of the wooden cabinet up and set it down on the plate",
+    "please pick up the black bowl on the wooden cabinet and place it on the plate",
+    "could you pick up the black bowl on top of the wooden cabinet and put it on the plate?",
+    "I need the black bowl that is on the wooden cabinet moved onto the plate",
+    "get the black bowl that is on the wooden cabinet and transfer it onto the plate",
+    "Pick up the black bowl sitting on the wooden cabinet, then place it on the plate.",
+    "put the black bowl that rests on the wooden cabinet on the plate",
+    "carry the black bowl that is on the wooden cabinet over to the plate and set it down there",
+    "first grasp the black bowl on top of the wooden cabinet, then place it on the plate",
+    "relocate the black bowl that rests on the wooden cabinet to the plate",
+    "we want the black bowl that is on the wooden cabinet on the plate, so pick it up and put it there",
+    "go ahead and pick up the black bowl on the wooden cabinet, and then put it on the plate",
+    "pick up the black bowl on top of the wooden cabinet and set it on the plate",
+    "take hold of the black bowl sitting on the wooden cabinet and place it on top of the plate",
+    "look for the black bowl sitting on the wooden cabinet and move it onto the plate",
+    "pick up the black bowl resting on top of the wooden cabinet and put it down on the plate",
+    "I would like you to pick up the black bowl on top of the wooden cabinet and place it on the plate"
+   ]
+  }
+ }
+}
