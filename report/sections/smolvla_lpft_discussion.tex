@@ -1,0 +1,28 @@
+\subsection{Interpretation of the fine-tuned SmolVLA experiments}
+\label{sec:smolvla-lpft-discussion}
+Plain fine-tuning on the LIBERO-Plus data makes SmolVLA a lot more robust and
+does not hurt it on original LIBERO, but only if the backbone is trained too.
+Like TurboVLA, SmolVLA is also badly thrown off by the perturbation codes:
+fine-tuned on plain instructions, it loses about 26 points to them. Training
+with random codes takes that problem away, but it does not make the model see
+any better; with clean instructions FT-full and FT-codes are close. For that
+reason we describe the official-instruction gain of FT-codes as fixing an
+instruction artifact, not as a gain in visual robustness.
+
+Rewording was the only change that clearly helped on the Language category,
+taking it from 33.6\% to 60.4\%, and this happened without using any of the
+benchmark's reworded instructions. Our reading is that the weak Language
+scores of both compact models come at least partly from the training data
+having just 40 distinct instructions. We do not have an explanation for the
+drop on Light and Background. Since each recipe was trained only once, we
+cannot tell whether it is a real effect or just variation between training
+runs.
+
+FT-nocam shows that more than half of the camera gain carries over to a change
+the model never trained on, with the camera demonstrations accounting for the
+rest. Apart from that, our results measure robustness to the same kinds of
+change that appear in the training data. There are other limits as well. Each
+recipe was trained once with a single seed, each variant was run once, and
+simply repeating a run changes 2--3\% of the outcomes. Robot initial states
+and Language are still the weakest categories (46.9\% and 60.4\% for
+FT-reword), and nothing we tried targets robot initial states directly.
