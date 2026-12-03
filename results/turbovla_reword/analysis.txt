@@ -1,0 +1,79 @@
+Fine-tuned: clean estimate covers 10030/10030 tasks
+C (control): clean estimate covers 10030/10030 tasks
+R (reworded): clean estimate covers 10030/10030 tasks
+Fine-tuned: official 10030/10030 tasks
+R (reworded): official 10030/10030 tasks
+
+== LIBERO-Plus, clean instructions (full-benchmark estimate), success %
+| Model | Camera | Robot | Language | Light | Background | Noise | Layout | All | n |
+|---|---|---|---|---|---|---|---|---|---|
+| Fine-tuned | 92.2 | 53.8 | 73.1 | 95.3 | 95.1 | 96.3 | 75.4 | **82.1** | 10030 |
+| C (control) | 93.7 | 53.2 | 74.9 | 94.4 | 93.3 | 96.7 | 77.7 | **82.7** | 10030 |
+| R (reworded) | 93.2 | 48.1 | 82.2 | 93.7 | 93.6 | 95.6 | 76.7 | **82.5** | 10030 |
+
+By suite:
+| Model | libero_spatial | libero_object | libero_goal | libero_10 |
+|---|---|---|---|---|
+| Fine-tuned | 86.4 | 89.2 | 71.1 | 82.3 |
+| C (control) | 86.8 | 89.0 | 71.9 | 83.4 |
+| R (reworded) | 82.3 | 89.0 | 75.4 | 83.6 |
+
+== LIBERO-Plus, official instructions, success %
+| Model | Camera | Robot | Language | Light | Background | Noise | Layout | All | n |
+|---|---|---|---|---|---|---|---|---|---|
+| Fine-tuned | 72.5 | 40.3 | 73.1 | 85.0 | 80.8 | 73.1 | 65.3 | **68.9** | 10030 |
+| R (reworded) | 88.1 | 42.8 | 82.2 | 93.1 | 91.6 | 79.5 | 75.7 | **77.9** | 10030 |
+
+By suite:
+| Model | libero_spatial | libero_object | libero_goal | libero_10 |
+|---|---|---|---|---|
+| Fine-tuned | 75.6 | 83.8 | 40.1 | 77.3 |
+| R (reworded) | 78.5 | 88.4 | 64.9 | 80.1 |
+
+== H1/H2: clean instructions: R (reworded) vs C (control), 10030 paired tasks
+| Category | n | C (control) | R (reworded) | diff | C (control) only | R (reworded) only | p |
+|---|---|---|---|---|---|---|---|
+| Camera | 1599 | 93.7 | 93.2 | -0.5 | 85 | 77 | 0.58 |
+| Robot | 1550 | 53.2 | 48.1 | -5.1 | 162 | 83 | 6.3e-07 |
+| Language | 1537 | 74.9 | 82.2 | +7.3 | 77 | 189 | 1e-11 |
+| Light | 1142 | 94.4 | 93.7 | -0.7 | 68 | 60 | 0.54 |
+| Background | 1076 | 93.3 | 93.6 | +0.3 | 54 | 57 | 0.85 |
+| Sensor | 1601 | 96.7 | 95.6 | -1.1 | 53 | 36 | 0.09 |
+| Objects | 1525 | 77.7 | 76.7 | -1.0 | 74 | 58 | 0.19 |
+| **all** | 10030 | 82.7 | 82.5 | -0.1 | 573 | 560 | 0.72 |
+
+== One more epoch: clean instructions: C (control) vs Fine-tuned, 10030 paired tasks
+| Category | n | Fine-tuned | C (control) | diff | Fine-tuned only | C (control) only | p |
+|---|---|---|---|---|---|---|---|
+| Camera | 1599 | 92.2 | 93.7 | +1.5 | 66 | 90 | 0.066 |
+| Robot | 1550 | 53.8 | 53.2 | -0.6 | 124 | 115 | 0.6 |
+| Language | 1537 | 73.1 | 74.9 | +1.8 | 63 | 91 | 0.03 |
+| Light | 1142 | 95.3 | 94.4 | -0.9 | 48 | 38 | 0.33 |
+| Background | 1076 | 95.1 | 93.3 | -1.8 | 60 | 41 | 0.073 |
+| Sensor | 1601 | 96.3 | 96.7 | +0.4 | 45 | 52 | 0.54 |
+| Objects | 1525 | 75.4 | 77.7 | +2.3 | 65 | 100 | 0.0081 |
+| **all** | 10030 | 82.1 | 82.7 | +0.6 | 471 | 527 | 0.082 |
+
+== R vs fine-tuned: clean instructions: R (reworded) vs Fine-tuned, 10030 paired tasks
+| Category | n | Fine-tuned | R (reworded) | diff | Fine-tuned only | R (reworded) only | p |
+|---|---|---|---|---|---|---|---|
+| Camera | 1599 | 92.2 | 93.2 | +1.0 | 80 | 96 | 0.26 |
+| Robot | 1550 | 53.8 | 48.1 | -5.7 | 174 | 86 | 6.8e-08 |
+| Language | 1537 | 73.1 | 82.2 | +9.1 | 87 | 227 | 4.4e-15 |
+| Light | 1142 | 95.3 | 93.7 | -1.6 | 58 | 40 | 0.086 |
+| Background | 1076 | 95.1 | 93.6 | -1.5 | 55 | 39 | 0.12 |
+| Sensor | 1601 | 96.3 | 95.6 | -0.6 | 54 | 44 | 0.36 |
+| Objects | 1525 | 75.4 | 76.7 | +1.2 | 80 | 99 | 0.18 |
+| **all** | 10030 | 82.1 | 82.5 | +0.4 | 588 | 631 | 0.23 |
+
+== R vs fine-tuned: official instructions: R (reworded) vs Fine-tuned, 10030 paired tasks
+| Category | n | Fine-tuned | R (reworded) | diff | Fine-tuned only | R (reworded) only | p |
+|---|---|---|---|---|---|---|---|
+| Camera | 1599 | 72.5 | 88.1 | +15.6 | 62 | 311 | 9.7e-38 |
+| Robot | 1550 | 40.3 | 42.8 | +2.5 | 115 | 154 | 0.021 |
+| Language | 1537 | 73.1 | 82.2 | +9.1 | 87 | 227 | 4.4e-15 |
+| Light | 1142 | 85.0 | 93.1 | +8.1 | 52 | 144 | 8e-11 |
+| Background | 1076 | 80.8 | 91.6 | +10.9 | 46 | 163 | 1e-15 |
+| Sensor | 1601 | 73.1 | 79.5 | +6.4 | 38 | 140 | 3.7e-14 |
+| Objects | 1525 | 65.3 | 75.7 | +10.4 | 57 | 216 | 1.1e-21 |
+| **all** | 10030 | 68.9 | 77.9 | +9.0 | 457 | 1355 | 1.4e-98 |

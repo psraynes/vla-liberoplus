@@ -1,0 +1,27 @@
+Tasks evaluated: 8493/10030  (0 block, 8493 random-sample)
+
+Success rate % (± = 95% CI; values without ± are exact)
+
+                       Camera        Robot     Language        Light   Background        Noise       Layout        Total
+libero_spatial           95.7         49.4            -         82.2         90.7         94.9         80.3            -
+libero_object            98.5         52.0            -        100.0        100.0         99.5         80.6            -
+libero_goal              93.1         32.0            -         99.3         94.3         94.2         64.0            -
+libero_10                86.2         59.8            -         93.4         90.0         93.8         84.3            -
+all suites               93.2         48.1            -         93.7         93.6         95.6         76.7            -
+
+Episodes per cell (evaluated / cell size):
+
+                       Camera        Robot     Language        Light   Background        Noise       Layout
+libero_spatial        376/376      350/350        0/390      292/292      258/258      351/351      385/385
+libero_object         396/396      398/398        0/354      297/297      248/248      422/422      403/403
+libero_goal           408/408      409/409        0/410      279/279      281/281      379/379      425/425
+libero_10             419/419      393/393        0/383      274/274      289/289      449/449      312/312
+
+By difficulty level, all evaluated tasks (unweighted; indicative only; L? = no level in LIBERO-Plus):
+  Camera     L1: 95% (n=199)  L2: 97% (n=360)  L3: 94% (n=325)  L4: 93% (n=228)  L5: 89% (n=487)
+  Robot      L1: 85% (n=248)  L2: 73% (n=292)  L3: 52% (n=374)  L4: 28% (n=285)  L5: 14% (n=351)
+  Language   
+  Light      L1: 97% (n=111)  L2: 92% (n=197)  L3: 91% (n=244)  L4: 92% (n=242)  L5: 95% (n=227)  L?: 100% (n=121)
+  Background L1: 97% (n=233)  L2: 93% (n=271)  L3: 97% (n=263)  L4: 93% (n=163)  L5: 84% (n=146)
+  Noise      L1: 95% (n=177)  L2: 98% (n=500)  L3: 97% (n=300)  L4: 93% (n=383)  L5: 95% (n=241)
+  Layout     L1: 89% (n=348)  L2: 85% (n=302)  L3: 85% (n=329)  L4: 67% (n=257)  L5: 52% (n=289)
