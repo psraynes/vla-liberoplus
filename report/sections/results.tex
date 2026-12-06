@@ -11,8 +11,8 @@
 \caption{LIBERO-Plus success against cost per executed action. Filled markers:
 official instructions; hollow markers: clean instructions, where measured (for
 OpenVLA-OFT+ the two coincide). The two fine-tuned TurboVLA models share one
-latency and are drawn slightly apart. Each family uses its own simulator
-version, so heights compare only approximately across families.}
+latency and are drawn slightly apart. The SmolVLA runs use other simulator
+versions, so their heights compare only approximately with the rest.}
 \label{fig:success-latency}
 \end{figure}
 Table~\ref{tab:headline} summarizes every model and
@@ -47,8 +47,8 @@ zero.}
 \end{figure*}
 Fine-tuning raises TurboVLA by 23.5 points ($\pm4.8$; 2,775 variants gained,
 422 lost), twice the 11.8 ($\pm3.5$) the same data gave OpenVLA-OFT, and every
-category except Language improves significantly, led by Camera (+49.2), Sensor Noise (+41.5)
-and Background (+33.1) (Table~\ref{tab:categories};
+category except Language improves significantly, led by Camera (+49.2),
+Sensor Noise (+41.5) and Background (+33.1) (Table~\ref{tab:categories};
 Fig.~\ref{fig:turbovla-rollouts}). For SmolVLA, the location
 of training matters: training only the action expert leaves LIBERO-Plus nearly
 unchanged (27.9\% to 28.5\%), whereas training the whole model reaches 42.1\%
@@ -104,43 +104,41 @@ robot initial states ($\pm2.5$, $p<0.001$), so the hypothesis of no cost
 elsewhere fails; other categories stay within 1.1 points, the overall clean
 score is unchanged (82.5\% against 82.7\%), and original LIBERO stays at
 96.1\%. For SmolVLA, FT-reword raises Language from 33.6\% to 60.4\% over
-FT-codes (McNemar $p\approx4\times10^{-81}$) at a cost of 7.4 points on Light and 3.4
-on Background, and passes the rule fixed in advance.
+FT-codes (McNemar $p\approx4\times10^{-81}$) at a cost of 7.4 points on Light
+and 3.4 on Background, and passes the rule fixed in advance.
 
 Rewording also makes TurboVLA far less sensitive to contamination. Under
 official instructions, R scores 77.9\% against 68.9\% for the fine-tuned model
 ($+9.0\pm5.5$, $p=0.002$), with every category higher (significantly for
 Camera, Background, Sensor Noise and Layout) and the Goal suite
 rising from 40.1\% to 64.9\%. Clean instructions now add 5.5 points instead of
-15.6, and OpenVLA-OFT+'s official-instruction lead shrinks to a non-significant 2.7
-points ($\pm4.5$). We
-did not evaluate C under official instructions, so this gain is not separated
+15.6, and OpenVLA-OFT+'s official-instruction lead at the same seed shrinks to a
+non-significant 2.7 points ($\pm4.5$; 80.6\% against 77.9\%). We did not evaluate C under official instructions, so this gain is not separated
 from the effect of the extra epoch.
 
 \subsection{Teacher-generated demonstrations}\label{sec:results-teacher}
 \begin{figure}[tb]
 \centering
 \includegraphics[width=\columnwidth]{smolvla_recovery_outcomes.png}
-\caption{Released and Spatial-repaired SmolVLA (teacher-data setup). The full
+\caption{Released SmolVLA and Spatial repair (teacher-data setup). The full
 clean set includes some teacher source variants; the frozen subset excludes
 them but was reused during development. Single evaluation seed, so no error
 bars.}
 \label{fig:smolvla-recovery}
 \end{figure}
-Training SmolVLA on teacher demonstrations raised its official-instruction
-score but did not produce a robust model. Combined-v3 raises official-instruction success from 26.7\% to 45.6\%, but with
-clean instructions it falls from 53.6\% to 39.9\%, the only model that does
+Training SmolVLA on teacher demonstrations raises its official-instruction
+score but does not produce a robust model. Combined-v3 raises
+official-instruction success from 26.7\% to 45.6\%, but with clean instructions it falls from 53.6\% to 39.9\%, the only model that does
 worse without contamination (Table~\ref{tab:contamination}). On the frozen
 clean subset it scores 29.4\% against 53.0\%, and original LIBERO falls from
 82.1\% to 52.9\%, with 0.4\% on the Spatial suite it never saw.
 
-Spatial continuation raises official-instruction success to 49.2\% on the full
+Spatial repair raises official-instruction success to 49.2\% on the full
 benchmark ($+22.5\pm8.1$ points over the released model) and 42.4\% on the
 frozen subset (+13.4 points), but only 3.7 points ($\pm6.7$, not significant)
 above Combined-v3. Spatial success rises from Combined-v3's 2.0\% to 30.2\%,
 still below the released model's 34.3\%, while the other three suites score
-lower than Combined-v3.
-With clean instructions, the repaired model reaches 54.2\% on the full benchmark,
+lower than Combined-v3. With clean instructions, Spatial repair reaches 54.2\% on the full benchmark,
 0.6 points above the released model ($\pm6.8$), with Camera and Sensor Noise 13.2
 and 21.9 points higher. It remains 4.2 points lower on the frozen clean subset
 and 10.8 points lower on original LIBERO (Fig.~\ref{fig:smolvla-recovery}).

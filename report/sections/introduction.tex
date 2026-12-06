@@ -40,11 +40,12 @@ our two strongest models, and acts through extra tokens rather than lost task
 words.
 \item Evidence from both compact models that their weak handling of reworded
 instructions comes largely from training data with only 40 distinct
-instructions: rewording the training instructions lifts Language by 7--27
-points.
+instructions: rewording the training instructions lifts Language by 27 points
+for SmolVLA and by 7 for TurboVLA, where the gain varies widely between tasks.
 \item A negative result for training SmolVLA on demonstrations from a larger
-teacher: gains on the covered perturbations do not survive clean instructions
-or uncovered tasks.
+teacher: it raises official-instruction success from 26.7\% to 49.2\%, but with
+clean instructions losses on uncovered tasks cancel the gains on covered
+perturbations.
 \end{itemize}
 Code, per-variant outcomes and analysis scripts are available at
 \url{https://github.com/psraynes/vla-liberoplus}~\cite{projectrepo2026}.

@@ -21,8 +21,8 @@ only within a family; across families we compare rates, not individual
 outcomes. The size of this effect is known from a direct check: the released
 TurboVLA scores 44.6\% and 45.5\% under two MuJoCo builds but agrees on only
 86.7\% of variants, and the released SmolVLA scores 26.7\% and 27.9\% under
-MuJoCo 3.8.1 and 3.3.0. The exception is OpenVLA-OFT+ against TurboVLA: both
-use MuJoCo 3.2.0, and we reran OpenVLA-OFT+ at TurboVLA's seed on all 10,030
+MuJoCo 3.8.1 and 3.3.0. One cross-family pair is an exception: OpenVLA-OFT+
+and TurboVLA both use MuJoCo 3.2.0, and we reran OpenVLA-OFT+ at TurboVLA's seed on all 10,030
 variants, with official and clean instructions, so this pair is compared
 variant by variant. The seed change alone hardly moves OpenVLA-OFT+: 80.5\%
 at seed zero and 80.6\% at seed seven ($+0.1\pm1.4$, $p=0.92$), with 5.5\% of
@@ -44,19 +44,18 @@ clustered by parent task, and a $t$ distribution with 39 degrees of freedom.
 Intervals ($\pm$) are 95\% confidence intervals of this kind, and $p$-values
 come from this test unless stated otherwise. It asks whether a difference would
 generalize to other tasks and is far more conservative than a McNemar test over
-variants, which we use only where per-variant outcomes are not archived
-(fine-tuned SmolVLA) and for original LIBERO episodes. Single outcomes are also
+variants, which we use only where per-variant outcomes are not archived in
+the repository (fine-tuned SmolVLA) and for original LIBERO episodes. Single outcomes are also
 noisy: rerunning a model at the same seed flips 1.5--4\% of outcomes, so we
-report category and suite rates, not individual variants. We fixed the main decision
-rules before running each experiment: clean instructions would raise TurboVLA
+report category and suite rates, not individual variants. We fixed the main
+decision rules before running each experiment: clean instructions would raise TurboVLA
 by at least three points and leave OpenVLA-OFT unchanged; FT-reword would
 replace FT-codes only if it solved more than 7,069 variants while staying within
 two points of the released model on original LIBERO; FT-codes' gain would be
 attributed to ignoring the codes if it was within 170 variants of FT-full under
-clean instructions; and run~R would beat run~C on Language (McNemar $p<0.05$; set
+clean instructions; and run~R would beat run~C on Language (McNemar $p<0.05$, set
 before we adopted clustering), lose no other category by more than two points
-significantly, and keep at least 96.0\%
-on original LIBERO.
+significantly, and keep at least 96.0\% on original LIBERO.
 
 \subsection{Compute and speed measurement}\label{sec:compute}
 Evaluations and most training run on Turing, Worcester Polytechnic Institute's

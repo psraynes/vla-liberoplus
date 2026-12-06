@@ -314,8 +314,8 @@ write('results_headline', 'Success rates (\\%), speed and memory of every evalua
                'to end on one A30, query latency divided by the actions executed per query (8 for OpenVLA-OFT, 12 for '
                'TurboVLA, 10 for SmolVLA). Shared speed and memory values use one profile per architecture; '
                'teacher-data SmolVLA checkpoints were profiled individually. '
-               'Memory: peak GPU memory; $^\\ddagger$peak PyTorch allocation in GiB. Each group uses its own simulator '
-               'version, so rates are paired within a group but not across groups (Sec.~\\ref{sec:protocol}). Published LIBERO-Plus '
+               'Memory: peak GPU memory; $^\\ddagger$peak PyTorch allocation in GiB. Rates are paired within a group and, at seed '
+               'seven, between OpenVLA-OFT+ and TurboVLA, but not with the SmolVLA groups (Sec.~\\ref{sec:protocol}). Published LIBERO-Plus '
                'scores~\\cite{liberoplus2025}: OpenVLA-OFT$_m$ 67.9, OpenVLA-OFT+ 79.5.')
 
 # ---- Table: categories (official instructions) ----------------------------------------------------------------
@@ -359,7 +359,7 @@ for name, label in (('oft', 'OpenVLA-OFT'), ('oftplus', 'OpenVLA-OFT+'), ('tv_re
     rows.append([label, f'{len(keys):,}', f'{rate(official[name], keys):.1f}', f'{rate(clean_affected[name], keys):.1f}',
                  signed_ci(d, h), fmt_p(p)])
 rows.append('mid')
-for name, label in (('base', 'SmolVLA released$^a$'), ('v3', 'SmolVLA combined-v3$^a$'),
+for name, label in (('base', 'SmolVLA released$^a$'), ('v3', 'SmolVLA Combined-v3$^a$'),
                     ('repair', 'SmolVLA Spatial repair$^a$')):
     o_, c_ = smol[name]['official'], smol[name]['clean']
     d, h, p = clustered(o_, c_, affected)

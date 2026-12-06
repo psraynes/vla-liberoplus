@@ -10,8 +10,8 @@ lower cost per executed action. We also quantify prompt contamination, a
 reported benchmark defect that appends perturbation codes to 85\% of the
 instructions. Removing it raises compact models by up to 32 points, leaves
 OpenVLA-OFT+ unchanged, and brings fine-tuned TurboVLA level with it
-(82.1\% against 80.8\% at the same seed, within the task-level uncertainty). The damage comes from extra code tokens, not lost task
-words, and training on varied instructions removes most of it. Training SmolVLA
+(82.1\% against 80.8\% at the same seed, not a significant difference). The
+damage comes from extra code tokens, not lost task words, and training on varied instructions removes most of it. Training SmolVLA
 on teacher demonstrations, by contrast, raised its official-instruction score
-from 26.7\% to 49.2\% but left its clean-instruction score unchanged. Robustness at sub-billion scale
-is reachable, but it must be measured with clean instructions and real latency.
+from 26.7\% to 49.2\% but left its clean-instruction score unchanged.
+Robustness at sub-billion scale is reachable, but it must be measured with clean instructions and real latency.

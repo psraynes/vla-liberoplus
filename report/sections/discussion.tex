@@ -5,8 +5,8 @@
 Supervised fine-tuning on the data used for OpenVLA-OFT+ transfers to both
 compact models. One epoch, under four hours on two A30 GPUs, lifts TurboVLA by
 23.5 points without cost on original LIBERO, and fine-tuning the whole of
-SmolVLA with instruction augmentation lifts it by 45 points. Part of these larger gains reflects lower
-starting points, but they show that models without a large language model, or
+SmolVLA with instruction augmentation lifts it by 45 points. Part of these
+larger gains reflects lower starting points, but they show that models without a large language model, or
 with a small one, benefit at least as much from robustness data as a
 7.5-billion-parameter model. With clean instructions, fine-tuned TurboVLA
 matches OpenVLA-OFT+ at 35 times fewer parameters and 7.0 times less
@@ -33,8 +33,8 @@ pads known Goal instructions to 11 tokens and any unfamiliar instruction to 21.
 These explanations coincide in our data.
 
 OpenVLA-OFT reads every code yet gains only a non-significant 3.0 points from
-clean instructions, and OpenVLA-OFT+ nothing. Because the training data contain no codes,
-OpenVLA-OFT+ cannot have learned to ignore them specifically; its insensitivity
+clean instructions, and OpenVLA-OFT+ nothing. Because the training data contain
+no codes, OpenVLA-OFT+ cannot have learned to ignore them specifically; its insensitivity
 more likely reflects how little it relies on the instruction, in line with the
 LIBERO-Plus authors' observation that VLAs often make little use of
 language~\cite{liberoplus2025}. We did not isolate this, and with two families
@@ -42,8 +42,8 @@ and one form of contamination we cannot say whether large or small models
 handle contamination better in general.
 
 Contamination changes conclusions. It turns a tie between our two strongest
-models into an 11.7-point lead, makes FT-codes look like a large robustness gain that is mostly
-code-ignoring, and makes combined-v3 look improved when, with clean
+models into an 11.7-point lead, makes FT-codes look like a large robustness
+gain that is mostly code-ignoring, and makes Combined-v3 look improved when, with clean
 instructions, it is worse than the model it started from. Because clean
 instructions are our reconstruction, not an official protocol, we keep official
 scores as headline results, but we recommend that LIBERO-Plus results always be
@@ -63,8 +63,8 @@ we cannot yet explain, on robot initial states for TurboVLA and on Light and
 Background for SmolVLA; with one training run per recipe, these may be
 run-to-run variation. Teacher-generated demonstrations improved robustness to
 the perturbations they covered, camera views and blur, but omitting the Spatial
-suite cost far more than it gained, and the repaired model trails the released
-one on the frozen subset with clean instructions and on original LIBERO. Coverage
+suite cost far more than it gained, and Spatial repair trails the released
+model on the frozen subset with clean instructions and on original LIBERO. Coverage
 of every task appears to matter more than the amount of perturbed data.
 
 \subsection{Limitations}
