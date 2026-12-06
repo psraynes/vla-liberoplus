@@ -6,8 +6,8 @@ Like TurboVLA, SmolVLA is also badly thrown off by the perturbation codes:
 fine-tuned on plain instructions, it loses about 26 points to them. Training
 with random codes takes that problem away, but it does not make the model see
 any better; with clean instructions FT-full and FT-codes are close. For that
-reason we describe the official-instruction gain of FT-codes as fixing an
-instruction artifact, not as a gain in visual robustness.
+reason we describe the official-instruction gain of FT-codes as compensating
+for prompt contamination, not as a gain in visual robustness.
 
 Rewording was the only change that clearly helped on the Language category,
 taking it from 33.6\% to 60.4\%, and this happened without using any of the

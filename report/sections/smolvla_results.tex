@@ -1,17 +1,17 @@
 \subsection{SmolVLA robustness, prompt sensitivity and recovery}
 \label{sec:smolvla-results}
 \input{sections/smolvla_visuals_results}
-Figure~\ref{fig:smolvla-student-rollouts} illustrates historical rollout
-behavior during infrastructure checks; the benchmark tables and
-Figure~\ref{fig:smolvla-recovery} use the complete archived Turing outcomes.
+Figure~\ref{fig:smolvla-student-rollouts} shows example rollouts from early
+pilot runs; the benchmark tables and Figure~\ref{fig:smolvla-recovery} use
+the complete evaluation outcomes.
 Table~\ref{tab:smolvla-final-results} compares the released baseline with the
 final Spatial-repaired checkpoint on their shared evaluations.
 The initial noise and unaltered-demo adaptations do not improve overall
 official-instruction success on the frozen subset: 28.24\% and 28.17\%,
 respectively, versus 29.01\% for the released model. Teacher-v2 also loses
 original-LIBERO performance, reaching 52.35\% versus 82.05\% for the base.
-Standard results for these three early adaptations have aggregate-only
-local evidence; base, v3 and repair additionally have per-episode exports.
+For these three early adaptations only aggregate original-LIBERO results were
+kept; base, v3 and the repaired model also have per-episode outcomes.
 
 Combined-v3 improves full official LIBERO-Plus success from 26.73\% to
 45.57\%, but the instruction ablation changes this interpretation. With clean

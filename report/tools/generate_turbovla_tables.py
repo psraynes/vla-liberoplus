@@ -194,7 +194,7 @@ write('turbovla_categories', 'LIBERO-Plus success by perturbation, official inst
                'released to fine-tuned TurboVLA. '
                '*Significant at the 5\\% level (McNemar).')
 
-# ---- Table: instruction leak (clean minus official on affected variants) --------------------------------------
+# ---- Table: prompt contamination (clean minus official on affected variants) --------------------------------------
 rows = []
 stage_a = sorted(clean_affected['oft'])
 for name, label, _, _ in MODELS:
@@ -203,7 +203,8 @@ for name, label, _, _ in MODELS:
     _, _, p = mcnemar(official[name], clean_affected[name], keys)
     o, c = rate(official[name], keys), rate(clean_affected[name], keys)
     rows.append([label, f'{len(keys):,}', f'{o:.1f}', f'{c:.1f}', signed(c - o), fmt_p(p)])
-write('turbovla_leak', 'Effect of clean instructions on the affected variants (\\%).', 'tab:turbovla-leak',
+write('turbovla_contamination', 'Effect of removing prompt contamination on the affected variants (\\%).',
+      'tab:turbovla-contamination',
       'lrrrrr', r'Model & $n$ & Official & Clean & Change & $p$', rows,
       footnote='$n=1{,}000$: stage A, the first 1,000 affected variants. $p$: McNemar, paired with the same model\'s official run.', colsep='4pt')
 

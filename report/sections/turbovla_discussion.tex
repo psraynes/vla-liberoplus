@@ -19,32 +19,38 @@ finding that a compact model can match much larger VLAs on original
 LIBERO~\cite{turbovla2026} to a benchmark built around perturbations. On
 LIBERO-Plus, model size alone is not a barrier to robust performance.
 
-The instruction leak affects the two model families very differently. TurboVLA's
-BERT encoder reads at most 21 tokens and clean instructions are 6 to 21 tokens
-long, so the appended codes displace real task words; they reach the model in
-7,820 of the 8,493 affected variants. OpenVLA-OFT reads the full prompt.
-OpenVLA-OFT reacts slightly to clean instructions and OpenVLA-OFT+ not at all,
-which suggests that ignoring the codes is partly learned during LIBERO-Plus
-fine-tuning. TurboVLA trained on the same data remains equally affected,
-consistent with the truncation explanation: learning to ignore the codes cannot
-recover task words they have already pushed out of the input. Truncation is
-not the whole story, however: after a further epoch on reworded instructions,
-TurboVLA gains only 5.5 points from clean instructions instead of 15.6
-(Sec.~\ref{sec:turbovla-results}), so training on varied wording makes it
-much less sensitive to the codes. One possible contributor is text padding.
-TurboVLA pads known training instructions to 11 tokens for the Goal suite,
-14 for Object and 21 for Spatial and Long, and any unfamiliar instruction to
-21. Code-laden Goal and Object instructions therefore arrive with a padding
-their training instructions never had, whereas R also trained on rewordings
-padded to 21. Consistent with this, the Goal and Object suites improve most
-under official instructions (Goal from 40.1\% to 64.9\%), but we have not
-tested the explanation. With two model
-families and one form of leak, however, these results cannot establish whether
-large or small models handle instruction leakage better in general.
+Prompt contamination affects the two model families very differently, and
+not by removing task words. TurboVLA's truncation removes only codes, and
+the 673 variants in which it removes all of them show no effect
+(Sec.~\ref{sec:turbovla-results}), so the damage comes from the code tokens
+that reach the model. No model here saw such tokens in training, since the
+training instructions contain none, and TurboVLA was trained on just 40 fixed
+instruction strings. One epoch with half of those strings reworded cuts the
+effect from 15.6 to 5.5 points, which suggests that the codes act as
+unfamiliar wording rather than as missing information. We cannot say why the
+Goal suite is hit hardest. Its ten tasks share one scene, so only the
+instruction identifies the task, but its instructions are also the shortest,
+and TurboVLA pads them differently: known training instructions are padded to
+11 tokens for Goal, 14 for Object and 21 for Spatial and Long, and any
+unfamiliar instruction to 21, so contaminated Goal and Object instructions
+arrive with a padding their training instructions never had, while R also
+trained on rewordings padded to 21. Suite, instruction length and padding
+coincide in our data, so these explanations cannot be separated.
 
-The leak also changes how LIBERO-Plus results should be read. Clean
+OpenVLA-OFT reads the full prompt, so codes reach its language model in every
+affected variant, yet it gains only 3.0 points from clean instructions and
+OpenVLA-OFT+ nothing. Because the training data contains no codes,
+OpenVLA-OFT+ cannot have learned to ignore them specifically; its
+insensitivity more likely reflects how much it relies on the instruction at
+all, in line with the LIBERO-Plus authors' observation that VLAs often make
+little use of language~\cite{liberoplus2025}. We did not isolate this. With
+two model families and one form of contamination, these results cannot
+establish whether large or small models handle prompt contamination better in
+general.
+
+Prompt contamination also changes how LIBERO-Plus results should be read. Clean
 instructions are our reconstruction, not an official protocol, so we keep
-official-instruction scores as our headline results. Yet the leak reverses the
+official-instruction scores as our headline results. Yet contamination reverses the
 ranking of our two strongest models: under official instructions, OpenVLA-OFT+
 leads fine-tuned TurboVLA by 11.6 points; under clean instructions, TurboVLA
 leads by 1.5. Training TurboVLA on reworded instructions narrows the

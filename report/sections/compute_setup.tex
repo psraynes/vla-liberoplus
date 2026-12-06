@@ -18,5 +18,5 @@ eight workers give outcomes identical to a single worker, at about 7.3 times
 the throughput. A full 10,030-variant run then takes about 5\,h 20\,min for
 TurboVLA and 6.5\,h for OpenVLA-OFT on two GPUs. MuJoCo 3.1.6 leaks a file
 handle for every mesh it loads, which stalled long runs, so we pin MuJoCo 3.2.0.
-Fine-tuning runs as a chain of dependent SLURM jobs (download, data extraction,
-normalization statistics, smoke test, training, evaluation and reporting).
+Fine-tuning runs as a chain of dependent SLURM jobs, from data preparation
+through a short pilot run to training and evaluation.

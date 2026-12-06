@@ -24,6 +24,11 @@ summary reports are published with the code~\cite{turbovla_results2026}.
 LIBERO-Plus builds each instruction from the variant's file name, so 8,493 of
 the 10,030 instructions (every category except Language) carry appended
 perturbation codes such as ``noise 3'' or ``view 0 0 100 2 352 initstate 0''.
+We call this prompt contamination. The training instructions contain no
+codes. Benchmark users have reported the problem in the LIBERO-Plus issue
+tracker since February 2026~\cite{lpissue46,lpissue48,lpissue62,lpissue64,lpissue65},
+and one report measured an 8.08-point change for $\pi_{0.5}$ on Camera
+variants~\cite{lpissue65}. All five issues were still open in December 2026. We quantify its effect on every category and on both model families.
 For the instruction ablation, we replace each of these with a clean
 instruction: the original LIBERO instruction of the variant's parent task,
 found by longest-prefix match. Every affected variant maps to exactly one of
@@ -36,7 +41,7 @@ OpenVLA-OFT+. Each clean run is paired with the same model's official run at the
 same seed and initial state, a 200-variant same-seed rerun of the official run 
 measures the noise floor, and paired outcomes are compared with McNemar tests.
 
-We evaluate the rewording runs with the same kit, seed and protocol. Run~C
+We evaluate the rewording runs with the same evaluation code, seed and protocol. Run~C
 uses clean instructions on all 10,030 variants. Run~R is evaluated twice:
 with clean instructions on the 8,493 affected variants and with official
 instructions on all 10,030. Both runs are also evaluated on original LIBERO
