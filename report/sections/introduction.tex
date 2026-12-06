@@ -14,8 +14,11 @@ LIBERO, however, tests models under the conditions they were trained on. A
 deployed robot must also cope with changed lighting, camera placement,
 backgrounds, object layouts, starting poses and instruction wording.
 LIBERO-Plus perturbs these factors systematically and finds that success falls
-sharply~\cite{liberoplus2025}, and it is not known whether compact VLAs can be
-made as robust as large ones.
+sharply~\cite{liberoplus2025}. Recent compact models trained on its data
+report scores above the robustness-fine-tuned OpenVLA-OFT+~\cite{cotinyvla2026,libravla2026},
+but against published numbers, at 0.9--3 billion parameters, and without
+comparing cost per action or examining how the benchmark's instructions
+affect the result.
 
 We ask how much LIBERO-Plus robustness a 0.2--0.45-billion-parameter VLA can
 reach under supervised fine-tuning on the robustness data used for a

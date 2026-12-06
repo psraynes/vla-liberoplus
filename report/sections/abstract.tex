@@ -1,6 +1,7 @@
-Compact vision-language-action (VLA) policies are cheap to run, but it is not
-known whether they can be made as robust to scene and instruction changes as
-large ones. We evaluate TurboVLA (216M parameters) and SmolVLA (450M) against
+Compact vision-language-action (VLA) policies are cheap to run, but their
+robustness to scene and instruction changes is rarely compared with large
+models on equal terms: the same training data, the same evaluation and
+measured cost. We evaluate TurboVLA (216M parameters) and SmolVLA (450M) against
 OpenVLA-OFT (7.5B) on all 10,030 LIBERO-Plus variants, measuring closed-loop
 task success in simulation. Supervised fine-tuning on the robustness data used
 for OpenVLA-OFT+ raises TurboVLA from 45.5\% to 68.9\% and SmolVLA from 27.9\%
