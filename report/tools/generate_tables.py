@@ -370,3 +370,18 @@ for suite in ('libero_spatial', 'libero_object', 'libero_goal', 'libero_10'):
     print('suite', suite, 'C clean %.1f R clean %.1f R official %.1f fine-tuned official %.1f' % (
         rate(rw_c, keys), rate(rw_r, keys), rate(rw_official, keys), rate(official['tv_finetuned'], keys)))
 print('affected only: R official %.1f R clean %.1f' % (rate(rw_official, affected), rate(rw_clean_affected, affected)))
+
+# ---- Data for the success-versus-cost figure (tools/generate_success_latency_figure.py) ---------------------------
+ms = {k: float(lat[k]['ms_per_executed_action']) for k in lat}
+ms['smol'] = smol_speed['per_executed_action_ms']
+points = [  # family, label, ms per executed action, official %, clean % or None
+    ('OpenVLA-OFT', 'OpenVLA-OFT', ms['oft'], rate(official['oft']), None),
+    ('OpenVLA-OFT', 'OpenVLA-OFT+', ms['oftplus'], rate(official['oftplus']), rate(clean['oftplus'])),
+    ('TurboVLA', 'released', ms['tv'], rate(official['tv_released']), None),
+    ('TurboVLA', 'fine-tuned', ms['tv'], rate(official['tv_finetuned']), rate(clean['tv_finetuned'])),
+    ('TurboVLA', 'fine-tuned + reworded', ms['tv'], rate(official['tv_reword']), rate(clean['tv_reword'])),
+    ('SmolVLA', 'released', ms['smol'], FT_SMOLVLA['Released']['all'], None),
+    ('SmolVLA', 'FT-reword', ms['smol'], FT_SMOLVLA['FT-reword']['all'], None),
+]
+(REPORT / 'figures' / 'success_latency.json').write_text(json.dumps(
+    [dict(zip(('family', 'label', 'ms_per_action', 'official', 'clean'), p)) for p in points], indent=1) + '\n')

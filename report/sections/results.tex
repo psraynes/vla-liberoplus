@@ -1,11 +1,22 @@
 \section{Results}\label{sec:results}
 % Sources: docs/findings/RESULTS.md, results/{turbovla,oft,robustness,turbovla_reword,smolvla}/, docs/data/,
 % docs/plans/PLAN_turbovla_reword.md (section 6). Tables: python3 tools/generate_tables.py. Mechanism numbers:
-% python3 tools/turbovla_contamination_tokens.py <bert-base-uncased dir>.
+% python3 tools/turbovla_contamination_tokens.py <bert-base-uncased dir>. Figure: python3 tools/generate_success_latency_figure.py.
 \input{tables/results_headline}
 
 \subsection{Success and cost}\label{sec:results-cost}
-Table~\ref{tab:headline} summarizes every model. Our evaluations reproduce the
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{success_latency.pdf}
+\caption{LIBERO-Plus success against cost per executed action. Filled markers:
+official instructions; hollow markers: clean instructions, where measured (for
+OpenVLA-OFT+ the two coincide). The two fine-tuned TurboVLA models share one
+latency and are drawn slightly apart. Each family uses its own simulator
+version, so heights compare only approximately across families.}
+\label{fig:success-latency}
+\end{figure}
+Table~\ref{tab:headline} summarizes every model and
+Fig.~\ref{fig:success-latency} plots success against cost. Our evaluations reproduce the
 published LIBERO-Plus results: OpenVLA-OFT scores 68.7\% against 67.9\%
 reported, and OpenVLA-OFT+ 80.5\% against 79.5\%~\cite{liberoplus2025}. Under
 official instructions, robustness fine-tuning on the same data brings both

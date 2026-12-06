@@ -1,6 +1,7 @@
 # Build output: regenerate with `make` (see README.md). The PDF itself is not tracked.
 build/
 *.pdf
+!figures/*.pdf
 *.aux
 *.bbl
 *.blg

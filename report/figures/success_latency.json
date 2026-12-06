@@ -1,0 +1,51 @@
+[
+ {
+  "family": "OpenVLA-OFT",
+  "label": "OpenVLA-OFT",
+  "ms_per_action": 17.5,
+  "official": 68.6839481555334,
+  "clean": null
+ },
+ {
+  "family": "OpenVLA-OFT",
+  "label": "OpenVLA-OFT+",
+  "ms_per_action": 17.9,
+  "official": 80.49850448654038,
+  "clean": 80.54835493519441
+ },
+ {
+  "family": "TurboVLA",
+  "label": "released",
+  "ms_per_action": 2.56,
+  "official": 45.46360917248255,
+  "clean": null
+ },
+ {
+  "family": "TurboVLA",
+  "label": "fine-tuned",
+  "ms_per_action": 2.56,
+  "official": 68.92323030907278,
+  "clean": 82.09371884346959
+ },
+ {
+  "family": "TurboVLA",
+  "label": "fine-tuned + reworded",
+  "ms_per_action": 2.56,
+  "official": 77.87637088733798,
+  "clean": 82.52243270189432
+ },
+ {
+  "family": "SmolVLA",
+  "label": "released",
+  "ms_per_action": 19.706175848841667,
+  "official": 27.85,
+  "clean": null
+ },
+ {
+  "family": "SmolVLA",
+  "label": "FT-reword",
+  "ms_per_action": 19.706175848841667,
+  "official": 72.88,
+  "clean": null
+ }
+]
