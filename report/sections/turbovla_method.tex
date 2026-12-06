@@ -1,7 +1,7 @@
 \subsection{TurboVLA fine-tuning and large-model references}
 \label{sec:turbovla-method}
 % Sources: docs/findings/METHODS.md (sections 2 and 4), cluster/finetune_lp/README.md, third_party/VERSIONS.md,
-% results/turbovla/reports/ck10k_vs_final.md.
+% results/turbovla/reports/ck10k_vs_final.md, docs/plans/PLAN_turbovla_reword.md, cluster/turbovla_reword/README.md.
 
 \subsubsection{Models}
 TurboVLA~\cite{turbovla2026} is our compact model. It has 216 million
@@ -46,3 +46,22 @@ Fine-tuning took 3\,h 51\,min on two A30 GPUs, with 13.7\,GB peak GPU memory.
 Most of the gain arrives early: on a 3,011-variant subset, the step-10,000
 checkpoint scores 69.0\% against 69.5\% for the final step-17,500 checkpoint,
 about 98\% of the full improvement.
+
+\subsubsection{Training on reworded instructions}
+The LIBERO-Plus training data pairs each of the 40 tasks with a single
+instruction, and reworded instructions remain fine-tuned TurboVLA's weakest
+category. To test whether more varied wording helps, we continue the
+fine-tuned model for one more epoch in two runs that differ only in their
+instructions. Run~R replaces half of the training instructions with a
+rewording of the same task, drawn from the fixed table of 800 rewordings
+used for SmolVLA FT-reword (Sec.~\ref{sec:smolvla-lpft-method}). Only the
+708 rewordings that fit within TurboVLA's 21 text tokens are used; the
+92 longer ones (68 of them from the Spatial suite) would be cut off and are
+left out. Run~C, the control, keeps the original instructions and measures
+the effect of the extra epoch alone. Both runs start from the evaluated
+weights of the fine-tuned model with a fresh optimizer, use the recipe above
+unchanged, and share the data-order seed. The rewordings are drawn from a
+separate random stream, so R and C see the same frames in the same order.
+Unlike FT-reword, no perturbation codes are added to the training
+instructions.
+

@@ -220,6 +220,40 @@ write('turbovla_clean', 'Clean-instruction success by perturbation, all 10,030 v
       footnote='TurboVLA: fine-tuned. Difference: TurboVLA minus OpenVLA-OFT+. $p$: McNemar, paired by variant; the '
                'environment seeds differ (zero and seven), so pairing is approximate.')
 
+# ---- Table: training on reworded instructions (R) vs the extra-epoch control (C) --------------------------------
+# Both continue fine-tuned TurboVLA for one more epoch (docs/plans/PLAN_turbovla_reword.md). C ran clean instructions
+# on all 10,030 variants; R ran clean on the affected variants and official on all (Language outcomes from the latter).
+rw_official = load('turbovla_reword/lp_eval_rwR')
+rw_clean_affected = load('turbovla_reword/lp_t1_rwR_clean')
+rw_c = load('turbovla_reword/lp_eval_rwC_clean')
+assert set(rw_official) == set(category) and set(rw_clean_affected) == set(affected) and set(rw_c) == set(category)
+rw_r = {k: rw_official[k] if c == LANGUAGE else rw_clean_affected[k] for k, c in category.items()}
+
+
+def libero_std(run):
+    runs = [json.load(open(p)) for p in sorted(glob.glob(str(RES / 'turbovla_reword/libero_std' / run / '*.json')))]
+    assert len(runs) == 8 and sum(r['total_episodes'] for r in runs) == 2000
+    return 100 * sum(r['total_successes'] for r in runs) / 2000
+
+
+rows = []
+for c, short in CATS + [('all', 'All')]:
+    keys = [k for k in category if c == 'all' or category[k] == c]
+    _, _, p = mcnemar(rw_c, rw_r, keys)
+    rows.append([short, f'{rate(clean["tv_finetuned"], keys):.1f}', f'{rate(rw_c, keys):.1f}',
+                 f'{rate(rw_r, keys):.1f}', signed(rate(rw_r, keys) - rate(rw_c, keys)), fmt_p(p)])
+# LIBERO p: paired by episode from the evaluator logs, which are not archived; value from
+# results/turbovla_reword/reports/libero_std_C_vs_R.md (z = 1.09, p = 0.276).
+rows += ['mid', ['All, official', f'{rate(official["tv_finetuned"]):.1f}', '--', f'{rate(rw_official):.1f}', '--', '--'],
+         ['LIBERO', f'{libero_mean("tv_finetuned"):.1f}', f'{libero_std("reword_C"):.1f}',
+          f'{libero_std("reword_R"):.1f}', signed(libero_std('reword_R') - libero_std('reword_C')), '0.28']]
+write('turbovla_reword', 'TurboVLA trained one more epoch with reworded (R) or unchanged (C) instructions (\\%).',
+      'tab:turbovla-reword', 'lrrrrr', r'Perturbation & Fine-tuned & C & R & R$-$C & $p$', rows,
+      footnote='LIBERO-Plus rows use clean instructions on all 10,030 variants, except ``All, official\'\'. '
+               'Fine-tuned: the model of Table~\\ref{tab:turbovla-headline}, the starting point of C and R. '
+               '$p$: McNemar, R paired with C by variant (LIBERO: by episode). LIBERO: 2,000 episodes.',
+      colsep='4pt')
+
 # ---- Numbers quoted in the prose, printed for checking --------------------------------------------------------
 keys = list(category)
 print('fine-tuning gain', round(rate(official['tv_finetuned']) - rate(official['tv_released']), 2),
@@ -229,3 +263,15 @@ print('OFT -> OFT+', round(rate(official['oftplus']) - rate(official['oft']), 2)
 print('clean vs clean flips', mcnemar(a, b, keys))
 print('affected only: OFT+ %.1f TurboVLA %.1f p %.2g' % (rate(a, affected), rate(b, affected),
                                                          mcnemar(a, b, affected)[2]))
+
+for name, a_, b_ in (('reword R vs C clean', rw_c, rw_r), ('C vs fine-tuned clean', clean['tv_finetuned'], rw_c),
+                     ('R vs fine-tuned clean', clean['tv_finetuned'], rw_r),
+                     ('R vs fine-tuned official', official['tv_finetuned'], rw_official)):
+    for c in [c for c, _ in CATS] + ['all']:
+        keys = [k for k in category if c == 'all' or category[k] == c]
+        print(name, c, round(rate(a_, keys), 1), round(rate(b_, keys), 1), mcnemar(a_, b_, keys))
+for suite in ('libero_spatial', 'libero_object', 'libero_goal', 'libero_10'):
+    keys = [k for k in category if k[0] == suite]
+    print('suite', suite, 'C clean %.1f R clean %.1f R official %.1f fine-tuned official %.1f' % (
+        rate(rw_c, keys), rate(rw_r, keys), rate(rw_official, keys), rate(official['tv_finetuned'], keys)))
+print('affected only: R official %.1f R clean %.1f' % (rate(rw_official, affected), rate(rw_clean_affected, affected)))

@@ -1,6 +1,7 @@
 \subsection{TurboVLA robustness, fine-tuning gains and instruction sensitivity}
 \label{sec:turbovla-results}
-% Sources: docs/findings/RESULTS.md (sections 1-7), results/{turbovla,oft,robustness}/, docs/data/.
+% Sources: docs/findings/RESULTS.md (sections 1-7), results/{turbovla,oft,robustness,turbovla_reword}/, docs/data/,
+% docs/plans/PLAN_turbovla_reword.md (section 6).
 % Tables: python3 tools/generate_turbovla_tables.py. Figure: python3 tools/generate_turbovla_figures.py <video root>.
 \input{tables/turbovla_headline}
 \begin{figure*}[t]
@@ -63,3 +64,33 @@ parameters than OpenVLA-OFT+, uses 0.43\,GB of peak GPU memory against
 15.0\,GB, and answers a query in 30.7\,ms against 143.3\,ms. Because it also
 executes twelve actions per query instead of eight, its cost per executed
 action is 2.56\,ms against 17.9\,ms, 7.0 times lower.
+
+\input{tables/turbovla_reword}
+
+Training on reworded instructions improves the Language category as intended
+(Table~\ref{tab:turbovla-reword}). With clean instructions, R solves 82.2\%
+of Language variants against 74.9\% for the control C, a gain of 7.3 points
+(189 variants succeed only with R and 77 only with C,
+$p\approx1\times10^{-11}$). The extra epoch alone contributes little: C
+gains 1.8 points on Language over the fine-tuned model ($p=0.03$) and 0.6
+overall ($p=0.08$). The gain has a cost. Robot initial states fall by 5.1
+points against C ($p\approx6\times10^{-7}$), so the second hypothesis fails;
+every other category stays within 1.1 points of C without a significant
+difference, and the overall clean score is unchanged (82.5\% against 82.7\%,
+$p=0.72$). By suite, the Spatial suite drops from 86.8\% to 82.3\% and the
+Goal suite rises from 71.9\% to 75.4\%. On original LIBERO, R scores 96.1\%,
+just above the 96.0\% threshold, against 96.7\% for C ($p=0.28$).
+
+The largest change appears under official instructions, which we did not
+hypothesize. There, R scores 77.9\% against 68.9\% for the fine-tuned model
+(1,355 variants succeed only with R and 457 only with the fine-tuned model,
+$p\approx1\times10^{-98}$). Every category improves, led by Camera
+(72.5\% to 88.1\%), Background (80.8\% to 91.6\%) and Layout (65.3\% to
+75.7\%), and the Goal suite rises from 40.1\% to 64.9\%. On the 8,493
+affected variants, clean instructions now add 5.5 points for R (77.1\% to
+82.6\%), against 15.6 points for the fine-tuned model
+(Table~\ref{tab:turbovla-leak}). Under official instructions OpenVLA-OFT+
+still leads, but by 2.6 points instead of 11.6. We did not evaluate C with
+official instructions, so this comparison does not separate the effect of
+rewording from that of the extra epoch.
+

@@ -1,6 +1,6 @@
 \subsection{Interpretation of the TurboVLA and OpenVLA-OFT experiments}
 \label{sec:turbovla-discussion}
-% Sources: docs/findings/RESULTS.md (sections 5-7), docs/findings/GAPS.md.
+% Sources: docs/findings/RESULTS.md (sections 5-7), docs/findings/GAPS.md, docs/plans/PLAN_turbovla_reword.md.
 Robustness fine-tuning transfers to the compact model. One epoch on the
 data used to train OpenVLA-OFT+, under four hours on two A30 GPUs, raises
 TurboVLA by 23.5 points without reducing original-LIBERO success. The large
@@ -27,7 +27,18 @@ OpenVLA-OFT reacts slightly to clean instructions and OpenVLA-OFT+ not at all,
 which suggests that ignoring the codes is partly learned during LIBERO-Plus
 fine-tuning. TurboVLA trained on the same data remains equally affected,
 consistent with the truncation explanation: learning to ignore the codes cannot
-recover task words they have already pushed out of the input. With two model
+recover task words they have already pushed out of the input. Truncation is
+not the whole story, however: after a further epoch on reworded instructions,
+TurboVLA gains only 5.5 points from clean instructions instead of 15.6
+(Sec.~\ref{sec:turbovla-results}), so training on varied wording makes it
+much less sensitive to the codes. One possible contributor is text padding.
+TurboVLA pads known training instructions to 11 tokens for the Goal suite,
+14 for Object and 21 for Spatial and Long, and any unfamiliar instruction to
+21. Code-laden Goal and Object instructions therefore arrive with a padding
+their training instructions never had, whereas R also trained on rewordings
+padded to 21. Consistent with this, the Goal and Object suites improve most
+under official instructions (Goal from 40.1\% to 64.9\%), but we have not
+tested the explanation. With two model
 families and one form of leak, however, these results cannot establish whether
 large or small models handle instruction leakage better in general.
 
@@ -36,7 +47,9 @@ instructions are our reconstruction, not an official protocol, so we keep
 official-instruction scores as our headline results. Yet the leak reverses the
 ranking of our two strongest models: under official instructions, OpenVLA-OFT+
 leads fine-tuned TurboVLA by 11.6 points; under clean instructions, TurboVLA
-leads by 1.5. The SmolVLA experiments show the same sensitivity
+leads by 1.5. Training TurboVLA on reworded instructions narrows the
+official-instruction gap to 2.6 points while leaving its clean score
+unchanged. The SmolVLA experiments show the same sensitivity
 (Sec.~\ref{sec:smolvla-results}). We therefore recommend that work reporting
 LIBERO-Plus results also report clean-instruction results, so that robustness to
 perturbations is not confounded with sensitivity to instruction metadata.
@@ -44,9 +57,20 @@ perturbations is not confounded with sensitivity to instruction metadata.
 The compact model still trails on three kinds of variant: reworded
 instructions remain its largest deficit ($-$12.6 points against OpenVLA-OFT+),
 the Goal suite remains its weakest under official instructions (40.1\%), and
-changed camera viewpoints still cost 3.6 points. Our experiments do not
-isolate the causes of these deficits, and each warrants further
-investigation. One avenue concerns the text encoder: following the TurboVLA
+changed camera viewpoints still cost 3.6 points. The rewording experiment
+addresses the first two in part. One more epoch with half the instructions
+reworded raises Language to 82.2\%, 3.5 points below OpenVLA-OFT+, and the
+official-instruction Goal suite to 64.9\%, even though the frozen text
+encoder is unchanged. This matches the SmolVLA result
+(Sec.~\ref{sec:smolvla-lpft-discussion}): for both compact models, much of
+the Language deficit comes from training data with only 40 distinct
+instructions. The improvement costs 5.1 points on robot initial states,
+already TurboVLA's weakest category. We cannot tell whether this cost is
+caused by the rewordings or reflects variation between training runs, since
+each run was trained once; the control lost only 0.6 points there. Camera
+viewpoints are unaffected. Our experiments do not isolate the causes of the
+remaining deficits, and each warrants further investigation. One avenue
+concerns the text encoder: following the TurboVLA
 authors' training configuration~\cite{turbovla2026}, our recipe keeps BERT
 frozen, so fine-tuning adapts only how TurboVLA uses fixed language features.
 Unfreezing or partially fine-tuning the encoder on the LIBERO-Plus instructions

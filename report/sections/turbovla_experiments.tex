@@ -1,7 +1,7 @@
 \subsection{TurboVLA and OpenVLA-OFT evaluation protocol}
 \label{sec:turbovla-protocol}
 % Sources: docs/findings/METHODS.md (sections 3, 5, 6), cluster/eval_kit/README.md, docs/oft_reference.md,
-% docs/plans/PLAN_test1_instruction_leak.md, docs/findings/RESULTS.md (sections 6 and 8).
+% docs/plans/PLAN_test1_instruction_leak.md, docs/plans/PLAN_turbovla_reword.md, docs/findings/RESULTS.md (sections 6 and 8).
 We evaluate every model on all 10,030 LIBERO-Plus variants, one trial each, in
 a single fixed order shared by all runs. The order cycles through the 28
 suite-and-category cells, so partial runs stay balanced. Each episode is
@@ -35,6 +35,15 @@ for every model, and stage~B runs all 8,493 for fine-tuned TurboVLA and
 OpenVLA-OFT+. Each clean run is paired with the same model's official run at the
 same seed and initial state, a 200-variant same-seed rerun of the official run 
 measures the noise floor, and paired outcomes are compared with McNemar tests.
+
+We evaluate the rewording runs with the same kit, seed and protocol. Run~C
+uses clean instructions on all 10,030 variants. Run~R is evaluated twice:
+with clean instructions on the 8,493 affected variants and with official
+instructions on all 10,030. Both runs are also evaluated on original LIBERO
+(2,000 episodes). Before training, we fixed three hypotheses for R against C
+under clean instructions: R would solve more Language variants (McNemar
+$p<0.05$); no other category would be significantly lower for R by more
+than two points; and R would keep at least 96.0\% on original LIBERO.
 
 We measure speed at batch size one on one A30, end to end from a fixed sample
 LIBERO observation to unnormalized actions, including preprocessing and
