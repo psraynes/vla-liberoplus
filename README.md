@@ -5,6 +5,8 @@ Robustness of compact vision-language-action (VLA) robot policies on
 as a regression check and [OpenVLA-OFT](https://github.com/moojink/openvla-oft) as the large-model reference. Everything
 ran on WPI's Turing cluster (NVIDIA A30 GPUs).
 
+Model weights are hosted in the [vla-liberoplus organization on Hugging Face](https://huggingface.co/vla-liberoplus).
+
 A **VLA** looks at camera images, reads a typed instruction, and outputs robot arm movements. **LIBERO-Plus** takes the
 40 standard LIBERO tasks and generates 10,030 perturbed variants: camera, robot start pose, wording, lighting,
 background, image noise and object layout.
