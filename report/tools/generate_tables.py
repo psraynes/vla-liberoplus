@@ -309,8 +309,8 @@ write('results_headline', 'Success rates (\\%), speed and memory of every evalua
       r'Model & Params & \multicolumn{2}{c}{LIBERO-Plus} & LIBERO & ms per & Memory \\'
       r' \cmidrule(lr){3-4} & & Official & Clean & & action & (GB)',
       rows, wide=True,
-      footnote='LIBERO-Plus: 10,030 variants, one trial each. Clean prompts remove codes from 8,493 affected variants '
-               'and keep the wording of the 1,537 Language variants. LIBERO: 2,000 episodes. Speed: batch 1, end '
+      footnote='LIBERO-Plus: 10,030 variants, one trial each. Clean: clean instructions on the 8,493 affected variants '
+               'and official instructions on the 1,537 Language variants. LIBERO: 2,000 episodes. Speed: batch 1, end '
                'to end on one A30, query latency divided by the actions executed per query (8 for OpenVLA-OFT, 12 for '
                'TurboVLA, 10 for SmolVLA). Shared speed and memory values use one profile per architecture; '
                'teacher-data SmolVLA checkpoints were profiled individually. '
@@ -371,7 +371,7 @@ write('results_contamination', 'Effect of removing prompt contamination on the a
       'tab:contamination', 'lrrrrr', r'Model & $n$ & Official & Clean & Change & $p$', rows,
       footnote='$n=1{,}000$: the first 1,000 affected variants. Change: clean minus official, with 95\\% CI; $p$: paired with the same '
                'model\'s official run, clustered by parent task. $^a$Teacher-data setup (MuJoCo 3.8.1); $^b$fine-tuned on LIBERO-Plus data (MuJoCo 3.3.0), '
-               'per-variant outcomes not archived.', colsep='3pt')
+               'per-variant outcomes not archived.', colsep='2.8pt')
 
 # ---- Table: per-family evaluation differences -----------------------------------------------------------------
 write('protocol_families', 'Evaluation settings that differ between model families.', 'tab:protocol',

@@ -31,9 +31,7 @@ memory against 15.0\,GB for OpenVLA-OFT+ and needs 2.56\,ms per executed action
 against 17.9\,ms, 7.0 times less. SmolVLA needs under 1\,GB, but at 19.7\,ms per
 executed action it is no faster than OpenVLA-OFT+: each query runs ten
 flow-matching steps for a 50-action chunk, of which ten are executed. A small
-parameter count therefore does not by itself make a policy fast. The
-Spatial-repaired checkpoint takes 201.19\,ms per query, or 20.12\,ms per
-executed action, with 0.899\,GiB peak PyTorch allocation.
+parameter count therefore does not by itself make a policy fast.
 
 \subsection{Robustness by perturbation}\label{sec:results-perturbation}
 \input{tables/results_categories}
@@ -129,16 +127,19 @@ them but was reused during development. Single evaluation seed, so no error
 bars.}
 \label{fig:smolvla-recovery}
 \end{figure}
-Combined-v3 raises official-instruction success from 26.7\% to 45.6\%, but with
+Training SmolVLA on teacher demonstrations raised its official-instruction
+score but did not produce a robust model. Combined-v3 raises official-instruction success from 26.7\% to 45.6\%, but with
 clean instructions it falls from 53.6\% to 39.9\%, the only model that does
 worse without contamination (Table~\ref{tab:contamination}). On the frozen
 clean subset it scores 29.4\% against 53.0\%, and original LIBERO falls from
 82.1\% to 52.9\%, with 0.4\% on the Spatial suite it never saw.
 
 Spatial continuation raises official-instruction success to 49.2\% on the full
-benchmark (+22.5 points over the released model) and 42.4\% on the frozen subset
-(+13.4 points). Full Spatial success rises from 2.0\% to 30.2\%, while the
-other three suites score lower than Combined-v3 under official instructions.
+benchmark ($+22.5\pm8.1$ points over the released model) and 42.4\% on the
+frozen subset (+13.4 points), but only 3.7 points ($\pm6.7$, not significant)
+above Combined-v3. Spatial success rises from Combined-v3's 2.0\% to 30.2\%,
+still below the released model's 34.3\%, while the other three suites score
+lower than Combined-v3.
 With clean instructions, the repaired model reaches 54.2\% on the full benchmark,
 0.6 points above the released model ($\pm6.8$), with Camera and Sensor Noise 13.2
 and 21.9 points higher. It remains 4.2 points lower on the frozen clean subset
