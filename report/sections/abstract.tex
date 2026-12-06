@@ -1,1 +1,17 @@
-% Abstract text goes here (no section heading; main.tex wraps it in the abstract environment).
+Compact vision-language-action (VLA) policies are cheap to run, but it is not
+known whether they can be made as robust to scene and instruction changes as
+large ones. We evaluate TurboVLA (216M parameters) and SmolVLA (450M) against
+OpenVLA-OFT (7.5B) on all 10,030 LIBERO-Plus variants, measuring closed-loop
+task success in simulation. Supervised fine-tuning on the robustness data used
+for OpenVLA-OFT+ raises TurboVLA from 45.5\% to 68.9\% and SmolVLA from 27.9\%
+to 72.9\%, without loss on original LIBERO; training TurboVLA on reworded
+instructions brings it to 77.9\%, against 80.5\% for OpenVLA-OFT+, at 7.0 times
+lower cost per executed action. We also quantify prompt contamination, a
+reported benchmark defect that appends perturbation codes to 85\% of the
+instructions. Removing it raises compact models by up to 32 points, leaves
+OpenVLA-OFT+ unchanged, and puts fine-tuned TurboVLA slightly ahead of it
+(82.1\% against 80.5\%). The damage comes from extra code tokens, not lost task
+words, and training on varied instructions removes most of it. Training SmolVLA
+on teacher demonstrations, by contrast, did not hold up under clean instructions.
+Robustness at sub-billion scale is reachable, but it must be measured with clean
+prompts and real latency.

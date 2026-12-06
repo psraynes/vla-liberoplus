@@ -1,2 +1,16 @@
 \section{Conclusion}\label{sec:conclusion}
-% Write this section here.
+Robustness fine-tuning on shared data brings sub-billion-parameter VLAs close
+to a 7.5-billion-parameter model on LIBERO-Plus. TurboVLA reaches 77.9\% under
+official instructions with reworded training data and, with clean
+instructions, slightly exceeds OpenVLA-OFT+ at about one seventh of the time
+per executed action; SmolVLA reaches 72.9\% but is no faster than the large
+model. Prompt contamination changes these comparisons: it hides up to 32 points
+of compact-model robustness, reverses the ranking of the two strongest models,
+and acts through unfamiliar tokens that varied training instructions largely
+neutralize. Instruction diversity, not model size, explains much of the compact
+models' Language deficit, while teacher-generated demonstrations helped only on
+the perturbations and tasks they covered. We recommend reporting LIBERO-Plus
+results under both official and clean instructions, together with original
+LIBERO and measured latency. Additional training seeds, held-out perturbation
+factors and physical-robot tests are needed to establish how far these results
+generalize.

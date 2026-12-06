@@ -1,5 +1,122 @@
 \section{Results}\label{sec:results}
-% Write this section here.
-\input{sections/turbovla_results}
-\input{sections/smolvla_results}
-\input{sections/smolvla_lpft_results}
+% Sources: docs/findings/RESULTS.md, results/{turbovla,oft,robustness,turbovla_reword,smolvla}/, docs/data/,
+% docs/plans/PLAN_turbovla_reword.md (section 6). Tables: python3 tools/generate_tables.py. Mechanism numbers:
+% python3 tools/turbovla_contamination_tokens.py <bert-base-uncased dir>.
+\input{tables/results_headline}
+
+\subsection{Success and cost}\label{sec:results-cost}
+Table~\ref{tab:headline} summarizes every model. Our evaluations reproduce the
+published LIBERO-Plus results: OpenVLA-OFT scores 68.7\% against 67.9\%
+reported, and OpenVLA-OFT+ 80.5\% against 79.5\%~\cite{liberoplus2025}. Under
+official instructions, robustness fine-tuning on the same data brings both
+compact models close to OpenVLA-OFT+: TurboVLA reaches 68.9\% and 77.9\% with
+reworded training instructions, and SmolVLA reaches 72.9\% (FT-reword), against
+45.5\% and 27.9\% for the released models. Neither loses original-LIBERO
+success: TurboVLA rises from 93.8\% to 96.5\% ($p\approx2\times10^{-5}$) and
+fine-tuned SmolVLA stays at 87.8--89.1\% against 84.8\%.
+
+The two compact models differ sharply in cost. TurboVLA uses 0.43\,GB of GPU
+memory against 15.0\,GB for OpenVLA-OFT+ and needs 2.56\,ms per executed action
+against 17.9\,ms, 7.0 times less. SmolVLA needs under 1\,GB, but at 19.7\,ms per
+executed action it is no faster than OpenVLA-OFT+: each query runs ten
+flow-matching steps for a 50-action chunk, of which ten are executed. A small
+parameter count therefore does not by itself make a policy fast.
+
+\subsection{Robustness by perturbation}\label{sec:results-perturbation}
+\input{tables/results_categories}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{turbovla_rollout_grid.png}
+\caption{One recorded trial per model on five LIBERO-Plus variants, one per column. The top row shows the
+perturbed starting scene; the other rows show each episode's final scene-camera frame, outlined green for
+success and red for failure. The variants were chosen to illustrate the fine-tuning gains and are not
+representative of success rates. TurboVLA episodes use environment seed seven and OpenVLA-OFT+ episodes seed
+zero.}
+\label{fig:turbovla-rollouts}
+\end{figure*}
+Fine-tuning raises TurboVLA by 23.5 points ($\pm1.0$; 2,775 variants gained,
+422 lost), twice the 11.8 points the same data gave OpenVLA-OFT, and every
+category improves significantly, led by Camera (+49.2), Sensor Noise (+41.5)
+and Background (+33.1) (Table~\ref{tab:categories};
+Fig.~\ref{fig:turbovla-rollouts}). For SmolVLA, the location
+of training matters: training only the action expert leaves LIBERO-Plus nearly
+unchanged (27.9\% to 28.5\%), whereas training the whole model reaches 42.1\%
+and, with random codes, 70.5\%. Robustness must be learned in the
+vision-language backbone. Robot initial states stay below 55\% for every
+model and, with Language, remain the weakest categories after fine-tuning.
+FT-nocam, which never saw a moved camera, still
+solves 53.9\% of Camera variants against 12.4\% before fine-tuning and 85.6\%
+for FT-codes, keeping 57\% of the camera gain.
+
+\subsection{Prompt contamination}\label{sec:results-contamination}
+\input{tables/results_contamination}
+Removing prompt contamination separates the models
+(Table~\ref{tab:contamination}). Clean instructions raise fine-tuned TurboVLA
+by 15.6 points, the released SmolVLA by 31.7 and FT-full by 31.1, while
+OpenVLA-OFT gains 3.0 and OpenVLA-OFT+ nothing (+0.1, $p=0.87$). Training with
+random codes removes the sensitivity: FT-codes gains only 0.8 points, and under
+clean instructions it is 142 variants ahead of FT-full, within the 170 we fixed
+in advance, against 2,714 under official instructions. Most of FT-codes' gain
+therefore comes from ignoring the codes, not from seeing better. TurboVLA's
+fine-tuning gain, by contrast, survives: on the same 1,000 variants it is 26.7
+points with official and 27.5 with clean instructions.
+
+For TurboVLA, the damage comes entirely from code tokens that reach the model.
+Its text encoder truncates each instruction to 21 tokens, keeping the start,
+and no clean instruction is longer, so truncation removes only codes, never
+task words. In 673 affected variants it removes every code token and the model
+receives exactly the clean instruction; there, clean instructions change
+success by 0.6 points ($p=0.34$, 10 outcomes differ, the level of rerun noise).
+In the other 7,820 variants they add 16.8 points, and on the Goal suite they
+raise success from 41.5\% to 78.3\%.
+
+\input{tables/turbovla_clean}
+With clean instructions for both, fine-tuned TurboVLA reaches 82.1\% against
+80.5\% for OpenVLA-OFT+ ($p\approx1\times10^{-4}$;
+Table~\ref{tab:turbovla-clean}). It is far stronger from unusual robot initial
+states (+26.3) and weaker on reworded instructions ($-$12.6), camera viewpoints
+($-$3.6) and backgrounds ($-$1.9). Contamination thus reverses the ranking of
+the two strongest models: OpenVLA-OFT+ leads by 11.6 points under official
+instructions.
+
+\subsection{Instruction diversity}\label{sec:results-instructions}
+\input{tables/turbovla_reword}
+Reworded training instructions improve the Language category in both compact
+models. For TurboVLA, run~R solves 82.2\% of Language variants against 74.9\%
+for the control ($p\approx1\times10^{-11}$; Table~\ref{tab:turbovla-reword}),
+while the extra epoch alone adds 1.8 points. R loses 5.1 points on robot
+initial states ($p\approx6\times10^{-7}$), so the hypothesis of no cost
+elsewhere fails; other categories stay within 1.1 points, the overall clean
+score is unchanged (82.5\% against 82.7\%), and original LIBERO stays at
+96.1\%. For SmolVLA, FT-reword raises Language from 33.6\% to 60.4\% over
+FT-codes ($p\approx4\times10^{-81}$) at a cost of 7.4 points on Light and 3.4
+on Background, and passes the rule fixed in advance.
+
+Rewording also makes TurboVLA far less sensitive to contamination. Under
+official instructions, R scores 77.9\% against 68.9\% for the fine-tuned model
+($p\approx1\times10^{-98}$), with every category higher and the Goal suite
+rising from 40.1\% to 64.9\%. Clean instructions now add 5.5 points instead of
+15.6, and OpenVLA-OFT+'s official-instruction lead shrinks to 2.6 points. We
+did not evaluate C under official instructions, so this gain is not separated
+from the effect of the extra epoch.
+
+\subsection{Teacher-generated demonstrations}\label{sec:results-teacher}
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{smolvla_recovery_outcomes.png}
+\caption{Released and Spatial-repaired SmolVLA (teacher-data setup). The full
+clean set includes some teacher source variants; the frozen subset excludes
+them but was reused during development. Single evaluation seed, so no error
+bars.}
+\label{fig:smolvla-recovery}
+\end{figure}
+Training SmolVLA on teacher demonstrations did not produce a robust model.
+Combined-v3 raises official-instruction success from 26.7\% to 45.6\%, but with
+clean instructions it falls from 53.6\% to 39.9\%, the only model that does
+worse without contamination (Table~\ref{tab:contamination}). On the frozen
+clean subset it scores 29.4\% against 53.0\%, and original LIBERO falls from
+82.1\% to 52.9\%, with 0.4\% on the Spatial suite it never saw. The Spatial
+continuation recovers much of this (Fig.~\ref{fig:smolvla-recovery}): 54.2\%
+on full clean LIBERO-Plus, 0.6 points above the released model ($p=0.30$),
+with Camera and Sensor Noise 13.2 and 21.9 points higher, but it remains 4.2
+points lower on the frozen subset and 10.8 points lower on original LIBERO.

@@ -1,0 +1,19 @@
+\begin{table}[tb]
+\centering
+\footnotesize
+\caption{Evaluation settings that differ between model families.}
+\label{tab:protocol}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Family & MuJoCo & Env.\ seed & Actions/query \\
+\midrule
+OpenVLA-OFT, OFT+ & 3.2.0 & 0 & 8 of 8 \\
+TurboVLA & 3.2.0 & 7 & 12 of 12 \\
+SmolVLA, fine-tuned & 3.3.0 & 7 & 10 of 50 \\
+SmolVLA, teacher data & 3.8.1 & 7 & 10 of 50 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Actions/query: actions executed open loop per query, of those predicted. All families share the variant list, initial states, settling steps and step limits.\end{minipage}
+\end{table}

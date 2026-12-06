@@ -1,5 +1,94 @@
 \section{Method}\label{sec:method}
-% Write this section here.
-\input{sections/turbovla_method}
-\input{sections/smolvla_method}
-\input{sections/smolvla_lpft_method}
+% Sources: docs/findings/METHODS.md, cluster/finetune_lp/README.md, third_party/VERSIONS.md,
+% docs/plans/PLAN_turbovla_reword.md, cluster/smolvla/, experiments/instruction_rewording/README.md.
+
+\subsection{Models}\label{sec:method-models}
+TurboVLA~\cite{turbovla2026} has 216 million parameters and no large language
+model. A DINOv3 ViT-B image encoder~\cite{dinov3} and a BERT text
+encoder~\cite{bert2019} exchange information through light bidirectional
+attention, and a compact decoder predicts twelve actions per query. The text
+encoder reads at most 21 tokens. We start from the released LIBERO
+checkpoint~\cite{turbovlacheckpoint}, which reports 97.6\% on original LIBERO.
+
+SmolVLA~\cite{smolvla2025} has 450 million parameters: a vision-language
+backbone that reads two camera images, the instruction and the robot state,
+and an action expert that produces 50-action chunks by flow matching. We start
+from the released LIBERO-trained checkpoint.
+
+OpenVLA-OFT~\cite{openvlaoft2025} is our large-model reference. Its 7.5 billion
+parameters combine SigLIP and DINOv2 image encoders with Llama~2
+7B~\cite{llama2}, and a regression head predicts eight actions per query. We
+use two released checkpoints without further training: the one trained on all
+four LIBERO suites~\cite{oftcheckpoint} (OpenVLA-OFT$_m$
+in~\cite{liberoplus2025}) and OpenVLA-OFT+~\cite{oftpluscheckpoint}, which the
+LIBERO-Plus authors fine-tuned on their robustness training data and which
+scores highest in their evaluation.
+
+\subsection{Robustness fine-tuning}\label{sec:method-finetune}
+Both compact models are fine-tuned on the LIBERO-Plus training
+data~\cite{liberoplusdata} (14,347 episodes, 2.24 million steps), the data that
+produced OpenVLA-OFT+, so all three models receive the same robustness
+supervision. The data cover the benchmark's visual perturbations but pair each
+of the 40 tasks with a single instruction.
+
+TurboVLA is trained for one epoch: 17,500 updates at a global batch of 128 on
+two GPUs, with AdamW ($\beta_1=0.9$, $\beta_2=0.95$), learning rate
+$5\times10^{-5}$ after 1,000 warm-up steps, gradient clipping at 1.0 and a
+masked L1 loss on twelve-step action chunks. Following the authors'
+configuration~\cite{turbovla2026}, BERT stays frozen; we evaluate the
+exponential moving average of the weights (decay 0.999) and keep the released
+normalization statistics. Training takes 3\,h 51\,min on two A30 GPUs.
+
+SmolVLA is trained on the LeRobot copy of the same data~\cite{lerobotliberoplus},
+which we checked episode by episode against the original. To find where
+robustness must be learned, FT-expert trains only the action expert (99.9
+million parameters, 35,000 updates) and FT-full trains the vision encoder,
+language layers and action expert together (392.9 million parameters, 17,500
+updates). Both use 64 frames per update, AdamW, and a learning rate warmed up to
+$2\times10^{-5}$ with cosine decay; trained weights are kept in float32. To test
+transfer to a perturbation absent from training, FT-nocam repeats the FT-codes
+recipe (below) without the 2,842 moved-camera episodes.
+
+\subsection{Instruction interventions}\label{sec:method-instructions}
+LIBERO-Plus builds each test instruction from the variant's file name, so 8,493
+of its 10,030 instructions (every category except Language) carry appended
+perturbation codes such as ``noise 3'' or ``view 0 0 100 2 352 initstate 0''.
+We call this prompt contamination. The training instructions contain no codes.
+Benchmark users have reported the problem since February
+2026~\cite{lpissue46,lpissue48,lpissue62,lpissue64,lpissue65}, one of them with
+an 8.08-point change for $\pi_{0.5}$ on Camera variants~\cite{lpissue65}; all
+five issues were still open in December 2026. We quantify its effect on every
+category and on both model families with one test-time and two training-time
+interventions.
+
+\emph{Clean instructions} (test time) replace each contaminated instruction
+with the original LIBERO instruction of the variant's parent task, found by
+longest-prefix match; every affected variant maps to exactly one of the 40
+originals. Language variants, whose rewording is the intended perturbation,
+keep their official instructions.
+
+\emph{Random codes} (training, SmolVLA FT-codes) append a code with the
+benchmark's naming pattern but random numbers to half of the training
+instructions, so the codes say nothing about the scene.
+
+\emph{Rewordings} (training) replace half of the training instructions with
+one of 20 fixed rewordings of the same task (800 in total), written from the 40
+training instructions alone and frozen before any evaluation. SmolVLA FT-reword
+adds them to the FT-codes recipe. For TurboVLA we continue the fine-tuned model
+for one more epoch in two runs that differ only in their instructions: run~R
+uses the 708 rewordings that fit in 21 tokens, and run~C, the control, keeps
+the originals. Both start from the evaluated weights with a fresh optimizer and
+see the same frames in the same order.
+
+\subsection{Teacher-generated demonstrations}\label{sec:method-teacher}
+As an alternative to the shared training data, we train SmolVLA on
+demonstrations from a larger teacher, LeRobot's LIBERO-fine-tuned
+$\pi_{0.5}$~\cite{pi05paper,pi05liberocheckpoint}. The teacher runs on
+LIBERO-Plus source variants with new camera views and with Gaussian blur on one
+or both cameras; its successful episodes, converted to LeRobot format, form the
+training set. Variants in a frozen 4,295-variant evaluation subset are never
+used for collection. Combined-v3 trains the released SmolVLA on 5,105 such
+episodes (839,358 frames, no Spatial suite) for 400,000 updates with supervised
+imitation of the recorded actions. After evaluation showed a Spatial regression,
+a Spatial continuation (``Spatial repair'') adds 349 Spatial demonstrations to a
+balanced replay set and trains v3 for 20,000 further updates.

@@ -1,6 +1,61 @@
 \section{Experimental Setup}\label{sec:experiments}
-% Write this section here.
-\input{sections/compute_setup}
-\input{sections/turbovla_experiments}
-\input{sections/smolvla_experiments}
-\input{sections/smolvla_lpft_experiments}
+% Sources: docs/findings/METHODS.md (sections 3, 5, 6), cluster/eval_kit/README.md, docs/oft_reference.md,
+% docs/plans/PLAN_test1_instruction_leak.md, docs/plans/PLAN_turbovla_reword.md, results/smolvla/*/PROTOCOL.md.
+
+\subsection{Evaluation protocol}\label{sec:protocol}
+We measure closed-loop task success: each model controls the simulated robot
+from its own observations, and the simulator decides whether the task is
+completed. Every model runs all 10,030 LIBERO-Plus variants once, in a fixed
+order shared by all runs. Each episode is rendered at 256 pixels, starts from
+the variant's first saved initial state, takes ten settling steps, and runs for
+at most 220/280/300/520 steps on the Spatial/Object/Goal/Long suites. Predicted
+action chunks execute open loop. On original LIBERO~\cite{libero2023}, each
+model runs 50 trials on each of the 40 tasks (2,000 episodes) with its own
+evaluator. OpenVLA-OFT runs behind an HTTP action server that returns actions
+identical to its in-process path. All per-variant outcomes are published with
+the code~\cite{turbovla_results2026,smolvla_results2026}.
+
+The model families were evaluated with different simulator versions and seeds
+(Table~\ref{tab:protocol}). Outcomes are therefore paired, variant by variant,
+only within a family; across families we compare rates, not individual
+outcomes. The size of this effect is known from a direct check: the released
+TurboVLA scores 44.6\% and 45.5\% under two MuJoCo builds but agrees on only
+86.7\% of variants, and the released SmolVLA scores 26.7\% and 27.9\% under
+MuJoCo 3.8.1 and 3.3.0. Running OpenVLA-OFT+ at TurboVLA's seed on 500
+variants moved its success by 1.2 points ($p\approx0.38$).
+
+\input{tables/protocol_families}
+
+The teacher-data SmolVLA runs are also evaluated on the frozen 4,295-variant
+subset, which excludes all teacher source variants. It shares task families
+with training and was inspected during development, so it is not a blind test;
+the full benchmark includes some teacher source variants.
+
+\subsection{Statistics and fixed hypotheses}\label{sec:stats}
+Paired outcomes are compared with McNemar tests. Single outcomes are noisy:
+rerunning a model at the same seed flips 1.5--4\% of outcomes, so we report
+category and suite rates, not individual variants. We fixed the main decision
+rules before running each experiment: clean instructions would raise TurboVLA
+by at least three points and leave OpenVLA-OFT unchanged; FT-reword would
+replace FT-codes only if it solved more than 7,069 variants while staying within
+two points of the released model on original LIBERO; FT-codes' gain would be
+attributed to ignoring the codes if it was within 170 variants of FT-full under
+clean instructions; and run~R would beat run~C on Language ($p<0.05$), lose no
+other category by more than two points significantly, and keep at least 96.0\%
+on original LIBERO.
+
+\subsection{Compute and speed measurement}\label{sec:compute}
+Evaluations and most training run on Turing, Worcester Polytechnic Institute's
+shared cluster, on NVIDIA A30 GPUs (24\,GB) with at most two GPUs per job. Each
+model family runs in its own container with a pinned software stack, and the
+roughly 449,000 LIBERO-Plus asset files are packed into one read-only image. The
+evaluation code runs eight simulator workers per GPU, which give outcomes
+identical to a single worker at 7.3 times the throughput; a full LIBERO-Plus run
+takes 5--6.5\,h on two GPUs.
+
+We measure speed at batch size one on one A30, end to end from a fixed
+observation to unnormalized actions, including preprocessing and excluding
+simulation, after 50--100 warm-up queries. Because the models execute 8, 10 or
+12 actions per query, we report the cost per executed action: query latency
+divided by the actions executed. Memory is peak GPU memory, or peak PyTorch
+allocation for SmolVLA.

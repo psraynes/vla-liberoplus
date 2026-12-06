@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{LIBERO-Plus success by perturbation, official instructions (\%).}
+\label{tab:categories}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & Camera & Robot states & Language & Light & Background & Sensor noise & Layout & All \\
+\midrule
+OpenVLA-OFT & 55.9 & 23.9 & 84.8 & 92.9 & 87.1 & 74.8 & 73.9 & 68.7 \\
+OpenVLA-OFT+ & 95.3 & 28.8 & 85.7 & 94.8 & 96.4 & 94.9 & 75.2 & 80.5 \\
+\quad Gain & +39.4* & +5.0* & +0.9 & +1.9 & +9.3* & +20.1* & +1.3 & +11.8* \\
+\midrule
+TurboVLA released & 23.3 & 33.3 & 67.9 & 67.8 & 47.7 & 31.5 & 54.8 & 45.5 \\
+TurboVLA fine-tuned & 72.5 & 40.3 & 73.1 & 85.0 & 80.8 & 73.1 & 65.3 & 68.9 \\
+\quad Gain & +49.2* & +7.0* & +5.2* & +17.3* & +33.1* & +41.5* & +10.5* & +23.5* \\
+TurboVLA R & 88.1 & 42.8 & 82.2 & 93.1 & 91.6 & 79.5 & 75.7 & 77.9 \\
+\midrule
+SmolVLA released & 12.4 & 23.0 & 20.9 & 53.1 & 48.2 & 15.7 & 35.4 & 27.9 \\
+SmolVLA FT-full & 38.6 & 27.7 & 24.7 & 68.0 & 62.4 & 39.9 & 46.3 & 42.1 \\
+SmolVLA FT-codes & 85.6 & 49.2 & 33.6 & 90.1 & 86.3 & 90.3 & 66.8 & 70.5 \\
+SmolVLA FT-reword & 85.7 & 46.9 & 60.4 & 82.7 & 82.9 & 88.7 & 67.3 & 72.9 \\
+SmolVLA FT-nocam & 53.9 & 54.8 & 32.9 & 96.5 & 87.9 & 88.4 & 66.0 & 66.7 \\
+Variants & 1,599 & 1,550 & 1,537 & 1,142 & 1,076 & 1,601 & 1,525 & 10,030 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Gain: change from LIBERO-Plus fine-tuning, paired by variant (OpenVLA-OFT to OpenVLA-OFT+; released to fine-tuned TurboVLA); *significant at the 5\% level (McNemar). TurboVLA R: fine-tuned TurboVLA trained one more epoch with reworded instructions (Sec.~\ref{sec:method-instructions}). SmolVLA rows: fine-tuned on the same data (MuJoCo 3.3.0); FT-nocam omits the moved-camera training episodes.\end{minipage}
+\end{table*}

@@ -1,5 +1,77 @@
 \section{Discussion}\label{sec:discussion}
-% Write this section here.
-\input{sections/turbovla_discussion}
-\input{sections/smolvla_discussion}
-\input{sections/smolvla_lpft_discussion}
+% Sources: docs/findings/RESULTS.md, docs/findings/GAPS.md, docs/plans/PLAN_turbovla_reword.md.
+
+\subsection{Robustness at sub-billion scale}
+Supervised fine-tuning on the data used for OpenVLA-OFT+ transfers to both
+compact models. One epoch, under four hours on two A30 GPUs, lifts TurboVLA by
+23.5 points without cost on original LIBERO, and fine-tuning the whole of
+SmolVLA with instruction augmentation lifts it by 45 points. Part of these larger gains reflects lower
+starting points, but they show that models without a large language model, or
+with a small one, benefit at least as much from robustness data as a
+7.5-billion-parameter model. With clean instructions, fine-tuned TurboVLA
+slightly exceeds OpenVLA-OFT+ at 35 times fewer parameters and 7.0 times less
+computation per executed action. Model size alone is therefore not a barrier to
+LIBERO-Plus robustness. Latency is a separate question: SmolVLA's chunked flow
+decoding makes it as slow per executed action as the 7.5B model, so
+efficiency claims for compact VLAs should be measured, not inferred from
+parameter counts. The gains concentrate where the training data supplies new
+visual conditions; robot initial states, which the data cover least, stay below
+55\% for every model.
+
+\subsection{What prompt contamination measures}
+Prompt contamination hides much of the measured robustness of compact models,
+and the mechanism is not lost information. TurboVLA's truncation removes only
+codes, and variants whose codes are fully truncated show no effect, so the
+damage comes from extra code tokens that reach the model. No model here saw
+such tokens in training, and both compact models were trained on just 40 fixed
+instruction strings; training on random codes (SmolVLA) or on rewordings
+(TurboVLA) removes most of the sensitivity. The codes therefore act as
+unfamiliar wording rather than as missing words. We cannot say why the Goal
+suite is hit hardest: its ten tasks share one scene, so only the instruction
+identifies the task, but its instructions are also the shortest, and TurboVLA
+pads known Goal instructions to 11 tokens and any unfamiliar instruction to 21.
+These explanations coincide in our data.
+
+OpenVLA-OFT reads every code yet gains only 3.0 points from clean instructions,
+and OpenVLA-OFT+ nothing. Because the training data contain no codes,
+OpenVLA-OFT+ cannot have learned to ignore them specifically; its insensitivity
+more likely reflects how little it relies on the instruction, in line with the
+LIBERO-Plus authors' observation that VLAs often make little use of
+language~\cite{liberoplus2025}. We did not isolate this, and with two families
+and one form of contamination we cannot say whether large or small models
+handle contamination better in general.
+
+Contamination changes conclusions. It reverses the ranking of our two strongest
+models, makes FT-codes look like a large robustness gain that is mostly
+code-ignoring, and makes combined-v3 look improved when, with clean
+instructions, it is worse than the model it started from. Because clean
+instructions are our reconstruction, not an official protocol, we keep official
+scores as headline results, but we recommend that LIBERO-Plus results always be
+reported under both conditions.
+
+\subsection{Instruction diversity and remaining deficits}
+Rewording is the only intervention that clearly improves the Language category,
+in both compact models, without using any of the benchmark's reworded
+instructions. Much of the compact models' Language deficit therefore comes from
+training data with only 40 distinct instructions rather than from model size:
+with rewordings, TurboVLA's Language score comes within 3.5 points of
+OpenVLA-OFT+ even though its text encoder stays frozen. The gain has costs that
+we cannot yet explain, on robot initial states for TurboVLA and on Light and
+Background for SmolVLA; with one training run per recipe, these may be
+run-to-run variation. Teacher-generated demonstrations improved robustness to
+the perturbations they covered, camera views and blur, but omitting the Spatial
+suite cost far more than it gained, and the repaired model trails the released
+one on held-out and original-LIBERO tasks. Coverage of every task appears to
+matter more than the amount of perturbed data.
+
+\subsection{Limitations}
+Each variant runs once and each recipe was trained with one seed, so
+differences of a point or two between single runs, and the costs of rewording,
+need replication. Families use different simulator versions, so comparisons
+across them are approximate, and OpenVLA-OFT runs at a different environment
+seed from TurboVLA. Our robustness is measured on the same kinds of
+perturbation that the training data contain, apart from FT-nocam's camera
+result. All results come from simulation. Finally, the released TurboVLA scores
+93.8\% on original LIBERO against 97.6\% in its paper, consistently on two
+machines; the released weights most likely differ from those evaluated there,
+which does not affect our released-versus-fine-tuned comparisons.

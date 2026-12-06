@@ -22,7 +22,7 @@ This draft adds the SmolVLA material to the team's `final-report` skeleton at co
 From the `report/` directory:
 
 ```bash
-python tools/generate_smolvla_tables.py
+python3 tools/generate_tables.py   # SmolVLA rows now appear in the merged results tables
 make
 ```
 

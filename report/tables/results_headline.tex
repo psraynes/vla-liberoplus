@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Success rates (\%), speed and memory of every evaluated model.}
+\label{tab:headline}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Params & \multicolumn{2}{c}{LIBERO-Plus} & LIBERO & ms per & Memory \\ \cmidrule(lr){3-4} & & Official & Clean & & action & (GB) \\
+\midrule
+\multicolumn{7}{l}{\emph{OpenVLA-OFT family (MuJoCo 3.2.0)}} \\
+OpenVLA-OFT & 7.5B & 68.7 & -- & 96.1 & 17.5 & $\approx$15 \\
+OpenVLA-OFT+ & 7.5B & 80.5 & 80.5 & 96.6 & 17.9 & 15.0 \\
+\multicolumn{7}{l}{\emph{TurboVLA (MuJoCo 3.2.0)}} \\
+Released & 216M & 45.5 & -- & 93.8 & 2.56 & 0.43 \\
+Fine-tuned & 216M & 68.9 & 82.1 & 96.5 & 2.56 & 0.43 \\
+Fine-tuned + reworded (R) & 216M & 77.9 & 82.5 & 96.1 & 2.56 & 0.43 \\
+\multicolumn{7}{l}{\emph{SmolVLA fine-tuned on LIBERO-Plus data (MuJoCo 3.3.0)}} \\
+Released & 450M & 27.9 & -- & 84.8 & 19.7 & 0.90$^\ddagger$ \\
+FT-full & 450M & 42.1 & 68.4 & 89.1 & 19.7 & 0.90$^\ddagger$ \\
+FT-codes & 450M & 70.5 & 71.2 & 87.9 & 19.7 & 0.90$^\ddagger$ \\
+FT-reword & 450M & 72.9 & -- & 87.8 & 19.7 & 0.90$^\ddagger$ \\
+\multicolumn{7}{l}{\emph{SmolVLA trained on teacher demonstrations (MuJoCo 3.8.1)}} \\
+Released & 450M & 26.7 & 53.6 & 82.1 & 19.7 & 0.90$^\ddagger$ \\
+Combined-v3 & 450M & 45.6 & 39.9 & 52.9 & 19.7 & 0.90$^\ddagger$ \\
+Spatial repair & 450M & -- & 54.2 & 71.3 & -- & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize LIBERO-Plus: 10,030 variants, one trial each. Clean: clean instructions on the 8,493 affected variants and official instructions on the 1,537 Language variants. LIBERO: 2,000 episodes. Speed: batch 1, end to end on one A30, query latency divided by the actions executed per query (8 for OpenVLA-OFT, 12 for TurboVLA, 10 for SmolVLA); speed and memory depend only on the architecture. Memory: peak GPU memory, $^\ddagger$peak PyTorch allocation. Each group uses its own simulator version, so rates are paired within a group but not across groups (Sec.~\ref{sec:protocol}). Published LIBERO-Plus scores~\cite{liberoplus2025}: OpenVLA-OFT$_m$ 67.9, OpenVLA-OFT+ 79.5.\end{minipage}
+\end{table*}
