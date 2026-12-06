@@ -45,9 +45,9 @@ representative of success rates. TurboVLA episodes use environment seed seven an
 zero.}
 \label{fig:turbovla-rollouts}
 \end{figure*}
-Fine-tuning raises TurboVLA by 23.5 points ($\pm1.0$; 2,775 variants gained,
-422 lost), twice the 11.8 points the same data gave OpenVLA-OFT, and every
-category improves significantly, led by Camera (+49.2), Sensor Noise (+41.5)
+Fine-tuning raises TurboVLA by 23.5 points ($\pm4.8$; 2,775 variants gained,
+422 lost), twice the 11.8 ($\pm3.5$) the same data gave OpenVLA-OFT, and every
+category except Language improves significantly, led by Camera (+49.2), Sensor Noise (+41.5)
 and Background (+33.1) (Table~\ref{tab:categories};
 Fig.~\ref{fig:turbovla-rollouts}). For SmolVLA, the location
 of training matters: training only the action expert leaves LIBERO-Plus nearly
@@ -64,7 +64,8 @@ for FT-codes, keeping 57\% of the camera gain.
 Removing prompt contamination separates the models
 (Table~\ref{tab:contamination}). Clean instructions raise fine-tuned TurboVLA
 by 15.6 points, the released SmolVLA by 31.7 and FT-full by 31.1, while
-OpenVLA-OFT gains 3.0 and OpenVLA-OFT+ nothing (+0.1, $p=0.87$). Training with
+OpenVLA-OFT changes by a non-significant 3.0 ($\pm3.3$) and OpenVLA-OFT+ by
+nothing (+0.1; +0.2 at seed seven). Training with
 random codes removes the sensitivity: FT-codes gains only 0.8 points, and under
 clean instructions it is 142 variants ahead of FT-full, within the 170 we fixed
 in advance, against 2,714 under official instructions. Most of FT-codes' gain
@@ -77,37 +78,42 @@ Its text encoder truncates each instruction to 21 tokens, keeping the start,
 and no clean instruction is longer, so truncation removes only codes, never
 task words. In 673 affected variants it removes every code token and the model
 receives exactly the clean instruction; there, clean instructions change
-success by 0.6 points ($p=0.34$, 10 outcomes differ, the level of rerun noise).
+success by 0.6 points (10 outcomes differ, the level of rerun noise).
 In the other 7,820 variants they add 16.8 points, and on the Goal suite they
 raise success from 41.5\% to 78.3\%.
 
 \input{tables/turbovla_clean}
-With clean instructions for both, fine-tuned TurboVLA reaches 82.1\% against
-80.5\% for OpenVLA-OFT+ ($p\approx1\times10^{-4}$;
-Table~\ref{tab:turbovla-clean}). It is far stronger from unusual robot initial
-states (+26.3) and weaker on reworded instructions ($-$12.6), camera viewpoints
-($-$3.6) and backgrounds ($-$1.9). Contamination thus reverses the ranking of
-the two strongest models: OpenVLA-OFT+ leads by 11.6 points under official
-instructions.
+With clean instructions for both and the same seed, fine-tuned TurboVLA
+matches OpenVLA-OFT+: 82.1\% against 80.8\% ($+1.3\pm2.7$, $p=0.33$;
+Table~\ref{tab:turbovla-clean}). The two differ in profile, not in level:
+TurboVLA is far stronger from unusual robot initial states ($+26.3\pm5.7$) and
+weaker on reworded instructions ($-13.5\pm9.2$); the other categories are
+within 2.6 points and not significantly different. Contamination thus erases
+the gap between the two strongest models: at the same seed, OpenVLA-OFT+ leads
+by 11.7 points ($\pm6.2$, $p<0.001$) under official instructions.
 
 \subsection{Instruction diversity}\label{sec:results-instructions}
 \input{tables/turbovla_reword}
 Reworded training instructions improve the Language category in both compact
 models. For TurboVLA, run~R solves 82.2\% of Language variants against 74.9\%
-for the control ($p\approx1\times10^{-11}$; Table~\ref{tab:turbovla-reword}),
-while the extra epoch alone adds 1.8 points. R loses 5.1 points on robot
-initial states ($p\approx6\times10^{-7}$), so the hypothesis of no cost
+for the control (Table~\ref{tab:turbovla-reword}), while the extra epoch alone
+adds 1.8 points. The gain passes the McNemar rule we fixed in advance
+($p\approx1\times10^{-11}$) but varies widely between tasks, so clustered by
+task it is only suggestive ($+7.3\pm8.1$, $p=0.08$). R loses 5.1 points on
+robot initial states ($\pm2.5$, $p<0.001$), so the hypothesis of no cost
 elsewhere fails; other categories stay within 1.1 points, the overall clean
 score is unchanged (82.5\% against 82.7\%), and original LIBERO stays at
 96.1\%. For SmolVLA, FT-reword raises Language from 33.6\% to 60.4\% over
-FT-codes ($p\approx4\times10^{-81}$) at a cost of 7.4 points on Light and 3.4
+FT-codes (McNemar $p\approx4\times10^{-81}$) at a cost of 7.4 points on Light and 3.4
 on Background, and passes the rule fixed in advance.
 
 Rewording also makes TurboVLA far less sensitive to contamination. Under
 official instructions, R scores 77.9\% against 68.9\% for the fine-tuned model
-($p\approx1\times10^{-98}$), with every category higher and the Goal suite
+($+9.0\pm5.5$, $p=0.002$), with every category higher (significantly for
+Camera, Background, Sensor Noise and Layout) and the Goal suite
 rising from 40.1\% to 64.9\%. Clean instructions now add 5.5 points instead of
-15.6, and OpenVLA-OFT+'s official-instruction lead shrinks to 2.6 points. We
+15.6, and OpenVLA-OFT+'s official-instruction lead shrinks to a non-significant 2.7
+points ($\pm4.5$). We
 did not evaluate C under official instructions, so this gain is not separated
 from the effect of the extra epoch.
 
@@ -128,6 +134,6 @@ worse without contamination (Table~\ref{tab:contamination}). On the frozen
 clean subset it scores 29.4\% against 53.0\%, and original LIBERO falls from
 82.1\% to 52.9\%, with 0.4\% on the Spatial suite it never saw. The Spatial
 continuation recovers much of this (Fig.~\ref{fig:smolvla-recovery}): 54.2\%
-on full clean LIBERO-Plus, 0.6 points above the released model ($p=0.30$),
+on full clean LIBERO-Plus, 0.6 points above the released model ($\pm6.8$),
 with Camera and Sensor Noise 13.2 and 21.9 points higher, but it remains 4.2
 points lower on the frozen subset and 10.8 points lower on original LIBERO.

@@ -8,12 +8,12 @@
 \toprule
 Family & MuJoCo & Env.\ seed & Actions/query \\
 \midrule
-OpenVLA-OFT, OFT+ & 3.2.0 & 0 & 8 of 8 \\
+OpenVLA-OFT, OFT+ & 3.2.0 & 0$^a$ & 8 of 8 \\
 TurboVLA & 3.2.0 & 7 & 12 of 12 \\
 SmolVLA, fine-tuned & 3.3.0 & 7 & 10 of 50 \\
 SmolVLA, teacher data & 3.8.1 & 7 & 10 of 50 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\begin{minipage}{\linewidth}\footnotesize Actions/query: actions executed open loop per query, of those predicted. All families share the variant list, initial states, settling steps and step limits.\end{minipage}
+\begin{minipage}{\linewidth}\footnotesize Actions/query: actions executed open loop per query, of those predicted. All families share the variant list, initial states, settling steps and step limits. $^a$OpenVLA-OFT+ was also run at seed seven for the comparison with TurboVLA (Table~\ref{tab:turbovla-clean}).\end{minipage}
 \end{table}

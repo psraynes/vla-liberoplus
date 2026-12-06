@@ -13,7 +13,7 @@ OpenVLA-OFT+ & 95.3 & 28.8 & 85.7 & 94.8 & 96.4 & 94.9 & 75.2 & 80.5 \\
 \midrule
 TurboVLA released & 23.3 & 33.3 & 67.9 & 67.8 & 47.7 & 31.5 & 54.8 & 45.5 \\
 TurboVLA fine-tuned & 72.5 & 40.3 & 73.1 & 85.0 & 80.8 & 73.1 & 65.3 & 68.9 \\
-\quad Gain & +49.2* & +7.0* & +5.2* & +17.3* & +33.1* & +41.5* & +10.5* & +23.5* \\
+\quad Gain & +49.2* & +7.0* & +5.2 & +17.3* & +33.1* & +41.5* & +10.5* & +23.5* \\
 TurboVLA R & 88.1 & 42.8 & 82.2 & 93.1 & 91.6 & 79.5 & 75.7 & 77.9 \\
 \midrule
 SmolVLA released & 12.4 & 23.0 & 20.9 & 53.1 & 48.2 & 15.7 & 35.4 & 27.9 \\
@@ -25,5 +25,5 @@ Variants & 1,599 & 1,550 & 1,537 & 1,142 & 1,076 & 1,601 & 1,525 & 10,030 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\begin{minipage}{\linewidth}\footnotesize Gain: change from LIBERO-Plus fine-tuning, paired by variant (OpenVLA-OFT to OpenVLA-OFT+; released to fine-tuned TurboVLA); *significant at the 5\% level (McNemar). TurboVLA R: fine-tuned TurboVLA trained one more epoch with reworded instructions (Sec.~\ref{sec:method-instructions}). SmolVLA rows: fine-tuned on the same data (MuJoCo 3.3.0); FT-nocam omits the moved-camera training episodes.\end{minipage}
+\begin{minipage}{\linewidth}\footnotesize Gain: change from LIBERO-Plus fine-tuning, paired by variant (OpenVLA-OFT to OpenVLA-OFT+; released to fine-tuned TurboVLA); *significant at the 5\% level, clustered by parent task (Sec.~\ref{sec:stats}). TurboVLA R: fine-tuned TurboVLA trained one more epoch with reworded instructions (Sec.~\ref{sec:method-instructions}). SmolVLA rows: fine-tuned on the same data (MuJoCo 3.3.0); FT-nocam omits the moved-camera training episodes.\end{minipage}
 \end{table*}

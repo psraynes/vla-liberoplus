@@ -2,7 +2,7 @@
 
     python3 tools/generate_tables.py
 
-Stdlib only. TurboVLA and OpenVLA-OFT rates and paired tests are recomputed from
+Stdlib only. Paired tests are clustered by parent task (data/parent_tasks.tsv). TurboVLA and OpenVLA-OFT rates and paired tests are recomputed from
 results/{turbovla,oft,robustness,turbovla_reword}/*/results*.jsonl (one line per variant; hung episodes excluded, as in
 cluster/finetune_lp/compare_evals.py), and teacher-data SmolVLA rates from results/smolvla/*/results.csv. Fine-tuned
 SmolVLA per-variant outcomes are not archived in the repository, so its rates are quoted from that team's results
@@ -64,12 +64,69 @@ def mcnemar(a, b, keys):
     return only_a, only_b, math.erfc(max(z, 0) / math.sqrt(2))
 
 
-def paired_ci(a, b, keys):
-    """Half-width of the 95% confidence interval of the paired difference b - a, in points."""
-    d = [int(b[k]) - int(a[k]) for k in keys]
-    mean = sum(d) / len(d)
-    var = sum((x - mean) ** 2 for x in d) / (len(d) - 1)
-    return 100 * 1.96 * math.sqrt(var / len(d))
+# Variants of one parent task share its scene and goal, so their outcomes are correlated. Main inference therefore
+# clusters by the 40 parent tasks (data/parent_tasks.tsv, from tools/make_parent_tasks.py): cluster-robust standard
+# error of the paired difference, Student t with (clusters - 1) degrees of freedom.
+parent = {}
+for line in open(REPORT / 'data/parent_tasks.tsv'):
+    if not line.startswith('#'):
+        suite, task, p_, _ = line.rstrip('\n').split('\t')
+        parent[(suite, int(task))] = (suite, int(p_))
+assert set(parent) == set(category) and len(set(parent.values())) == 40
+
+
+def _betacf(a, b, x):
+    """Continued fraction of the regularized incomplete beta function (modified Lentz)."""
+    tiny = 1e-300
+    c, d = 1.0, 1 - (a + b) * x / (a + 1)
+    d = 1 / (d if abs(d) > tiny else tiny)
+    h = d
+    for m in range(1, 500):
+        for num in (m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)),
+                    -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1))):
+            d = 1 + num * d
+            d = 1 / (d if abs(d) > tiny else tiny)
+            c = 1 + num / c
+            c = c if abs(c) > tiny else tiny
+            h *= d * c
+        if abs(d * c - 1) < 1e-15:
+            break
+    return h
+
+
+def t_two_sided(t, df):
+    """Two-sided p-value of Student's t: I_{df/(df+t^2)}(df/2, 1/2)."""
+    a, b, x = df / 2, 0.5, df / (df + t * t)
+    if x >= 1:
+        return 1.0
+    front = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1 - x))
+    return front * _betacf(a, b, x) / a if x < (a + 1) / (a + b + 2) else 1 - front * _betacf(b, a, 1 - x) / b
+
+
+def t_critical(df):
+    lo, hi = 1.0, 10.0
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if t_two_sided(mid, df) > 0.05 else (lo, mid)
+    return lo
+
+
+def clustered(a, b, keys):
+    """Paired difference b - a in points, 95% CI half-width and p, clustered by parent task."""
+    sums, sizes = defaultdict(int), defaultdict(int)
+    for k in keys:
+        c = parent[k[:2]]
+        sums[c] += int(b[k]) - int(a[k])
+        sizes[c] += 1
+    n, g = len(keys), len(sums)
+    mean = sum(sums.values()) / n
+    se = math.sqrt(g / (g - 1) * sum((sums[c] - sizes[c] * mean) ** 2 for c in sums)) / n
+    p = t_two_sided(abs(mean) / se, g - 1) if se > 0 else 1.0
+    return 100 * mean, 100 * t_critical(g - 1) * se, p
+
+
+def signed_ci(diff, half):
+    return f'{signed(diff)}$\\pm${half:.1f}'
 
 
 def signed(x, digits=1):
@@ -110,6 +167,7 @@ def write(name, caption, label, columns, header, rows, wide=False, footnote='', 
 official = {
     'oft': load(*[f'oft/lp_eval_oftL_{s}' for s in ('libero_spatial', 'libero_object', 'libero_goal', 'libero_10')]),
     'oftplus': load('oft/lp_eval_oftplus'),
+    'oftplus_s7': load('robustness/lp_eval_oftplus_s7'),  # environment seed 7, as TurboVLA
     'tv_released': load('turbovla/lp_eval_full'),
     'tv_finetuned': load('turbovla/lp_eval_ft'),
 }
@@ -118,6 +176,7 @@ for name, outcomes in official.items():
 clean_affected = {  # clean-instruction runs on affected variants only
     'oft': load('robustness/lp_t1_oftL_clean'),
     'oftplus': load('robustness/lp_t1_oftplus_clean', 'robustness/lp_t1_oftplus_cleanB'),
+    'oftplus_s7': load('robustness/lp_t1_oftplus_s7_clean'),
     'tv_released': load('robustness/lp_t1_turbovlaR_clean'),
     'tv_finetuned': load('robustness/lp_t1_turbovla_clean'),
 }
@@ -131,7 +190,7 @@ def clean_full(name):
     return {k: official[name][k] if c == LANGUAGE else clean_affected[name][k] for k, c in category.items()}
 
 
-clean = {name: clean_full(name) for name in ('oftplus', 'tv_finetuned')}
+clean = {name: clean_full(name) for name in ('oftplus', 'oftplus_s7', 'tv_finetuned')}
 libero = defaultdict(dict)
 for r in csv.DictReader(open(ROOT / 'docs/data/results_long.csv')):
     if r['benchmark'] == 'LIBERO' and r['slice_type'] == 'suite':
@@ -259,7 +318,7 @@ def gain_row(label, before, after):
     cells = []
     for c, _ in CATS + [('all', 'All')]:
         keys = [k for k in category if c == 'all' or category[k] == c]
-        _, _, p = mcnemar(official[before], official[after], keys)
+        _, _, p = clustered(official[before], official[after], keys)
         cells.append(signed(rate(official[after], keys) - rate(official[before], keys)) + ('*' if p < 0.05 else ''))
     return [label, *cells]
 
@@ -281,7 +340,7 @@ rows += [['Variants', *[f'{n:,}' for n in counts], '10,030']]
 write('results_categories', 'LIBERO-Plus success by perturbation, official instructions (\\%).', 'tab:categories',
       'l' + 'r' * 8, 'Model & ' + ' & '.join(s for _, s in CATS) + ' & All', rows, wide=True,
       footnote='Gain: change from LIBERO-Plus fine-tuning, paired by variant (OpenVLA-OFT to OpenVLA-OFT+; released to '
-               'fine-tuned TurboVLA); *significant at the 5\\% level (McNemar). TurboVLA R: fine-tuned TurboVLA '
+               'fine-tuned TurboVLA); *significant at the 5\\% level, clustered by parent task (Sec.~\\ref{sec:stats}). TurboVLA R: fine-tuned TurboVLA '
                'trained one more epoch with reworded instructions (Sec.~\\ref{sec:method-instructions}). SmolVLA rows: '
                'fine-tuned on the same data (MuJoCo 3.3.0); FT-nocam omits the moved-camera training episodes.')
 
@@ -291,52 +350,51 @@ for name, label in (('oft', 'OpenVLA-OFT'), ('oftplus', 'OpenVLA-OFT+'), ('tv_re
                     ('tv_finetuned', 'TurboVLA fine-tuned'), ('tv_reword', 'TurboVLA R')):
     keys = sorted(clean_affected[name])
     assert name in ('oftplus', 'tv_finetuned', 'tv_reword') or len(keys) == 1000
-    _, _, p = mcnemar(official[name], clean_affected[name], keys)
-    o, c = rate(official[name], keys), rate(clean_affected[name], keys)
-    rows.append([label, f'{len(keys):,}', f'{o:.1f}', f'{c:.1f}', signed(c - o), fmt_p(p)])
+    d, h, p = clustered(official[name], clean_affected[name], keys)
+    rows.append([label, f'{len(keys):,}', f'{rate(official[name], keys):.1f}', f'{rate(clean_affected[name], keys):.1f}',
+                 signed_ci(d, h), fmt_p(p)])
 rows.append('mid')
 for name, label in (('base', 'SmolVLA released$^a$'), ('v3', 'SmolVLA combined-v3$^a$')):
     o_, c_ = smol[name]['official'], smol[name]['clean']
-    _, _, p = mcnemar(o_, c_, affected)
-    o, c = rate(o_, affected), rate(c_, affected)
-    rows.append([label, '8,493', fmt(o), fmt(c), signed(c - o), fmt_p(p)])
+    d, h, p = clustered(o_, c_, affected)
+    rows.append([label, '8,493', fmt(rate(o_, affected)), fmt(rate(c_, affected)), signed_ci(d, h), fmt_p(p)])
 for label in ('FT-full', 'FT-codes'):
     o, c = (100 * x / 8493 for x in FT_SMOLVLA[label]['affected'])
     rows.append([f'SmolVLA {label}$^b$', '8,493', fmt(o), fmt(c), signed(c - o), '--'])
 write('results_contamination', 'Effect of removing prompt contamination on the affected variants (\\%).',
       'tab:contamination', 'lrrrrr', r'Model & $n$ & Official & Clean & Change & $p$', rows,
-      footnote='$n=1{,}000$: the first 1,000 affected variants. $p$: McNemar, paired with the same model\'s official '
-               'run. $^a$Teacher-data setup (MuJoCo 3.8.1); $^b$fine-tuned on LIBERO-Plus data (MuJoCo 3.3.0), '
-               'per-variant outcomes not archived.', colsep='4pt')
+      footnote='$n=1{,}000$: the first 1,000 affected variants. Change: clean minus official, with 95\\% CI; $p$: paired with the same '
+               'model\'s official run, clustered by parent task. $^a$Teacher-data setup (MuJoCo 3.8.1); $^b$fine-tuned on LIBERO-Plus data (MuJoCo 3.3.0), '
+               'per-variant outcomes not archived.', colsep='3pt')
 
 # ---- Table: per-family evaluation differences -----------------------------------------------------------------
 write('protocol_families', 'Evaluation settings that differ between model families.', 'tab:protocol',
       'lrrr', r'Family & MuJoCo & Env.\ seed & Actions/query',
-      [['OpenVLA-OFT, OFT+', '3.2.0', '0', '8 of 8'], ['TurboVLA', '3.2.0', '7', '12 of 12'],
+      [['OpenVLA-OFT, OFT+', '3.2.0', '0$^a$', '8 of 8'], ['TurboVLA', '3.2.0', '7', '12 of 12'],
        ['SmolVLA, fine-tuned', '3.3.0', '7', '10 of 50'], ['SmolVLA, teacher data', '3.8.1', '7', '10 of 50']],
       footnote='Actions/query: actions executed open loop per query, of those predicted. All families share the '
-               'variant list, initial states, settling steps and step limits.', colsep='4pt')
+               'variant list, initial states, settling steps and step limits. $^a$OpenVLA-OFT+ was also run at seed seven '
+               'for the comparison with TurboVLA (Table~\\ref{tab:turbovla-clean}).', colsep='4pt')
 
 # ---- Table: clean vs clean, OpenVLA-OFT+ vs fine-tuned TurboVLA ----------------------------------------------
 rows = []
-a, b = clean['oftplus'], clean['tv_finetuned']
+a, b = clean['oftplus_s7'], clean['tv_finetuned']
 for c, short in CATS + [('all', 'All')]:
     keys = [k for k in category if c == 'all' or category[k] == c]
-    _, _, p = mcnemar(a, b, keys)
-    rows.append([short, f'{rate(a, keys):.1f}', f'{rate(b, keys):.1f}', signed(rate(b, keys) - rate(a, keys)),
-                 fmt_p(p)])
+    d, h, p = clustered(a, b, keys)
+    rows.append([short, f'{rate(a, keys):.1f}', f'{rate(b, keys):.1f}', signed_ci(d, h), fmt_p(p)])
 write('turbovla_clean', 'Clean-instruction success by perturbation, all 10,030 variants (\\%).', 'tab:turbovla-clean',
       'lrrrr', r'Perturbation & OFT+ & TurboVLA & Difference & $p$', rows,
-      footnote='TurboVLA: fine-tuned. Difference: TurboVLA minus OpenVLA-OFT+. $p$: McNemar, paired by variant; the '
-               'environment seeds differ (zero and seven), so pairing is approximate.')
+      footnote='TurboVLA: fine-tuned. Difference: TurboVLA minus OpenVLA-OFT+. Both at environment seed seven. Difference with '
+               '95\\% CI and $p$: paired by variant, clustered by parent task.')
 
 # ---- Table: training on reworded instructions (R) vs the extra-epoch control (C) --------------------------------
 rows = []
 for c, short in CATS + [('all', 'All')]:
     keys = [k for k in category if c == 'all' or category[k] == c]
-    _, _, p = mcnemar(rw_c, rw_r, keys)
+    d, h, p = clustered(rw_c, rw_r, keys)
     rows.append([short, f'{rate(clean["tv_finetuned"], keys):.1f}', f'{rate(rw_c, keys):.1f}',
-                 f'{rate(rw_r, keys):.1f}', signed(rate(rw_r, keys) - rate(rw_c, keys)), fmt_p(p)])
+                 f'{rate(rw_r, keys):.1f}', signed_ci(d, h), fmt_p(p)])
 # LIBERO p: paired by episode from the evaluator logs, which are not archived; value from
 # results/turbovla_reword/reports/libero_std_C_vs_R.md (z = 1.09, p = 0.276).
 rows += ['mid', ['All, official', f'{rate(official["tv_finetuned"]):.1f}', '--', f'{rate(rw_official):.1f}', '--', '--'],
@@ -346,25 +404,35 @@ write('turbovla_reword', 'TurboVLA trained one more epoch with reworded (R) or u
       'tab:turbovla-reword', 'lrrrrr', r'Perturbation & Fine-tuned & C & R & R$-$C & $p$', rows,
       footnote='LIBERO-Plus rows use clean instructions on all 10,030 variants, except ``All, official\'\'. '
                'Fine-tuned: the model of Table~\\ref{tab:headline}, the starting point of C and R. '
-               '$p$: McNemar, R paired with C by variant (LIBERO: by episode). LIBERO: 2,000 episodes.',
+               'R$-$C with 95\\% CI and $p$: R paired with C by variant, clustered by parent task (LIBERO: McNemar by '
+               'episode). LIBERO: 2,000 episodes.',
       colsep='4pt')
 
 # ---- Numbers quoted in the prose, printed for checking --------------------------------------------------------
 keys = list(category)
 print('fine-tuning gain', round(rate(official['tv_finetuned']) - rate(official['tv_released']), 2),
-      '+-', round(paired_ci(official['tv_released'], official['tv_finetuned'], keys), 2),
+      'clustered', clustered(official['tv_released'], official['tv_finetuned'], keys),
       'flips', mcnemar(official['tv_released'], official['tv_finetuned'], keys))
-print('OFT -> OFT+', round(rate(official['oftplus']) - rate(official['oft']), 2))
-print('clean vs clean flips', mcnemar(a, b, keys))
+print('OFT -> OFT+', clustered(official['oft'], official['oftplus'], keys))
+print('clean vs clean flips', mcnemar(a, b, keys), 'clustered', clustered(a, b, keys))
+print('official OFT+ s7 %.2f vs TurboVLA %.2f' % (rate(official['oftplus_s7']), rate(official['tv_finetuned'])))
+for name_, x, y in (('OFT+ official s0 vs s7', official['oftplus'], official['oftplus_s7']),
+                    ('OFT+ clean s0 vs s7', clean['oftplus'], clean['oftplus_s7']),
+                    ('OFT+ s7 official vs clean, affected', official['oftplus_s7'], clean_affected['oftplus_s7'])):
+    ks = sorted(set(x) & set(y))
+    print(name_, len(ks), round(rate(x, ks), 2), round(rate(y, ks), 2), mcnemar(x, y, ks), clustered(x, y, ks))
+print('official vs OFT+ s7: fine-tuned', clustered(official['oftplus_s7'], official['tv_finetuned'], keys),
+      'R', clustered(official['oftplus_s7'], official['tv_reword'], keys))
 print('affected only: OFT+ %.1f TurboVLA %.1f p %.2g' % (rate(a, affected), rate(b, affected),
-                                                         mcnemar(a, b, affected)[2]))
+                                                         clustered(a, b, affected)[2]))
 
 for name, a_, b_ in (('reword R vs C clean', rw_c, rw_r), ('C vs fine-tuned clean', clean['tv_finetuned'], rw_c),
                      ('R vs fine-tuned clean', clean['tv_finetuned'], rw_r),
                      ('R vs fine-tuned official', official['tv_finetuned'], rw_official)):
     for c in [c for c, _ in CATS] + ['all']:
         keys = [k for k in category if c == 'all' or category[k] == c]
-        print(name, c, round(rate(a_, keys), 1), round(rate(b_, keys), 1), mcnemar(a_, b_, keys))
+        print(name, c, round(rate(a_, keys), 1), round(rate(b_, keys), 1), mcnemar(a_, b_, keys)[:2],
+              'clustered %+.1f +- %.1f p %.2g' % clustered(a_, b_, keys))
 for suite in ('libero_spatial', 'libero_object', 'libero_goal', 'libero_10'):
     keys = [k for k in category if k[0] == suite]
     print('suite', suite, 'C clean %.1f R clean %.1f R official %.1f fine-tuned official %.1f' % (

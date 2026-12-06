@@ -29,13 +29,13 @@ decides whether the task was completed. Our contributions are:
 \begin{itemize}
 \item Fine-tuning on the same data brings both compact models close to
 OpenVLA-OFT+ under official instructions (TurboVLA 77.9\%, SmolVLA 72.9\%,
-OpenVLA-OFT+ 80.5\%), and TurboVLA slightly ahead of it with clean
+OpenVLA-OFT+ 80.5\%), and TurboVLA level with it under clean
 instructions, at 7.0 times lower cost per executed action. SmolVLA, despite
 its size, is no faster than OpenVLA-OFT+.
 \item A cross-family quantification of prompt contamination, a defect reported
 by benchmark users~\cite{lpissue48,lpissue64,lpissue65} in which perturbation
 codes from each variant's file name are appended to 85\% of the instructions.
-It hides up to 32 points of compact-model robustness, reverses the ranking of
+It hides up to 32 points of compact-model robustness, erases the gap between
 our two strongest models, and acts through extra tokens rather than lost task
 words.
 \item Evidence from both compact models that their weak handling of reworded
