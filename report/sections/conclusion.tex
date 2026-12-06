@@ -1,2 +1,21 @@
 \section{Conclusion}\label{sec:conclusion}
-% Write this section here.
+Robustness fine-tuning improved TurboVLA on LIBERO-Plus and original
+LIBERO. With reconstructed clean instructions, it reached 82.1\% on
+LIBERO-Plus, compared with 80.5\% for OpenVLA-OFT+, and used about one
+seventh of the measured time per executed action on an A30. The ordering
+reversed under official instructions, so the prompt protocol matters
+when interpreting cross-model comparisons.
+
+For SmolVLA, direct fine-tuning with reworded instructions reaches 72.88\%
+on official LIBERO-Plus and 87.75\% on original LIBERO under its own
+evaluation setup. In the teacher-data experiments, Spatial continuation
+raises official LIBERO-Plus success to 49.24\%, compared with 26.73\% for
+the released checkpoint. The gain persists on the frozen official subset
+(42.37\% versus 29.01\%). With clean instructions, the final checkpoint
+improves camera and sensor-noise success on the full benchmark, which includes
+some teacher source variants. It still trails the released checkpoint on
+the frozen clean subset and on original LIBERO. Together, the official,
+clean, and original-LIBERO evaluations show how gains in robustness can
+coexist with losses in retained skills. Fresh held-out evaluations,
+additional seeds, and physical-robot tests would help establish how well
+these gains generalize.

@@ -1,1 +1,16 @@
-% Abstract text goes here (no section heading; main.tex wraps it in the abstract environment).
+We study whether compact vision-language-action policies can retain
+manipulation skills when their observations and instructions change. We
+evaluate TurboVLA and SmolVLA on up to 10,030 LIBERO-Plus variants and use
+OpenVLA-OFT as a large-model reference. We fine-tune TurboVLA on the
+LIBERO-Plus training mix. For SmolVLA, we compare direct fine-tuning on that
+mix with learning from $\pi_{0.5}$ demonstrations. We also test the effect
+of replacing filename-derived perturbation codes with the original
+task instructions. TurboVLA rises from 45.5\% to 68.9\% success with
+official instructions and reaches 82.1\% with clean inputs. Under its
+separate evaluation setup, directly fine-tuned SmolVLA with reworded training
+instructions reaches 72.88\% with official inputs. The final teacher-data
+SmolVLA reaches 49.24\% with official inputs, compared with 26.73\% for
+its baseline. Its Spatial-focused continuation raises success on the clean
+subset excluded from teacher collection from 29.38\% to 48.85\%, while the
+baseline reaches 53.02\%. These results show why robustness evaluations
+should measure both skill retention and sensitivity to instruction formatting.
