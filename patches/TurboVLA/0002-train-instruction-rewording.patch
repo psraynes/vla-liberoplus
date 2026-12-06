@@ -1,0 +1,109 @@
+diff --git a/turbovla/data/libero_rlds.py b/turbovla/data/libero_rlds.py
+index 09f47de..8fe1800 100644
+--- a/turbovla/data/libero_rlds.py
++++ b/turbovla/data/libero_rlds.py
+@@ -1,3 +1,8 @@
++import hashlib
++import json
++import os
++import random
++
+ import numpy as np
+ import torch
+ from PIL import Image
+@@ -12,6 +17,76 @@ except Exception:
+     pass
+ 
+ 
++# Optional training-time instruction rewording (vla-liberoplus, docs/plans/PLAN_turbovla_reword.md). Off unless
++# TURBOVLA_REWORD_TABLE is set, so evaluation and existing training runs are unchanged. With probability
++# TURBOVLA_REWORD_PROB (default 0.5) each training instruction is replaced by one of its frozen rewordings
++# (experiments/instruction_rewording/instruction_reword_v1.json). Rewordings longer than TURBOVLA_REWORD_MAX_TOKENS
++# BERT tokens (default 21, TurboVLA's text length; [CLS]/[SEP] included) are left out, because they would be cut
++# off. The draws use their own random generator per (rank, data worker), so the frames, their order and every other
++# random choice in training are the same as without rewording.
++REWORD_TABLE_SHA256 = "27a0eae8fbfd58cf6e045fb867b87b754708bfc5afcab1e39f49d6d034d05f55"
++
++
++class InstructionReworder:
++    def __init__(self, table_path, probability, seed, bert_path, max_tokens, rank=0):
++        with open(table_path, "rb") as handle:
++            blob = handle.read()
++        digest = hashlib.sha256(blob).hexdigest()
++        if digest != REWORD_TABLE_SHA256:
++            raise ValueError(f"{table_path} is not the frozen rewording table (sha256 {digest})")
++        if not 0.0 < probability <= 1.0:
++            raise ValueError(f"rewording probability must be in (0, 1], got {probability}")
++        from transformers import AutoTokenizer
++
++        tokenizer = AutoTokenizer.from_pretrained(bert_path, local_files_only=True)
++        self.table = {}
++        self.kept = self.dropped = 0
++        for task, entry in json.loads(blob)["tasks"].items():
++            keep = [text for text in entry["rewordings"] if len(tokenizer(text)["input_ids"]) <= max_tokens]
++            if not keep:
++                raise ValueError(f"no rewording of {task!r} fits in {max_tokens} tokens")
++            self.table[task] = keep
++            self.kept += len(keep)
++            self.dropped += len(entry["rewordings"]) - len(keep)
++        self.probability = float(probability)
++        self.seed = int(seed)
++        self.rank = int(rank)
++        self.max_tokens = int(max_tokens)
++        self.digest = digest
++        self.rng = None
++
++    @classmethod
++    def from_env(cls, rank=0):
++        table_path = os.environ.get("TURBOVLA_REWORD_TABLE")
++        if not table_path:
++            return None
++        return cls(
++            table_path,
++            probability=float(os.environ.get("TURBOVLA_REWORD_PROB", "0.5")),
++            seed=int(os.environ.get("TURBOVLA_REWORD_SEED", "1000")),
++            bert_path=os.environ["TURBOVLA_REWORD_BERT_PATH"],
++            max_tokens=int(os.environ.get("TURBOVLA_REWORD_MAX_TOKENS", "21")),
++            rank=rank,
++        )
++
++    def describe(self):
++        return (
++            f"instruction rewording: p={self.probability}, seed={self.seed}, table sha256 {self.digest}, "
++            f"{len(self.table)} tasks, {self.kept} rewordings kept, {self.dropped} over {self.max_tokens} tokens left out"
++        )
++
++    def __call__(self, instruction):
++        if self.rng is None:   # first call inside this data worker
++            worker_info = get_worker_info()
++            worker_id = 0 if worker_info is None else worker_info.id
++            self.rng = random.Random(self.seed + 1009 * self.rank + 9176 * worker_id)
++        if instruction not in self.table:
++            raise KeyError(f"training instruction not in the rewording table: {instruction!r}")
++        if self.rng.random() >= self.probability:
++            return instruction
++        return self.rng.choice(self.table[instruction])
++
++
+ class LiberoRLDSDataset(IterableDataset):
+     def __init__(
+         self,
+@@ -45,6 +120,9 @@ class LiberoRLDSDataset(IterableDataset):
+         self.step_mix_buffer_size = int(step_mix_buffer_size)
+         self.seed = int(seed)
+         self.expected_image_size = int(expected_image_size)
++        self.reworder = InstructionReworder.from_env(rank=self.rank)
++        if self.reworder is not None:
++            print(f"[rank {self.rank}] {self.reworder.describe()}", flush=True)
+ 
+         self.proprio_mean = torch.tensor(
+             [
+@@ -160,6 +238,8 @@ class LiberoRLDSDataset(IterableDataset):
+         img2 = self._process_image_pair(current_step["observation"]["wrist_image"])
+ 
+         instruction = self._decode_instruction(current_step["language_instruction"])
++        if self.reworder is not None:
++            instruction = self.reworder(instruction)
+ 
+         state = torch.tensor(current_step["observation"]["state"], dtype=torch.float32)
+         state = self._normalize_state(state)

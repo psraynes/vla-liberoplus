@@ -3,6 +3,7 @@
 # (experiments/libero/evaluate.py, same settings as the desktop baseline run), on the ORIGINAL LIBERO benchmark.
 #   MODEL=released  sbatch libero_std.sbatch     (released turbovla_libero.pth)
 #   MODEL=finetuned sbatch libero_std.sbatch     (EMA weights of /scratch/$USER/finetune_lp/final.pth)
+#   MODEL=<name> CKPT=<checkpoint> sbatch libero_std.sbatch   (any other checkpoint; results in ~/libero_std/<name>/)
 # 8 parallel evaluators on one GPU: each suite split into tasks 0-4 and 5-9. Results: ~/libero_std/<MODEL>/.
 # First run clones LIBERO (commit 8f1084e, as on the desktop) to ~/turing-vla/LIBERO and writes ~/.libero/config.yaml.
 #SBATCH --job-name=libero-std
@@ -22,7 +23,8 @@ LIB_COMMIT=8f1084e3132a39270c3a13ebe37270a43ece2a01
 case "${MODEL:-}" in
   released) CKPT=$RELEASE_CKPT ;;
   finetuned) CKPT=$(readlink -f "$WORK/final.pth") ;;
-  *) echo "set MODEL=released or MODEL=finetuned"; exit 1 ;;
+  *) [ -n "${MODEL:-}" ] && [ -s "${CKPT:-}" ] \
+       || { echo "set MODEL=released, MODEL=finetuned, or MODEL=<name> CKPT=<checkpoint>"; exit 1; } ;;
 esac
 OUT=$HOME/libero_std/$MODEL
 plog "standard LIBERO ($MODEL) started on $(hostname): $CKPT"
