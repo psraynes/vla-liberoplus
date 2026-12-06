@@ -239,14 +239,17 @@ def smol_csv(run):
     return {(r['suite'], int(r['task_id'])): r['success'] == '1' for r in rows}
 
 
-smol = {name: {'official': smol_csv(f'lp_{run}_official') if off else None, 'clean': smol_csv(f'lp_{run}_clean'),
+smol = {name: {'official': smol_csv(f'lp_{run}_official'), 'clean': smol_csv(f'lp_{run}_clean'),
                'libero': rate(smol_csv(f'standard_{run}'))}
-        for name, run, off in (('base', 'base', True), ('v3', 'combined_v3', True), ('repair', 'v3_spatial_repair', False))}
+        for name, run in (('base', 'base'), ('v3', 'combined_v3'), ('repair', 'v3_spatial_repair'))}
 for name, runs in smol.items():
     for kind in ('official', 'clean'):
-        if runs[kind] is not None:
-            assert set(runs[kind]) == set(category), f'smolvla {name} {kind}'
+        assert set(runs[kind]) == set(category), f'smolvla {name} {kind}'
 smol_speed = json.load(open(RES / 'smolvla/shared_speed_base/benchmark.json'))
+teacher_speeds = {'base': smol_speed}
+for name, run in (('v3', 'combined_v3'), ('repair', 'v3_spatial_repair')):
+    with (RES / 'smolvla' / f'shared_speed_{run}' / 'benchmark.json').open(encoding='utf-8') as source:
+        teacher_speeds[name] = json.load(source)
 
 # Fine-tuned SmolVLA (MuJoCo 3.3.0 stack), quoted from that team's runs: official-instruction rates by category (in
 # CATS order) and overall, full-benchmark clean estimate, original LIBERO, and affected-variant successes (of 8,493)
@@ -298,19 +301,21 @@ for label in ('Released', 'FT-full', 'FT-codes', 'FT-reword'):
 rows += group('SmolVLA trained on teacher demonstrations (MuJoCo 3.8.1)', 7)
 for name, label in (('base', 'Released'), ('v3', 'Combined-v3'), ('repair', 'Spatial repair')):
     m = smol[name]
-    rows.append([label, '450M', fmt(rate(m['official']) if m['official'] else None), fmt(rate(m['clean'])),
-                 fmt(m['libero']), *(smol_speed_cells if name != 'repair' else ['--', '--'])])
+    speed = teacher_speeds[name]
+    rows.append([label, '450M', fmt(rate(m['official'])), fmt(rate(m['clean'])), fmt(m['libero']),
+                 fmt(speed['per_executed_action_ms']), f'{fmt(speed["peak_gpu_mem_gb"], 2)}$^\\ddagger$'])
 write('results_headline', 'Success rates (\\%), speed and memory of every evaluated model.', 'tab:headline',
       'lrrrrrr',
       r'Model & Params & \multicolumn{2}{c}{LIBERO-Plus} & LIBERO & ms per & Memory \\'
       r' \cmidrule(lr){3-4} & & Official & Clean & & action & (GB)',
       rows, wide=True,
-      footnote='LIBERO-Plus: 10,030 variants, one trial each. Clean: clean instructions on the 8,493 affected variants '
-               'and official instructions on the 1,537 Language variants. LIBERO: 2,000 episodes. Speed: batch 1, end '
+      footnote='LIBERO-Plus: 10,030 variants, one trial each. Clean prompts remove codes from 8,493 affected variants '
+               'and keep the wording of the 1,537 Language variants. LIBERO: 2,000 episodes. Speed: batch 1, end '
                'to end on one A30, query latency divided by the actions executed per query (8 for OpenVLA-OFT, 12 for '
-               'TurboVLA, 10 for SmolVLA); speed and memory depend only on the architecture. Memory: peak GPU memory, '
-               '$^\\ddagger$peak PyTorch allocation. Each group uses its own simulator version, so rates are paired '
-               'within a group but not across groups (Sec.~\\ref{sec:protocol}). Published LIBERO-Plus '
+               'TurboVLA, 10 for SmolVLA). Shared speed and memory values use one profile per architecture; '
+               'teacher-data SmolVLA checkpoints were profiled individually. '
+               'Memory: peak GPU memory; $^\\ddagger$peak PyTorch allocation in GiB. Each group uses its own simulator '
+               'version, so rates are paired within a group but not across groups (Sec.~\\ref{sec:protocol}). Published LIBERO-Plus '
                'scores~\\cite{liberoplus2025}: OpenVLA-OFT$_m$ 67.9, OpenVLA-OFT+ 79.5.')
 
 # ---- Table: categories (official instructions) ----------------------------------------------------------------
@@ -354,7 +359,8 @@ for name, label in (('oft', 'OpenVLA-OFT'), ('oftplus', 'OpenVLA-OFT+'), ('tv_re
     rows.append([label, f'{len(keys):,}', f'{rate(official[name], keys):.1f}', f'{rate(clean_affected[name], keys):.1f}',
                  signed_ci(d, h), fmt_p(p)])
 rows.append('mid')
-for name, label in (('base', 'SmolVLA released$^a$'), ('v3', 'SmolVLA combined-v3$^a$')):
+for name, label in (('base', 'SmolVLA released$^a$'), ('v3', 'SmolVLA combined-v3$^a$'),
+                    ('repair', 'SmolVLA Spatial repair$^a$')):
     o_, c_ = smol[name]['official'], smol[name]['clean']
     d, h, p = clustered(o_, c_, affected)
     rows.append([label, '8,493', fmt(rate(o_, affected)), fmt(rate(c_, affected)), signed_ci(d, h), fmt_p(p)])
